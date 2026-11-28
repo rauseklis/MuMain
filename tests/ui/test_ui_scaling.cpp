@@ -2,6 +2,8 @@
 
 #include <doctest.h>
 
+#include <cmath>
+
 #include "Character/CharSelMainWin.h"
 #include "Core/Input/Input.h"
 #include "Core/Platform/WinCompat.h"
@@ -159,6 +161,27 @@ TEST_CASE("dialogs scale with the viewport and stop at a readable cap [ui][scali
     CHECK(fourK.scaleX == doctest::Approx(2.0f));
     CHECK(fourK.offsetX == doctest::Approx(1280.0f));
     CHECK(fourK.offsetY == doctest::Approx(600.0f));
+}
+
+TEST_CASE("the cursor stays square and follows the mouse at every aspect ratio [ui][scaling]")
+{
+    struct Size
+    {
+        int width;
+        int height;
+        float scale;
+    };
+    const Size sizes[] = {{640, 480, 1.0f},   {1920, 1080, 2.25f}, {2560, 1440, 3.0f},
+                          {3440, 1440, 3.0f}, {3840, 2160, 4.5f},  {1280, 1024, 2.0f}};
+    for (const Size& size : sizes)
+    {
+        const auto cursor = UI::Scaling::CursorTransform(size.width, size.height, 123.4f, 77.7f);
+        CHECK(cursor.scaleX == doctest::Approx(size.scale));
+        CHECK(cursor.scaleY == doctest::Approx(size.scale));
+        CHECK(std::floor(UI::Scaling::LogicalX(cursor, 123.4f)) == std::floor(123.4f / size.scale));
+        CHECK(std::floor(UI::Scaling::LogicalY(cursor, 77.7f)) == std::floor(77.7f / size.scale));
+        CHECK(UI::Scaling::PositionX(cursor, std::floor(123.4f / size.scale)) == doctest::Approx(123.4f).epsilon(0.01));
+    }
 }
 
 TEST_CASE("HUD fills the viewport while dialogs stay capped [ui][scaling]")
