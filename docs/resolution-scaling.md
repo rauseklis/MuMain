@@ -148,3 +148,8 @@ an inventory item, text readable and not clipped. Compare against the log line f
   use the centred uniform bottom-HUD scale (`HudCenter`). Still on the stretched overlay for now: the main
   frame shell, the minimap and the hotkey window (they read the mouse/world directly), the world overlays
   (name tags, tooltips) and the legacy login/character screens.
+- PR 3: the 2.0x / 2.25x scale caps are gone: every layout uses `U = max(1, min(W/640, H/480))`, so docks, dialogs,
+  the HUD and bars agree at every resolution. The Windows display scale is no longer multiplied in (window
+  sizes are already physical pixels). Text is rasterised at `base x U` (11 / 22 / 13 pt at 640x480) and rebuilt
+  when the resolution changes, so it grows in step with the panels. The main frame, minimap and hotkey windows
+  moved to the centred HUD scale.

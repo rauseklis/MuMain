@@ -108,6 +108,8 @@ namespace UI::Scaling
     int MaximumFontPointSize(FontRole role);
     int CachedFontPointSize(FontRole role);
     int FontPointSize(FontRole role, const Transform& transform);
+    // The scale glyphs are rasterised for: the largest layout scale the current window uses.
+    void SetFontReferenceScale(float scale);
     float FontScaleForBounds(FontRole role, const Transform& transform, float measuredWidth, float measuredHeight,
                              float boxWidth, float boxHeight);
     float ContentScaleFromMetrics(float displayScale, float pixelDensity);

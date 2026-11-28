@@ -1011,6 +1011,16 @@ void HandleMouseButton(const SDL_Event& e)
     }
 }
 
+// Text is rasterised at the size the window's layout scale needs, so it stays sharp at every resolution. Returns
+// whether the glyph size changed and the fonts must be rebuilt.
+bool UpdateFontReferenceScale()
+{
+    const int previousSize = UI::Scaling::CachedFontPointSize(UI::Scaling::FontRole::Normal);
+    UI::Scaling::SetFontReferenceScale(
+        UI::Scaling::ReferenceUniformScale(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight)));
+    return previousSize != UI::Scaling::CachedFontPointSize(UI::Scaling::FontRole::Normal);
+}
+
 void LogScaleReport()
 {
     mu::log::Get("render")->info(
@@ -1029,6 +1039,8 @@ void HandleWindowResize(int width, int height)
     OpenglWindowHeight = WindowHeight;
     UpdateResolutionDependentSystems();
     UpdateCursorClip();
+    if (UpdateFontReferenceScale() && g_pRenderText != nullptr)
+        ReinitializeFonts();
     LogScaleReport();
 }
 
@@ -2060,6 +2072,7 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     OpenglWindowHeight = WindowHeight;
 
     const std::string selectedFontFamily = WideToUtf8(GameConfig::GetInstance().GetFontSelection());
+    UpdateFontReferenceScale();
     const FontSizes initialFontSizes = CalculateFontSizes();
     const mu::GraphicsQualitySettings graphicsQuality{
         GameConfig::GetInstance().GetAntiAliasing(),
