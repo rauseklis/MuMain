@@ -21,7 +21,7 @@ struct FallenAngelLook
     bool archer;                 // shoots an arrow with its normal attack
 };
 
-// The Chaos Castle has only three bodies (Knight, Elf, Wizard). The Lord uses the Knight body, the Summoner the Elf
+// The Chaos Castle has only three bodies (Knight, Elf, Wizard). The Lord uses the Knight body, the Summoner the Wizard
 // body; the weapon and the skill tell them apart.
 constexpr FallenAngelLook FALLEN_ANGEL_LOOKS[] = {
     {MONSTER_FALLEN_KNIGHT, MONSTER_MODEL_CHAOSCASTLE_KNIGHT, MODEL_CHAOS_CASTLE_KNIGHT,
@@ -31,7 +31,7 @@ constexpr FallenAngelLook FALLEN_ANGEL_LOOKS[] = {
     {MONSTER_FALLEN_ELF, MONSTER_MODEL_CHAOSCASTLE_ELF, MODEL_CHAOS_CASTLE_ELF, MODEL_DIVINE_CB_OF_ARCHANGEL, true},
     {MONSTER_FALLEN_WIZARD, MONSTER_MODEL_CHAOSCASTLE_WIZARD, MODEL_CHAOS_CASTLE_WIZARD,
      MODEL_DIVINE_STAFF_OF_ARCHANGEL, false},
-    {MONSTER_FALLEN_SUMMONER, MONSTER_MODEL_CHAOSCASTLE_ELF, MODEL_CHAOS_CASTLE_ELF,
+    {MONSTER_FALLEN_SUMMONER, MONSTER_MODEL_CHAOSCASTLE_WIZARD, MODEL_CHAOS_CASTLE_WIZARD,
      MODEL_DIVINE_STICK_OF_ARCHANGEL, false},
 };
 
@@ -63,10 +63,30 @@ constexpr float HEAD_GLOW_PULSE_SPEED = 0.002f;
 constexpr float HEAD_GLOW_MIN = 0.5f;
 constexpr float HEAD_GLOW_PULSE = 0.3f;
 
-// The wings are mesh 3 of the Archangel model (Data\Npc\BloodCastle01.bmd, texture ju01_R.jpg). The Archangel body is
-// the same skeleton and mesh as the Chaos Castle bodies, and the wing bone hangs from the model root, so drawing the
-// Archangel model at the position, angle and size of the monster puts the wings on its back.
+// The wings are mesh 3 of the Archangel model (Data\Npc\BloodCastle01.bmd, texture ju01_R.jpg), skinned to bone 45
+// only. The Archangel has the same skeleton as the Chaos Castle bodies, but its only pose leans forward low over the
+// ground (pelvis at 17, the standing Chaos Castle pelvis at 107), so the wing bone is moved to keep the place it has
+// relative to the back (Bip01 Spine1) of the Archangel, on the back of the monster. The wings then follow its back.
 constexpr int WING_MESH = 3;
+constexpr int WING_BONE = 45;
+constexpr int BACK_BONE = 18; // Bip01 Spine1 in both models
+
+// The inverse of a bone matrix (rotation and position only; the bones of Animation without Translate carry no scale).
+void InvertBoneMatrix(const float in[3][4], float out[3][4])
+{
+    for (int r = 0; r < 3; ++r)
+    {
+        for (int c = 0; c < 3; ++c)
+        {
+            out[r][c] = in[c][r];
+        }
+    }
+
+    for (int r = 0; r < 3; ++r)
+    {
+        out[r][3] = -(out[r][0] * in[0][3] + out[r][1] * in[1][3] + out[r][2] * in[2][3]);
+    }
+}
 
 const FallenAngelLook* FindLook(int monsterIndex)
 {
@@ -187,7 +207,8 @@ void RenderFallenAngelWings(CHARACTER* c, OBJECT* o)
     }
 
     BMD* b = &Models[MODEL_NPC_ARCHANGEL];
-    if (b->NumMeshs <= WING_MESH || b->NumActions <= 0 || b->Meshs == nullptr)
+    if (b->NumMeshs <= WING_MESH || b->NumActions <= 0 || b->Meshs == nullptr || b->NumBones <= WING_BONE
+        || o->BoneTransform == nullptr || Models[o->Type].NumBones <= BACK_BONE)
     {
         return;
     }
@@ -209,6 +230,14 @@ void RenderFallenAngelWings(CHARACTER* c, OBJECT* o)
     vec3_t headAngle;
     Vector(0.f, 0.f, 0.f, headAngle);
     b->Animation(wingBones, 0.f, 0.f, 0, o->Angle, headAngle, false, false);
+
+    // wing = monster back x (Archangel back)^-1 x Archangel wing. o->BoneTransform holds the monster's bones of this
+    // frame (its body was drawn just before, with the same angle and without Translate).
+    float archangelBackInverse[3][4];
+    float wingOnBack[3][4];
+    InvertBoneMatrix(wingBones[BACK_BONE], archangelBackInverse);
+    R_ConcatTransforms(archangelBackInverse, wingBones[WING_BONE], wingOnBack);
+    R_ConcatTransforms(o->BoneTransform[BACK_BONE], wingOnBack, wingBones[WING_BONE]);
 
     vec3_t boundingBoxMin, boundingBoxMax;
     Vector(-150.f, -150.f, 0.f, boundingBoxMin);
