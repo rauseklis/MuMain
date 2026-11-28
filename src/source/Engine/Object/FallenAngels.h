@@ -17,6 +17,12 @@ bool IsFallenAngel(int monsterIndex);
 /// Whether the fallen angel shoots arrows with its normal attack (the Elf).
 bool IsFallenAngelArcher(int monsterIndex);
 
+/// The attack action of the fallen angel's body which looks like a plain hit.
+int GetFallenAngelAttackAction(int monsterIndex);
+
+/// Shows the flying pose of a fallen angel (its standing pose with bent knees), for standing and moving.
+void SetFallenAngelIdle(CHARACTER* c);
+
 /// Lifts a living fallen angel above the ground with a gentle bob. Called every frame before the body is placed.
 void HoverFallenAngel(CHARACTER* c, OBJECT* o);
 

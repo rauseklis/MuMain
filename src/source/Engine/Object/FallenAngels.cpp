@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Engine/Object/FallenAngels.h"
+#include "Engine/AI/ZzzAI.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzOpenData.h"
 #include "Render/Effects/ZzzEffect.h"
@@ -19,21 +20,33 @@ struct FallenAngelLook
     int bodyType;                // MODEL_CHAOS_CASTLE_KNIGHT / _ELF / _WIZARD
     int weapon;                  // right hand; the left hand stays empty
     bool archer;                 // shoots an arrow with its normal attack
+    int attackAction;            // the swing of its body which looks like a plain hit
 };
 
 // The Chaos Castle has only three bodies (Knight, Elf, Wizard). The Lord uses the Knight body, the Summoner the Wizard
-// body; the weapon and the skill tell them apart.
+// body; the weapon and the skill tell them apart. The plain hit is ATTACK1 of the Knight body (its ATTACK2 is a skill
+// strike) and ATTACK2 of the Wizard body (its ATTACK1 is the forward cast the Chaos Castle shows as a laser); the two
+// attacks of the Elf body are the same.
 constexpr FallenAngelLook FALLEN_ANGEL_LOOKS[] = {
     {MONSTER_FALLEN_KNIGHT, MONSTER_MODEL_CHAOSCASTLE_KNIGHT, MODEL_CHAOS_CASTLE_KNIGHT,
-     MODEL_DIVINE_SWORD_OF_ARCHANGEL, false},
+     MODEL_DIVINE_SWORD_OF_ARCHANGEL, false, MONSTER01_ATTACK1},
     {MONSTER_FALLEN_LORD, MONSTER_MODEL_CHAOSCASTLE_KNIGHT, MODEL_CHAOS_CASTLE_KNIGHT,
-     MODEL_DIVINE_SCEPTER_OF_ARCHANGEL, false},
-    {MONSTER_FALLEN_ELF, MONSTER_MODEL_CHAOSCASTLE_ELF, MODEL_CHAOS_CASTLE_ELF, MODEL_DIVINE_CB_OF_ARCHANGEL, true},
+     MODEL_DIVINE_SCEPTER_OF_ARCHANGEL, false, MONSTER01_ATTACK1},
+    {MONSTER_FALLEN_ELF, MONSTER_MODEL_CHAOSCASTLE_ELF, MODEL_CHAOS_CASTLE_ELF, MODEL_DIVINE_CB_OF_ARCHANGEL, true,
+     MONSTER01_ATTACK2},
     {MONSTER_FALLEN_WIZARD, MONSTER_MODEL_CHAOSCASTLE_WIZARD, MODEL_CHAOS_CASTLE_WIZARD,
-     MODEL_DIVINE_STAFF_OF_ARCHANGEL, false},
+     MODEL_DIVINE_STAFF_OF_ARCHANGEL, false, MONSTER01_ATTACK2},
     {MONSTER_FALLEN_SUMMONER, MONSTER_MODEL_CHAOSCASTLE_WIZARD, MODEL_CHAOS_CASTLE_WIZARD,
-     MODEL_DIVINE_STICK_OF_ARCHANGEL, false},
+     MODEL_DIVINE_STICK_OF_ARCHANGEL, false, MONSTER01_ATTACK2},
 };
+
+// The flying pose: an eighth action added to the Chaos Castle bodies (which have seven: stop 1, stop 2, walk, attack
+// 1, attack 2, shock, die). It is their standing pose with the legs of the Archangel, whose only pose flies with one
+// knee bent. The bodies share the skeleton with the Archangel, so its leg bones fit. The real Chaos Castle monsters
+// never use this action.
+constexpr int CHAOS_CASTLE_ACTIONS = 7;
+constexpr int FLY_ACTION = CHAOS_CASTLE_ACTIONS;
+constexpr int LEG_BONES[] = {3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15}; // thigh, calf, foot, toes; left and right
 
 // The Chaos Castle monsters are drawn at 0.9.
 constexpr float BODY_SCALE = 0.9f;
@@ -101,6 +114,109 @@ const FallenAngelLook* FindLook(int monsterIndex)
     return nullptr;
 }
 
+bool IsLegBone(int bone)
+{
+    for (const int leg : LEG_BONES)
+    {
+        if (leg == bone)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void CopyVector4(const vec4_t from, vec4_t to)
+{
+    for (int i = 0; i < 4; ++i)
+    {
+        to[i] = from[i];
+    }
+}
+
+// Adds the flying pose to a Chaos Castle body, once per loaded model (a model loaded again starts without it).
+void EnsureFlyAction(BMD* body)
+{
+    const BMD* angel = &Models[MODEL_NPC_ARCHANGEL];
+    if (body->NumActions != CHAOS_CASTLE_ACTIONS || body->Actions == nullptr || body->Bones == nullptr
+        || angel->NumActions < 1 || angel->Actions == nullptr || angel->Bones == nullptr)
+    {
+        return;
+    }
+
+    const Action_t& stop = body->Actions[MONSTER01_STOP1];
+    const int keys = stop.NumAnimationKeys;
+    const int angelKeys = angel->Actions[0].NumAnimationKeys;
+    if (keys <= 0 || angelKeys <= 0)
+    {
+        return;
+    }
+
+    auto* actions = new Action_t[CHAOS_CASTLE_ACTIONS + 1]();
+    for (int i = 0; i < CHAOS_CASTLE_ACTIONS; ++i)
+    {
+        actions[i] = body->Actions[i];
+    }
+    actions[FLY_ACTION] = stop;
+    actions[FLY_ACTION].LockPositions = false; // the positions array belongs to the stop action
+    actions[FLY_ACTION].Positions = nullptr;
+
+    for (int i = 0; i < body->NumBones; ++i)
+    {
+        Bone_t* bone = &body->Bones[i];
+        if (bone->Dummy || bone->BoneMatrixes == nullptr)
+        {
+            continue;
+        }
+
+        auto* matrixes = new BoneMatrix_t[CHAOS_CASTLE_ACTIONS + 1]();
+        for (int j = 0; j < CHAOS_CASTLE_ACTIONS; ++j)
+        {
+            matrixes[j] = bone->BoneMatrixes[j];
+        }
+
+        const BoneMatrix_t& from = bone->BoneMatrixes[MONSTER01_STOP1];
+        const BoneMatrix_t* angelLeg = nullptr;
+        if (IsLegBone(i) && i < angel->NumBones && !angel->Bones[i].Dummy && angel->Bones[i].BoneMatrixes != nullptr
+            && angel->Bones[i].BoneMatrixes[0].Rotation != nullptr && angel->Bones[i].BoneMatrixes[0].Quaternion != nullptr)
+        {
+            angelLeg = &angel->Bones[i].BoneMatrixes[0];
+        }
+
+        BoneMatrix_t& fly = matrixes[FLY_ACTION];
+        fly.Position = new vec3_t[keys]();
+        fly.Rotation = new vec3_t[keys]();
+        fly.Quaternion = new vec4_t[keys]();
+        for (int k = 0; k < keys; ++k)
+        {
+            if (from.Position != nullptr)
+            {
+                VectorCopy(from.Position[k], fly.Position[k]);
+            }
+
+            if (angelLeg != nullptr)
+            {
+                const int angelKey = k * angelKeys / keys;
+                VectorCopy(angelLeg->Rotation[angelKey], fly.Rotation[k]);
+                CopyVector4(angelLeg->Quaternion[angelKey], fly.Quaternion[k]);
+            }
+            else if (from.Rotation != nullptr && from.Quaternion != nullptr)
+            {
+                VectorCopy(from.Rotation[k], fly.Rotation[k]);
+                CopyVector4(from.Quaternion[k], fly.Quaternion[k]);
+            }
+        }
+
+        delete[] bone->BoneMatrixes;
+        bone->BoneMatrixes = matrixes;
+    }
+
+    delete[] body->Actions;
+    body->Actions = actions;
+    body->NumActions = CHAOS_CASTLE_ACTIONS + 1;
+}
+
 bool HeadPosition(const OBJECT* o, vec3_t position)
 {
     const BMD* b = &Models[o->Type];
@@ -126,8 +242,9 @@ CHARACTER* CreateFallenAngel(EMonsterType type, int key, int positionX, int posi
         return nullptr;
     }
 
+    OpenNpc(MODEL_NPC_ARCHANGEL); // for the wings and the flying legs
     OpenMonsterModel(look->bodyModel);
-    OpenNpc(MODEL_NPC_ARCHANGEL); // for the wings
+    EnsureFlyAction(&Models[look->bodyType]);
     CHARACTER* c = CreateCharacter(key, look->bodyType, positionX, positionY);
     c->Object.Scale = BODY_SCALE;
     c->Object.LightEnable = false; // see BODY_LIGHT_FACTOR
@@ -150,6 +267,21 @@ bool IsFallenAngelArcher(int monsterIndex)
     return look != nullptr && look->archer;
 }
 
+int GetFallenAngelAttackAction(int monsterIndex)
+{
+    const FallenAngelLook* look = FindLook(monsterIndex);
+    return look != nullptr ? look->attackAction : MONSTER01_ATTACK1;
+}
+
+void SetFallenAngelIdle(CHARACTER* c)
+{
+    OBJECT* o = &c->Object;
+    BMD* body = &Models[o->Type];
+    EnsureFlyAction(body);
+    const int idle = body->NumActions > FLY_ACTION ? FLY_ACTION : MONSTER01_STOP1;
+    SetAction(o, idle);
+}
+
 void HoverFallenAngel(CHARACTER* c, OBJECT* o)
 {
     if (!IsFallenAngel(c->MonsterIndex))
@@ -163,6 +295,12 @@ void HoverFallenAngel(CHARACTER* c, OBJECT* o)
         // A dying fallen angel sinks down to the ground instead of hanging in the air.
         o->Position[2] = std::max(ground, o->Position[2] - DEATH_FALL_SPEED * FPS_ANIMATION_FACTOR);
         return;
+    }
+
+    // Standing or walking it shows the flying pose (SetPlayerStop and SetPlayerWalk set the standing pose or keep it).
+    if (o->CurrentAction == MONSTER01_STOP1 || o->CurrentAction == MONSTER01_STOP2 || o->CurrentAction == MONSTER01_WALK)
+    {
+        SetFallenAngelIdle(c);
     }
 
     const float bob = sinf(static_cast<float>(WorldTime) * HOVER_BOB_SPEED) * HOVER_BOB;
