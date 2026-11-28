@@ -158,3 +158,7 @@ an inventory item, text readable and not clipped. Compare against the log line f
   clamped to 0..640), world overlays (name tags, tooltips, health bars, chat bubbles, shop titles) and the legacy
   login / character / loading screens use it; `WorldToScreen` returns coordinates in it. Weather, smoke and
   fog layers keep the window-wide stretch on purpose (`ScreenOverlayTransform`).
+- PR 5: the Resolution list in the options window is the approved sizes (640x480, 800x600, 1024x768,
+  1280x720, 1366x768, 1440x900, 1280x1024, 1536x864, 1600x900, 1680x1050, 1920x1080, 2560x1080, 2560x1440,
+  3440x1440, 3840x2160) that fit the monitor, ordered by total pixel count (ties by width) so the order is the
+  same on every run. In true fullscreen a size the monitor does not support snaps to its nearest mode.

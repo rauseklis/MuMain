@@ -312,6 +312,28 @@ TEST_CASE("display resolution options use unique supported sizes [ui][options]")
     CHECK(UI::Options::FindClosestDisplayResolutionIndex(resolutions, 1366, 768) == 0);
 }
 
+TEST_CASE("the resolution list is the approved sizes, smallest to largest, within the desktop [ui][options]")
+{
+    const auto fullHd = UI::Options::ApprovedResolutionsFor(1920, 1080);
+    const std::vector<UI::Options::DisplayResolution> expected = {
+        {640, 480},   {800, 600},  {1024, 768}, {1280, 720},  {1366, 768},  {1440, 900},
+        {1280, 1024}, {1536, 864}, {1600, 900}, {1680, 1050}, {1920, 1080},
+    };
+    REQUIRE(fullHd.size() == expected.size());
+    for (size_t i = 0; i < expected.size(); ++i)
+        CHECK(fullHd[i] == expected[i]);
+
+    CHECK(UI::Options::ApprovedResolutionsFor(3840, 2160).size() == 15);
+    CHECK(UI::Options::ApprovedResolutionsFor(3840, 2160).back() == UI::Options::DisplayResolution(3840, 2160));
+    CHECK(UI::Options::ApprovedResolutionsFor(320, 200).empty());
+    CHECK(UI::Options::ApprovedResolutionsFor(1920, 1080) == UI::Options::ApprovedResolutionsFor(1920, 1080));
+
+    std::vector<UI::Options::DisplayResolution> tie = {{1600, 900}, {1200, 1200}, {1440, 1000}};
+    UI::Options::SortByPixelCount(tie);
+    CHECK(tie[0] == UI::Options::DisplayResolution(1200, 1200));
+    CHECK(tie[2] == UI::Options::DisplayResolution(1600, 900));
+}
+
 TEST_CASE("VSync preference defaults on and remains mutable [config][render]")
 {
     CHECK(CfgDefaults::CfgDefaultVSync);
