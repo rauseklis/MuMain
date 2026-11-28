@@ -2108,8 +2108,6 @@ bool M34CryWolf1st::CreateMist(PARTICLE* pParticleObj)
 
 void M34CryWolf1st::RenderBaseSmoke(void)
 {
-    // Weather and smoke layers cover the whole window, so they use the full-screen stretch.
-    const UI::Scaling::ScopedActiveTransform fullScreen(UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight));
     EnableAlphaTest();
 
     const DWORD smokeColor = RGBA(102, 102, 115, 255);

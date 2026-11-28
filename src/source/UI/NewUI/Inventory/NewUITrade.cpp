@@ -631,8 +631,10 @@ void CNewUITrade::ProcessToReceiveTradeResult(LPPTRADE pTradeData)
         InitTradeInfo();
 
         int x = 260 * MouseX / REFERENCE_WIDTH;
-        SetCursorPos(UI::Scaling::WindowPixelX(static_cast<float>(x)),
-                     UI::Scaling::WindowPixelY(static_cast<float>(MouseY)));
+        SetCursorPos(UI::Scaling::WindowPixelX(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight),
+                                               static_cast<float>(x)),
+                     UI::Scaling::WindowPixelY(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight),
+                                               static_cast<float>(MouseY)));
 
         wchar_t szTempID[MAX_USERNAME_SIZE + 1]{ };
         CMultiLanguage::ConvertFromUtf8(szTempID, pTradeData->ID, MAX_USERNAME_SIZE);

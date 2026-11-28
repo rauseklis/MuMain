@@ -90,16 +90,14 @@ UI::Scaling::Transform UI::Scaling::ReferenceTransform(int windowWidth, int wind
     return BottomHudCenterTransform(windowWidth, windowHeight);
 }
 
-int UI::Scaling::WindowPixelX(float logicalX)
+int UI::Scaling::WindowPixelX(int windowWidth, int windowHeight, float logicalX)
 {
-    const Transform reference = ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
-    return static_cast<int>(std::lround(PositionX(reference, logicalX)));
+    return static_cast<int>(std::lround(PositionX(ReferenceTransform(windowWidth, windowHeight), logicalX)));
 }
 
-int UI::Scaling::WindowPixelY(float logicalY)
+int UI::Scaling::WindowPixelY(int windowWidth, int windowHeight, float logicalY)
 {
-    const Transform reference = ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
-    return static_cast<int>(std::lround(PositionY(reference, logicalY)));
+    return static_cast<int>(std::lround(PositionY(ReferenceTransform(windowWidth, windowHeight), logicalY)));
 }
 
 UI::Scaling::Viewport UI::Scaling::FullReferenceViewport()

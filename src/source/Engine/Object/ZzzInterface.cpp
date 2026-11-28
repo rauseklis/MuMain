@@ -1913,8 +1913,10 @@ void SendMove(CHARACTER* c, OBJECT* o)
         {
 #endif	// WINDOWMODE
             int x = REFERENCE_WIDTH * MouseX / 260;
-            SetCursorPos(UI::Scaling::WindowPixelX(static_cast<float>(x)),
-                         UI::Scaling::WindowPixelY(static_cast<float>(MouseY)));
+            SetCursorPos(UI::Scaling::WindowPixelX(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight),
+                                                   static_cast<float>(x)),
+                         UI::Scaling::WindowPixelY(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight),
+                                                   static_cast<float>(MouseY)));
 #ifdef WINDOWMODE
         }
 #endif	// WINDOWMODE

@@ -595,9 +595,6 @@ namespace battleCastle
         if (gMapManager.InBattleCastle() == false) return;
         if (IsBattleCastleStart() == false) return;
 
-        // Weather and smoke layers cover the whole window, so they use the full-screen stretch.
-        const UI::Scaling::ScopedActiveTransform fullScreen(
-            UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight));
         EnableAlphaTest();
 
         const DWORD smokeColor = RGBA(77, 77, 64, 255);

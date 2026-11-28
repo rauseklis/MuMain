@@ -81,8 +81,8 @@ namespace UI::Scaling
     Transform LegacyUiTransform(int windowWidth, int windowHeight);
     Transform PanelTransform(int windowWidth, int windowHeight);
     // Window pixel of a logical point in the default 2D space (where the mouse is warped or an IME window is placed).
-    int WindowPixelX(float logicalX);
-    int WindowPixelY(float logicalY);
+    int WindowPixelX(int windowWidth, int windowHeight, float logicalX);
+    int WindowPixelY(int windowWidth, int windowHeight, float logicalY);
     // Uniform scale of the 640x480 reference inside the window; the one scale the cursor is drawn with.
     float ReferenceUniformScale(int windowWidth, int windowHeight);
     // Uniform transform for the mouse cursor: square pixels, hotspot exactly at the window position (windowX, windowY).

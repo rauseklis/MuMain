@@ -6736,8 +6736,10 @@ BOOL ReceiveTalk(const BYTE* ReceiveBuffer, BOOL bEncrypted)
     {
 #endif // WINDOWMODE
         int x = 260 * MouseX / REFERENCE_WIDTH;
-        SetCursorPos(UI::Scaling::WindowPixelX(static_cast<float>(x)),
-                     UI::Scaling::WindowPixelY(static_cast<float>(MouseY)));
+        SetCursorPos(UI::Scaling::WindowPixelX(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight),
+                                               static_cast<float>(x)),
+                     UI::Scaling::WindowPixelY(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight),
+                                               static_cast<float>(MouseY)));
 #ifdef WINDOWMODE
     }
 #endif // WINDOWMODE

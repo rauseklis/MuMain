@@ -2329,8 +2329,6 @@ bool GMEmpireGuardian1::CreateRain(PARTICLE* o)
 
 void GMEmpireGuardian1::RenderFrontSideVisual()
 {
-    // Weather and smoke layers cover the whole window, so they use the full-screen stretch.
-    const UI::Scaling::ScopedActiveTransform fullScreen(UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight));
     switch (m_iWeather)
     {
     case WEATHER_FOG:

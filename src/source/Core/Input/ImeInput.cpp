@@ -23,8 +23,10 @@ namespace Input::IME
     {
         COMPOSITIONFORM comForm;
         comForm.dwStyle = CFS_POINT;
-        comForm.ptCurrentPos.x = UI::Scaling::WindowPixelX(x);
-        comForm.ptCurrentPos.y = UI::Scaling::WindowPixelY(y);
+        comForm.ptCurrentPos.x =
+            UI::Scaling::WindowPixelX(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight), x);
+        comForm.ptCurrentPos.y =
+            UI::Scaling::WindowPixelY(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight), y);
         SetRect(&comForm.rcArea, 0, 0, WindowWidth, WindowHeight);
 
         HWND hWnd = ImmGetDefaultIMEWnd(g_hWnd);
