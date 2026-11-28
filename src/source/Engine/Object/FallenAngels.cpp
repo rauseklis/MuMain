@@ -139,8 +139,9 @@ void CopyVector4(const vec4_t from, vec4_t to)
 void EnsureFlyAction(BMD* body)
 {
     const BMD* angel = &Models[MODEL_NPC_ARCHANGEL];
-    if (body->NumActions != CHAOS_CASTLE_ACTIONS || body->Actions == nullptr || body->Bones == nullptr
-        || angel->NumActions < 1 || angel->Actions == nullptr || angel->Bones == nullptr)
+    const bool bodyLoaded = body->Actions != nullptr && body->Bones != nullptr;
+    const bool angelLoaded = angel->NumActions >= 1 && angel->Actions != nullptr && angel->Bones != nullptr;
+    if (body->NumActions != CHAOS_CASTLE_ACTIONS || !bodyLoaded || !angelLoaded)
     {
         return;
     }
@@ -178,10 +179,14 @@ void EnsureFlyAction(BMD* body)
 
         const BoneMatrix_t& from = bone->BoneMatrixes[MONSTER01_STOP1];
         const BoneMatrix_t* angelLeg = nullptr;
-        if (IsLegBone(i) && i < angel->NumBones && !angel->Bones[i].Dummy && angel->Bones[i].BoneMatrixes != nullptr
-            && angel->Bones[i].BoneMatrixes[0].Rotation != nullptr && angel->Bones[i].BoneMatrixes[0].Quaternion != nullptr)
+        const Bone_t* angelBone = i < angel->NumBones ? &angel->Bones[i] : nullptr;
+        if (IsLegBone(i) && angelBone != nullptr && !angelBone->Dummy && angelBone->BoneMatrixes != nullptr)
         {
-            angelLeg = &angel->Bones[i].BoneMatrixes[0];
+            const BoneMatrix_t* angelPose = &angelBone->BoneMatrixes[0];
+            if (angelPose->Rotation != nullptr && angelPose->Quaternion != nullptr)
+            {
+                angelLeg = angelPose;
+            }
         }
 
         BoneMatrix_t& fly = matrixes[FLY_ACTION];
@@ -298,7 +303,8 @@ void HoverFallenAngel(CHARACTER* c, OBJECT* o)
     }
 
     // Standing or walking it shows the flying pose (SetPlayerStop and SetPlayerWalk set the standing pose or keep it).
-    if (o->CurrentAction == MONSTER01_STOP1 || o->CurrentAction == MONSTER01_STOP2 || o->CurrentAction == MONSTER01_WALK)
+    const int action = o->CurrentAction;
+    if (action == MONSTER01_STOP1 || action == MONSTER01_STOP2 || action == MONSTER01_WALK)
     {
         SetFallenAngelIdle(c);
     }
@@ -345,8 +351,9 @@ void RenderFallenAngelWings(CHARACTER* c, OBJECT* o)
     }
 
     BMD* b = &Models[MODEL_NPC_ARCHANGEL];
-    if (b->NumMeshs <= WING_MESH || b->NumActions <= 0 || b->Meshs == nullptr || b->NumBones <= WING_BONE
-        || o->BoneTransform == nullptr || Models[o->Type].NumBones <= BACK_BONE)
+    const bool wingsLoaded = b->Meshs != nullptr && b->NumMeshs > WING_MESH && b->NumBones > WING_BONE;
+    const bool bodyLoaded = o->BoneTransform != nullptr && Models[o->Type].NumBones > BACK_BONE;
+    if (!wingsLoaded || b->NumActions <= 0 || !bodyLoaded)
     {
         return;
     }
