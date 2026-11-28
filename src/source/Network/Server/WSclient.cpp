@@ -12,6 +12,7 @@
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/DarkSkeletons.h"
+#include "Engine/Object/FallenAngels.h"
 #include "Engine/Object/ZzzInterface.h"
 #include "UI/Chat/Whisper.h"
 #include "Core/Input/ImeInput.h"
@@ -4268,6 +4269,18 @@ BOOL ReceiveMagic(const BYTE* ReceiveBuffer, int Size, BOOL bEncrypted)
         sc->SkillSuccess = (Success != 0);
         sc->Skill = MagicNumber;
     }
+
+    // A fallen angel has a Chaos Castle body with the monster actions only; the player branches below would set player
+    // actions it doesn't have (Force sets PLAYER_ATTACK_STRIKE). It swings like a monster, and the effect of the skill
+    // (Force waves, Energy Ball, Drain Life) is created from sc->Skill when the attack lands.
+    if (IsFallenAngel(sc->MonsterIndex))
+    {
+        SetPlayerAttack(sc);
+        so->AnimationFrame = 0;
+        sc->AttackTime = 1;
+        return TRUE;
+    }
+
     switch (MagicNumber)
     {
     case AT_SKILL_MONSTER_SUMMON:

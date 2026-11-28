@@ -12,6 +12,7 @@
 #include "Render/Items/RoyalMaceFlames.h"
 #include "Engine/Object/ArenaWarriors.h"
 #include "Engine/Object/DarkSkeletons.h"
+#include "Engine/Object/FallenAngels.h"
 #include "Core/Time/FrameTiming.h"
 #include <execution>
 #include <algorithm>
@@ -4081,6 +4082,8 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
         AddObjectDescription(ID, o->Position);
     }
 
+    HoverFallenAngel(c, o);
+
     BMD* b = &Models[o->Type];
     VectorCopy(o->Position, b->BodyOrigin);
     b->BodyScale = o->Scale;
@@ -4888,7 +4891,8 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
                     CreateArrows(c, o, to, FindHotKey((c->Skill)), 0, (c->Skill));
             }
 
-            if (o->Type == MODEL_HUNTER || o->Type == MODEL_VALKYRIE || o->Type == MODEL_SOLDIER)
+            if (o->Type == MODEL_HUNTER || o->Type == MODEL_VALKYRIE || o->Type == MODEL_SOLDIER
+                || IsFallenAngelArcher(c->MonsterIndex))
             {
                 CreateArrows(c, o, to, 0, 0);
             }
@@ -8703,6 +8707,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                 RenderObject(o, Translate, Select, 0);
             }
         }
+
+        RenderFallenAngelWings(c, o);
     }
 
     if ((
@@ -9304,6 +9310,7 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
         DarkenDarkSkeletonLight(c->Light);
         RenderDarkSkeletonGlow(c, o);
     }
+    ApplyFallenAngelLight(c, o, Light);
 
     if (o->Type == MODEL_DARK_PHEONIX_SHIELD)
     {
@@ -13444,6 +13451,13 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
     }
 
     c = CreateDarkSkeleton(Type, Key, PositionX, PositionY);
+    if (c != NULL)
+    {
+        Setting_Monster(c, Type, PositionX, PositionY);
+        return c;
+    }
+
+    c = CreateFallenAngel(Type, Key, PositionX, PositionY);
     if (c != NULL)
     {
         Setting_Monster(c, Type, PositionX, PositionY);

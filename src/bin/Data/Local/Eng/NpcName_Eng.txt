@@ -689,4 +689,9 @@
 1111	1	"Dark Skeleton"	
 1112	1	"Dark Reaper"	
 1113	1	"Dark Mage"	
+1114	1	"Fallen Knight"	
+1115	1	"Fallen Lord"	
+1116	1	"Fallen Elf"	
+1117	1	"Fallen Wizard"	
+1118	1	"Fallen Summoner"	
 end			
