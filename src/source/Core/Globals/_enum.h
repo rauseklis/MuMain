@@ -5237,7 +5237,13 @@ enum EMonsterType : int
     MONSTER_ARENA_DRAGON_KNIGHT_WARRIOR = 1110,
     MONSTER_DARK_SKELETON = 1111,
     MONSTER_DARK_REAPER = 1112,
-    MONSTER_DARK_MAGE = 1113
+    MONSTER_DARK_MAGE = 1113,
+    // The fallen angels (see FallenAngels.cpp): Chaos Castle bodies with the Blood Castle Archangel wings.
+    MONSTER_FALLEN_KNIGHT = 1114,
+    MONSTER_FALLEN_LORD = 1115,
+    MONSTER_FALLEN_ELF = 1116,
+    MONSTER_FALLEN_WIZARD = 1117,
+    MONSTER_FALLEN_SUMMONER = 1118
 };
 
 enum

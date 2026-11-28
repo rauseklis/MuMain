@@ -13,6 +13,7 @@
 #include "Engine/Object/ArenaWarriors.h"
 #include "Engine/Object/BloodCastleAngels.h"
 #include "Engine/Object/DarkSkeletons.h"
+#include "Engine/Object/FallenAngels.h"
 #include "Core/Time/FrameTiming.h"
 #include <execution>
 #include <algorithm>
@@ -468,6 +469,13 @@ void SetPlayerStop(CHARACTER* c)
 
 void SetPlayerWalk(CHARACTER* c)
 {
+    // The fallen angels fly: they keep their flying pose while they move instead of running.
+    if (IsFallenAngel(c->MonsterIndex))
+    {
+        SetFallenAngelIdle(c);
+        return;
+    }
+
     const bool usesSwimmingMovement = UsesSwimmingMovement();
 
     if (c->SafeZone)
@@ -1276,6 +1284,13 @@ void SetPlayerAttack(CHARACTER* c)
             if (SEASON3C::GMSwampOfQuiet::SetCurrentActionMonster(c, o) == true) Success = false;
 
             if (TheMapProcess().SetCurrentActionMonster(c, o) == true) Success = false;
+
+            // The fallen angels always swing with the attack of their body which looks like a plain hit.
+            if (IsFallenAngel(c->MonsterIndex))
+            {
+                SetAction(&c->Object, GetFallenAngelAttackAction(c->MonsterIndex));
+                Success = false;
+            }
 
             if (Success)
             {
@@ -4082,6 +4097,8 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
         AddObjectDescription(ID, o->Position);
     }
 
+    HoverFallenAngel(c, o);
+
     BMD* b = &Models[o->Type];
     VectorCopy(o->Position, b->BodyOrigin);
     b->BodyScale = o->Scale;
@@ -4889,7 +4906,8 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
                     CreateArrows(c, o, to, FindHotKey((c->Skill)), 0, (c->Skill));
             }
 
-            if (o->Type == MODEL_HUNTER || o->Type == MODEL_VALKYRIE || o->Type == MODEL_SOLDIER)
+            if (o->Type == MODEL_HUNTER || o->Type == MODEL_VALKYRIE || o->Type == MODEL_SOLDIER
+                || IsFallenAngelArcher(c->MonsterIndex))
             {
                 CreateArrows(c, o, to, 0, 0);
             }
@@ -8704,6 +8722,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                 RenderObject(o, Translate, Select, 0);
             }
         }
+
+        RenderFallenAngelWings(c, o);
     }
 
     if ((
@@ -9311,6 +9331,7 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
         DarkenDarkSkeletonLight(c->Light);
         RenderDarkSkeletonGlow(c, o);
     }
+    ApplyFallenAngelLight(c, o, Light);
 
     if (o->Type == MODEL_DARK_PHEONIX_SHIELD)
     {
@@ -13451,6 +13472,13 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
     }
 
     c = CreateDarkSkeleton(Type, Key, PositionX, PositionY);
+    if (c != NULL)
+    {
+        Setting_Monster(c, Type, PositionX, PositionY);
+        return c;
+    }
+
+    c = CreateFallenAngel(Type, Key, PositionX, PositionY);
     if (c != NULL)
     {
         Setting_Monster(c, Type, PositionX, PositionY);
