@@ -153,3 +153,8 @@ an inventory item, text readable and not clipped. Compare against the log line f
   sizes are already physical pixels). Text is rasterised at `base x U` (11 / 22 / 13 pt at 640x480) and rebuilt
   when the resolution changes, so it grows in step with the panels. The main frame, minimap and hotkey windows
   moved to the centred HUD scale.
+- PR 4: the default 2D space is now `ReferenceTransform` (the 640 x 480 reference, uniform, centred horizontally,
+  bottom-aligned, the same space as the bottom HUD) instead of the stretched overlay. The mouse (no longer
+  clamped to 0..640), world overlays (name tags, tooltips, health bars, chat bubbles, shop titles) and the legacy
+  login / character / loading screens use it; `WorldToScreen` returns coordinates in it. Weather, smoke and
+  fog layers keep the window-wide stretch on purpose (`ScreenOverlayTransform`).

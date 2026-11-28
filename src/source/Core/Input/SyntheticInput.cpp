@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <cstdint>
 #include <string>
 
@@ -30,8 +31,6 @@ extern unsigned int WindowHeight;
 
 namespace
 {
-constexpr int ReferenceWidth = 640;
-constexpr int ReferenceHeight = 480;
 
 enum class Kind : std::uint8_t
 {
@@ -119,9 +118,9 @@ void ApplyPointerPosition()
     g_fWindowMouseX = g_injection.windowX;
     g_fWindowMouseY = g_injection.windowY;
     const auto transform =
-        UI::Scaling::ScreenOverlayTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
-    MouseX = std::clamp(static_cast<int>(UI::Scaling::LogicalX(transform, g_injection.windowX)), 0, ReferenceWidth);
-    MouseY = std::clamp(static_cast<int>(UI::Scaling::LogicalY(transform, g_injection.windowY)), 0, ReferenceHeight);
+        UI::Scaling::ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
+    MouseX = static_cast<int>(std::floor(UI::Scaling::LogicalX(transform, g_injection.windowX)));
+    MouseY = static_cast<int>(std::floor(UI::Scaling::LogicalY(transform, g_injection.windowY)));
     g_iNoMouseTime = 0;
 }
 

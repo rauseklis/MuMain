@@ -918,9 +918,10 @@ void HandleMouseMotion(float winX, float winY)
 {
     g_fWindowMouseX = winX;
     g_fWindowMouseY = winY;
-    const auto transform = UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight);
-    MouseX = std::clamp(static_cast<int>(UI::Scaling::LogicalX(transform, winX)), 0, REFERENCE_WIDTH);
-    MouseY = std::clamp(static_cast<int>(UI::Scaling::LogicalY(transform, winY)), 0, REFERENCE_HEIGHT);
+    // Not clamped to 0..640: on a wide window the world and the screen edges lie outside the centred 640 x 480 block.
+    const auto transform = UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight);
+    MouseX = static_cast<int>(std::floor(UI::Scaling::LogicalX(transform, winX)));
+    MouseY = static_cast<int>(std::floor(UI::Scaling::LogicalY(transform, winY)));
 
     static bool firstMotionLogged = false;
     if (InputDiagnosticsEnabled() && !firstMotionLogged)
@@ -1034,7 +1035,7 @@ void HandleWindowResize(int width, int height)
     WindowWidth = width;
     WindowHeight = height;
     CInput::Instance().SetScreenSize(WindowWidth, WindowHeight);
-    UI::Scaling::SetActiveTransform(UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight));
+    UI::Scaling::SetActiveTransform(UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight));
     OpenglWindowWidth = WindowWidth;
     OpenglWindowHeight = WindowHeight;
     UpdateResolutionDependentSystems();
@@ -2003,7 +2004,7 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
                                                      _countof(m_Password));
     }
 
-    const auto screenTransform = UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight);
+    const auto screenTransform = UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight);
     UI::Scaling::SetActiveTransform(screenTransform);
     g_fWindowMouseX = static_cast<float>(WindowWidth) * 0.5f;
     g_fWindowMouseY = static_cast<float>(WindowHeight) * 0.5f;

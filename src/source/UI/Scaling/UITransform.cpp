@@ -85,6 +85,23 @@ UI::Scaling::Transform UI::Scaling::ScreenOverlayTransform(int windowWidth, int 
     };
 }
 
+UI::Scaling::Transform UI::Scaling::ReferenceTransform(int windowWidth, int windowHeight)
+{
+    return BottomHudCenterTransform(windowWidth, windowHeight);
+}
+
+int UI::Scaling::WindowPixelX(float logicalX)
+{
+    const Transform reference = ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
+    return static_cast<int>(std::lround(PositionX(reference, logicalX)));
+}
+
+int UI::Scaling::WindowPixelY(float logicalY)
+{
+    const Transform reference = ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
+    return static_cast<int>(std::lround(PositionY(reference, logicalY)));
+}
+
 UI::Scaling::Viewport UI::Scaling::FullReferenceViewport()
 {
     return {0, 0, kReferenceWidth, kReferenceHeight};
@@ -92,9 +109,7 @@ UI::Scaling::Viewport UI::Scaling::FullReferenceViewport()
 
 UI::Scaling::Transform UI::Scaling::LegacyUiTransform(int windowWidth, int windowHeight)
 {
-    Transform transform = ScreenOverlayTransform(windowWidth, windowHeight);
-    transform.typographyScale = 1.0f;
-    return transform;
+    return ReferenceTransform(windowWidth, windowHeight);
 }
 
 UI::Scaling::Transform UI::Scaling::PanelTransform(int windowWidth, int windowHeight)
@@ -255,7 +270,7 @@ bool UI::Scaling::BottomHudContainsWindowPoint(int windowWidth, int windowHeight
 UI::Scaling::Transform UI::Scaling::TransformForLayout(LayoutMode mode, int windowWidth, int windowHeight)
 {
     if (mode == LayoutMode::Hud || mode == LayoutMode::WorldOverlay)
-        return ScreenOverlayTransform(windowWidth, windowHeight);
+        return ReferenceTransform(windowWidth, windowHeight);
     if (mode == LayoutMode::HudLeft)
         return BottomHudLeftTransform(windowWidth, windowHeight);
     if (mode == LayoutMode::HudCenter)

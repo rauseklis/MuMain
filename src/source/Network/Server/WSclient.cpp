@@ -96,6 +96,7 @@
 
 #include "MUHelper/MuHelper.h"
 #include "GameLogic/Items/ItemCategories.h"
+#include "UI/Scaling/UITransform.h"
 
 // "Welcome to <map>" is only interesting for a moment: it fades much sooner than other system messages.
 static constexpr float WELCOME_MESSAGE_VISIBLE_SECONDS = 12.0f;
@@ -6735,7 +6736,8 @@ BOOL ReceiveTalk(const BYTE* ReceiveBuffer, BOOL bEncrypted)
     {
 #endif // WINDOWMODE
         int x = 260 * MouseX / REFERENCE_WIDTH;
-        SetCursorPos((x)*WindowWidth / REFERENCE_WIDTH, (MouseY)*WindowHeight / REFERENCE_HEIGHT);
+        SetCursorPos(UI::Scaling::WindowPixelX(static_cast<float>(x)),
+                     UI::Scaling::WindowPixelY(static_cast<float>(MouseY)));
 #ifdef WINDOWMODE
     }
 #endif // WINDOWMODE

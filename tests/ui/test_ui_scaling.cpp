@@ -204,9 +204,31 @@ TEST_CASE("chat windows anchor to the left edge and event HUD windows stay unifo
     }
 }
 
+TEST_CASE("the default 2D space is uniform, centred and bottom-aligned [ui][scaling]")
+{
+    using UI::Scaling::LayoutMode;
+    for (const auto [width, height] : {std::pair{640, 480}, std::pair{1920, 1080}, std::pair{3440, 1440},
+                                       std::pair{1280, 1024}, std::pair{3840, 2160}})
+    {
+        const auto reference = UI::Scaling::ReferenceTransform(width, height);
+        CHECK(reference.scaleX == doctest::Approx(reference.scaleY));
+        CHECK(UI::Scaling::PositionX(reference, 320.0f) == doctest::Approx(static_cast<float>(width) * 0.5f));
+        CHECK(UI::Scaling::PositionY(reference, 480.0f) == doctest::Approx(static_cast<float>(height)));
+        CHECK(UI::Scaling::LogicalX(reference, UI::Scaling::PositionX(reference, 123.0f)) == doctest::Approx(123.0f));
+
+        for (const LayoutMode mode : {LayoutMode::Hud, LayoutMode::WorldOverlay})
+        {
+            const auto layout = UI::Scaling::TransformForLayout(mode, width, height);
+            CHECK(layout.scaleX == doctest::Approx(reference.scaleX));
+            CHECK(layout.offsetX == doctest::Approx(reference.offsetX));
+        }
+        CHECK(UI::Scaling::LegacyUiTransform(width, height).typographyScale == doctest::Approx(reference.scaleX));
+    }
+}
+
 TEST_CASE("the stretched overlay fills the viewport while dialogs keep their proportions [ui][scaling]")
 {
-    const auto hud = UI::Scaling::TransformForLayout(UI::Scaling::LayoutMode::Hud, 1920, 1080);
+    const auto hud = UI::Scaling::ScreenOverlayTransform(1920, 1080);
     CHECK(UI::Scaling::PositionX(hud, 640.0f) == doctest::Approx(1920.0f));
     CHECK(UI::Scaling::PositionY(hud, 480.0f) == doctest::Approx(1080.0f));
 
@@ -789,15 +811,15 @@ TEST_CASE("bottom HUD hit-region edges block controls and leave the margins free
     CHECK_FALSE(UI::Scaling::BottomHudContainsWindowPoint(1280, 720, 640.0f, 720.0f));
 }
 
-TEST_CASE("legacy UI preserves logical input and world-overlay coordinates [ui][scaling]")
+TEST_CASE("legacy UI uses the default 2D space for input and world-overlay coordinates [ui][scaling]")
 {
     const auto legacy = UI::Scaling::LegacyUiTransform(1280, 720);
-    CHECK(UI::Scaling::PositionX(legacy, 123.0f) == doctest::Approx(246.0f));
+    CHECK(UI::Scaling::PositionX(legacy, 123.0f) == doctest::Approx(344.5f));
     CHECK(UI::Scaling::PositionY(legacy, 45.0f) == doctest::Approx(67.5f));
-    CHECK(UI::Scaling::SizeX(legacy, 190.0f) == doctest::Approx(380.0f));
+    CHECK(UI::Scaling::SizeX(legacy, 190.0f) == doctest::Approx(285.0f));
     CHECK(UI::Scaling::SizeY(legacy, 13.0f) == doctest::Approx(19.5f));
-    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, legacy) == 11);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, legacy) == 13);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, legacy) == 17);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, legacy) == 20);
 }
 
 TEST_CASE("interface policy selects viewport dock and dialog layouts [ui][scaling]")

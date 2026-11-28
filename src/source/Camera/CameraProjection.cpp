@@ -3,6 +3,9 @@
 #include "CameraState.h"
 #include "CameraConfig.h"
 #include "Render/Renderer/MuRenderer.h"
+#include "UI/Scaling/UITransform.h"
+
+#include <cmath>
 
 // External window dimensions
 extern unsigned int WindowWidth;
@@ -81,9 +84,11 @@ void CameraProjection::WorldToScreen(const CameraState& state, const vec3_t worl
     *outX = -(int)(transformPos[0] / state.PerspectiveX / transformPos[2]) + state.ScreenCenterX;
     *outY = (int)(transformPos[1] / state.PerspectiveY / transformPos[2]) + state.ScreenCenterY;
 
-    // Convert to 640×480 reference coordinates
-    *outX = *outX * REFERENCE_WIDTH / (int)WindowWidth;
-    *outY = *outY * REFERENCE_HEIGHT / (int)WindowHeight;
+    // Convert to the logical coordinates of the default 2D space (uniform, centred 640 x 480 reference)
+    const auto reference =
+        UI::Scaling::ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
+    *outX = static_cast<int>(std::floor(UI::Scaling::LogicalX(reference, static_cast<float>(*outX))));
+    *outY = static_cast<int>(std::floor(UI::Scaling::LogicalY(reference, static_cast<float>(*outY))));
 }
 
 void CameraProjection::TransformPosition(const CameraState& state, const vec3_t position,
