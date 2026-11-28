@@ -34,9 +34,8 @@ What was added on top of that:
   3840x2160, limited to what fits the monitor (the largest mode SDL reports), always ordered by total pixel count
   and then width. See `docs/resolution-scaling.md`.
 - **The UI reflows immediately after resolution changes.** Docked side menus
-  scale up to 2.25 times their reference size on large displays, while
-  centered dialogs remain capped at 2 times their reference size. Text grows
-  with the active layout up to the dock scale, shrinking only when needed to
+  and centered dialogs share one scale (the window height over 480, never below
+  1) with no upper limit, and text grows with it, shrinking only when needed to
   fit an existing control.
 
 ## What it stores in `config.ini`
