@@ -124,6 +124,25 @@ UI::Scaling::Transform UI::Scaling::PanelTransform(int windowWidth, int windowHe
     };
 }
 
+float UI::Scaling::ReferenceUniformScale(int windowWidth, int windowHeight)
+{
+    const float widthScale = static_cast<float>(windowWidth) / kReferenceWidth;
+    const float heightScale = static_cast<float>(windowHeight) / kReferenceHeight;
+    return std::min(widthScale, heightScale);
+}
+
+// The offset lines the whole logical pixel under the mouse up with the window position, so the cursor follows the
+// mouse smoothly (logical mouse coordinates are integers) while the scale stays uniform. The tiny bias keeps the
+// floor in ScopedActiveTransform from rounding down on float error.
+UI::Scaling::Transform UI::Scaling::CursorTransform(int windowWidth, int windowHeight, float windowX, float windowY)
+{
+    constexpr float kLogicalPixelBias = 0.001f;
+    const float scale = ReferenceUniformScale(windowWidth, windowHeight);
+    const float logicalX = std::floor(windowX / scale) + kLogicalPixelBias;
+    const float logicalY = std::floor(windowY / scale) + kLogicalPixelBias;
+    return {scale, scale, windowX - logicalX * scale, windowY - logicalY * scale, scale};
+}
+
 float UI::Scaling::BottomHudScale(int windowWidth, int windowHeight)
 {
     const float widthScale = static_cast<float>(windowWidth) / kReferenceWidth;
