@@ -9305,6 +9305,12 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
         RenderDarkSkeletonGlow(c, o);
     }
 
+    if (c->MonsterIndex == MONSTER_FALLEN_GUARDIAN || c->MonsterIndex == MONSTER_FALLEN_SENTINEL)
+    {
+        // Darker "Fallen" tint; still follows the terrain light (day, night, torches).
+        VectorScale(c->Light, 0.5f, c->Light);
+    }
+
     if (o->Type == MODEL_DARK_PHEONIX_SHIELD)
     {
         Vector(.6f, .6f, .6f, c->Light);
@@ -13461,6 +13467,25 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         c->Weapon[0].Type = -1;
         c->Weapon[1].Type = -1;
         wcscpy(c->ID, L"Clerk");
+        break;
+
+    case MONSTER_FALLEN_GUARDIAN: // 650 - reuses the Blood Castle Battle Guard 1 model
+        OpenMonsterModel(MONSTER_MODEL_BATTLE_GUARD1);
+        c = CreateCharacter(Key, MODEL_BATTLE_GUARD1, PositionX, PositionY);
+        c->NotRotateOnMagicHit = true;
+        c->Object.Scale = 1.f;
+        c->Weapon[0].Type = -1;
+        c->Weapon[1].Type = -1;
+        break;
+
+    case MONSTER_FALLEN_SENTINEL: // 651 - reuses the Blood Castle Battle Guard 2 model
+        OpenMonsterModel(MONSTER_MODEL_BATTLE_GUARD2);
+        c = CreateCharacter(Key, MODEL_BATTLE_GUARD2, PositionX, PositionY);
+        c->NotRotateOnMagicHit = true;
+        c->Object.Scale = 1.f;
+        c->Object.SubType = 30;
+        c->Weapon[0].Type = -1;
+        c->Weapon[1].Type = -1;
         break;
 #ifdef ADD_ELF_SUMMON
     case 276:

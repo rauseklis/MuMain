@@ -4939,6 +4939,9 @@ enum EMonsterType : int
     MONSTER_GUARDIAN = 285,
     MONSTER_BATTLE_GUARD1 = 286,
     MONSTER_BATTLE_GUARD2 = 287,
+    // Custom monsters that reuse the Battle Guard 1/2 models (see CreateMonster in ZzzCharacter.cpp).
+    MONSTER_FALLEN_GUARDIAN = 650,
+    MONSTER_FALLEN_SENTINEL = 651,
     MONSTER_CANON_TOWER = 288,
     MONSTER_LIZARD_WARRIOR = 290,
     MONSTER_FIRE_GOLEM = 291,
