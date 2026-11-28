@@ -468,6 +468,16 @@ void SetPlayerStop(CHARACTER* c)
 
 void SetPlayerWalk(CHARACTER* c)
 {
+    // The fallen angels fly: they keep their standing pose while they move instead of running.
+    if (IsFallenAngel(c->MonsterIndex))
+    {
+        if (c->Object.CurrentAction != MONSTER01_STOP1 && c->Object.CurrentAction != MONSTER01_STOP2)
+        {
+            SetAction(&c->Object, MONSTER01_STOP1);
+        }
+        return;
+    }
+
     const bool usesSwimmingMovement = UsesSwimmingMovement();
 
     if (c->SafeZone)
@@ -1276,6 +1286,14 @@ void SetPlayerAttack(CHARACTER* c)
             if (SEASON3C::GMSwampOfQuiet::SetCurrentActionMonster(c, o) == true) Success = false;
 
             if (TheMapProcess().SetCurrentActionMonster(c, o) == true) Success = false;
+
+            // The fallen angels always swing with ATTACK2: ATTACK1 of the Knight body is a spinning skill strike and
+            // that of the Wizard body the forward cast the Chaos Castle uses for its laser.
+            if (IsFallenAngel(c->MonsterIndex))
+            {
+                SetAction(&c->Object, MONSTER01_ATTACK2);
+                Success = false;
+            }
 
             if (Success)
             {
