@@ -10,6 +10,7 @@
 #include "Render/Effects/SkillEffectTiming.h"
 #include "GameLogic/NPCs/MonsterDash.h"
 #include "Render/Items/RoyalMaceFlames.h"
+#include "Render/Items/ArchangelWeaponGlow.h"
 #include "Engine/Object/ArenaWarriors.h"
 #include "Engine/Object/BloodCastleAngels.h"
 #include "Engine/Object/DarkSkeletons.h"
@@ -5737,7 +5738,11 @@ void MoveCharacterVisual(CHARACTER* c, OBJECT* o)
                     Vector(Luminosity, Luminosity * 0.8f, Luminosity * 0.5f, Light);
                     AddTerrainLight(o->Position[0], o->Position[1], Light, 3, PrimaryTerrainLight);
                 }
-                else if (c->Weapon[j].Type == MODEL_DIVINE_SWORD_OF_ARCHANGEL || c->Weapon[j].Type == MODEL_DIVINE_CB_OF_ARCHANGEL || c->Weapon[j].Type == MODEL_DIVINE_STAFF_OF_ARCHANGEL || c->Weapon[j].Type == MODEL_DIVINE_SCEPTER_OF_ARCHANGEL)
+                else if (c->Weapon[j].Type == MODEL_DIVINE_SWORD_OF_ARCHANGEL ||
+                         c->Weapon[j].Type == MODEL_DIVINE_CB_OF_ARCHANGEL ||
+                         c->Weapon[j].Type == MODEL_DIVINE_STAFF_OF_ARCHANGEL ||
+                         c->Weapon[j].Type == MODEL_DIVINE_SCEPTER_OF_ARCHANGEL ||
+                         c->Weapon[j].Type == MODEL_DIVINE_STICK_OF_ARCHANGEL)
                 {
                     Vector(Luminosity * 0.8f, Luminosity * 0.5f, Luminosity * 0.3f, Light);
                     AddTerrainLight(o->Position[0], o->Position[1], Light, 2, PrimaryTerrainLight);
@@ -7584,22 +7589,9 @@ void RenderLinkObject(float x, float y, float z, CHARACTER* c, PART_t* f, int Ty
         }
         break;
     case MODEL_DIVINE_CB_OF_ARCHANGEL:
-        Vector(Luminosity * 1.f, Luminosity * 0.3f, Luminosity * 0.1f, Light);
-        /*
-                for ( i=0; i<4; ++i )
-                {
-                    vec3_t Light2;
-                    Vector ( 0.4f, 0.4f, 0.4f, Light2 );
-                    Vector(0.f,i*30.f-10.f,0.f,p);
-                    b->TransformPosition(BoneTransform[0],p,Position,true);
-
-                    if ( rand_fps_check(3) )
-                    {
-                        CreateSprite(BITMAP_SHINY+1,Position,0.6f,Light2, o, ( float)( rand()%360));
-                    }
-                    CreateSprite(BITMAP_LIGHT,Position,1.f,Light,o);
-                }
-        */
+    case MODEL_DIVINE_SCEPTER_OF_ARCHANGEL:
+    case MODEL_DIVINE_STICK_OF_ARCHANGEL:
+        Render::Items::ArchangelGlow::Emit(b, o, Type, Luminosity, BoneTransform[0]);
         break;
     case MODEL_GREAT_REIGN_CROSSBOW:
         Vector(0.f, 0.f, 10.f, p);
@@ -7707,20 +7699,6 @@ void RenderLinkObject(float x, float y, float z, CHARACTER* c, PART_t* f, int Ty
             CreateSprite(BITMAP_LIGHT, Position, 1.3f, Light, o);
             CreateSprite(BITMAP_SHINY + 1, Position, 0.4f, Light, o, rand() % 360);
         }
-    }
-    break;
-    case MODEL_DIVINE_SCEPTER_OF_ARCHANGEL:
-    {
-        Vector(Luminosity * 1.f, Luminosity * 0.3f, Luminosity * 0.1f, Light);
-        Vector(0.f, 0.f, 0.f, p);
-        vec3_t Light2;
-        Vector(0.4f, 0.4f, 0.4f, Light2);
-        b->TransformPosition(BoneTransform[0], p, Position, true);
-        if (rand_fps_check(3))
-        {
-            CreateSprite(BITMAP_SHINY + 1, Position, 0.6f, Light2, o, (float)(rand() % 360));
-        }
-        CreateSprite(BITMAP_LIGHT, Position, 2.f, Light, o);
     }
     break;
     case MODEL_KNIGHT_BLADE:
