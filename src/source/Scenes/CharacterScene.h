@@ -9,6 +9,10 @@ void CreateCharacterScene();
 void NewMoveCharacterScene();
 bool NewRenderCharacterScene(HDC hDC);
 
+// Draws the world of the character selection: terrain, objects, characters and their effects (the monster viewer
+// uses it as its stage too).
+void RenderCharacterScene3D();
+
 // Character management
 void StartGame();
 

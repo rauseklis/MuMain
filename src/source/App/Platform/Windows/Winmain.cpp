@@ -85,6 +85,16 @@
 #include "Camera/CameraConfig.h"
 #include "Camera/CameraProjection.h"
 #include "I18N/All.h"
+#include "Scenes/MonsterViewerScene.h"
+
+// MonsterViewer.exe is built from this file too, with MU_MONSTER_VIEWER defined (see src/CMakeLists.txt).
+#ifdef MU_MONSTER_VIEWER
+constexpr bool IS_MONSTER_VIEWER = true;
+constexpr const char* WINDOW_TITLE = "Emberion Monster Viewer";
+#else
+constexpr bool IS_MONSTER_VIEWER = false;
+constexpr const char* WINDOW_TITLE = "MU Online";
+#endif
 
 #ifdef _EDITOR
 #include "../MuEditor/Core/MuEditorCore.h"
@@ -469,9 +479,12 @@ extern PATH* path;
 
 void DestroyWindow()
 {
-    // Save game configuration to config.ini
-    GameConfig::GetInstance().SetSoundVolume(g_pOption->GetVolumeLevel());
-    GameConfig::GetInstance().Save();
+    // Save game configuration to config.ini (the monster viewer only reads the game's settings)
+    if (!IS_MONSTER_VIEWER)
+    {
+        GameConfig::GetInstance().SetSoundVolume(g_pOption->GetVolumeLevel());
+        GameConfig::GetInstance().Save();
+    }
 
 #ifdef _EDITOR
     // Save editor configuration
@@ -1986,6 +1999,15 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     WindowWidth = GameConfig::GetInstance().GetWindowWidth();
     WindowHeight = GameConfig::GetInstance().GetWindowHeight();
     g_bUseWindowMode = GameConfig::GetInstance().GetWindowMode() ? TRUE : FALSE;
+    if (IS_MONSTER_VIEWER)
+    {
+        // The viewer always opens in a window, next to whatever else is open.
+        g_bUseWindowMode = TRUE;
+        if (!Scenes::MonsterViewer::Enable(lpszCommandLine))
+        {
+            return 0;
+        }
+    }
     g_bUseFullscreenMode = !g_bUseWindowMode;
 
     // Apply audio settings from INI — volume 0 = off, >0 = on
@@ -2043,7 +2065,7 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     const SDL_WindowFlags windowFlags = Core::Platform::BuildSDLWindowFlags(g_bUseWindowMode != TRUE, false);
 
     g_sdlWindow =
-        SDL_CreateWindow("MU Online", static_cast<int>(WindowWidth), static_cast<int>(WindowHeight), windowFlags);
+        SDL_CreateWindow(WINDOW_TITLE, static_cast<int>(WindowWidth), static_cast<int>(WindowHeight), windowFlags);
     if (!g_sdlWindow)
     {
         g_ErrorReport.Write(L"> SDL_CreateWindow failed.\r\n");

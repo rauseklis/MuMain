@@ -2,6 +2,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Scenes/MonsterViewerScene.h"
 #include <cstdint>
 #include <cmath>
 #include <cassert>
@@ -830,7 +831,8 @@ bool BMD::PlayAnimation(float* AnimationFrame, float* PriorAnimationFrame, unsig
 
         float fTemp;
 
-        if (SceneFlag == CHARACTER_SCENE)
+        // The monster viewer plays the actions to their end, as the game does.
+        if (SceneFlag == CHARACTER_SCENE && !Scenes::MonsterViewer::IsEnabled())
         {
             fTemp = *AnimationFrame + 2;
         }

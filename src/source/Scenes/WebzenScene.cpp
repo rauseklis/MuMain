@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include "WebzenScene.h"
+#include "MonsterViewerScene.h"
 #include "SceneCore.h"
 #include "Core/Platform/ScopedSystemCursor.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
@@ -136,5 +137,6 @@ void WebzenScene(HDC hDC)
 
     g_ErrorReport.Write(L"> Loading ok.\r\n");
 
-    SceneFlag = LOG_IN_SCENE;
+    // The monster viewer has no server to log in to: it shows its monsters in the character selection world.
+    SceneFlag = Scenes::MonsterViewer::IsEnabled() ? CHARACTER_SCENE : LOG_IN_SCENE;
 }

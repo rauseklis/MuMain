@@ -6,6 +6,7 @@
 #include <string>
 
 #include "Engine/Object/ZzzOpenData.h"
+#include "Scenes/MonsterViewerScene.h"
 
 namespace Data::Models
 {
@@ -42,6 +43,12 @@ void SaveList()
 
 void RememberModelForMap(int map, PreloadEntry entry)
 {
+    // The monster viewer reads a game folder but must leave it as it is.
+    if (Scenes::MonsterViewer::IsEnabled())
+    {
+        return;
+    }
+
     if (map < 0 || !IsKnownId(entry) || !List().Add(map, entry))
     {
         return;

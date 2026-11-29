@@ -6,6 +6,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Scenes/MonsterViewerScene.h"
 #include "Render/Effects/WeaponTrailTiming.h"
 #include "Render/Effects/SkillEffectTiming.h"
 #include "GameLogic/NPCs/MonsterDash.h"
@@ -9300,7 +9301,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
         }
     }
 
-    if (SceneFlag == CHARACTER_SCENE)
+    // The monster viewer uses the character selection world as its stage but lights its monster as in the game.
+    if (SceneFlag == CHARACTER_SCENE && !Scenes::MonsterViewer::IsEnabled())
     {
         Vector(0.4f, 0.4f, 0.4f, Light);
     }
