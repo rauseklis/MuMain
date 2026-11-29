@@ -77,9 +77,6 @@ namespace UI::Scaling
     // same space as the bottom HUD). Mouse, world overlays (name tags, tooltips) and the legacy login/character
     // screens use it, so nothing is stretched on wide windows.
     Transform ReferenceTransform(int windowWidth, int windowHeight);
-    // True on the login, loading and character screens: the default 2D space is then the window-wide stretch.
-    bool IsDefaultSpaceStretched();
-    void SetDefaultSpaceStretched(bool stretched);
     Viewport FullReferenceViewport();
     Transform LegacyUiTransform(int windowWidth, int windowHeight);
     Transform PanelTransform(int windowWidth, int windowHeight);

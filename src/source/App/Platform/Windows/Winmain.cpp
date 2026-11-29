@@ -1022,22 +1022,6 @@ bool UpdateFontReferenceScale()
     return previousSize != UI::Scaling::CachedFontPointSize(UI::Scaling::FontRole::Normal);
 }
 
-// The login, loading and character screens keep the window-wide stretch; the game scene uses the uniform centred
-// space. Re-applied every frame so every way of changing scene is covered.
-void SyncDefaultSpaceToScene()
-{
-    const bool stretched = SceneFlag != MAIN_SCENE;
-    if (stretched == UI::Scaling::IsDefaultSpaceStretched())
-        return;
-
-    UI::Scaling::SetDefaultSpaceStretched(stretched);
-    const auto reference =
-        UI::Scaling::ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
-    UI::Scaling::SetActiveTransform(reference);
-    MouseX = static_cast<int>(std::floor(UI::Scaling::LogicalX(reference, g_fWindowMouseX)));
-    MouseY = static_cast<int>(std::floor(UI::Scaling::LogicalY(reference, g_fWindowMouseY)));
-}
-
 void LogScaleReport()
 {
     mu::log::Get("render")->info(
@@ -1333,7 +1317,6 @@ MSG MainLoop()
 
     while (!Destroy)
     {
-        SyncDefaultSpaceToScene();
         SDL_Event event;
         int messageProcessed = 0;
 
