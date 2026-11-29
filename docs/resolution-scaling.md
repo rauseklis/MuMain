@@ -162,25 +162,3 @@ an inventory item, text readable and not clipped. Compare against the log line f
   1280x720, 1366x768, 1440x900, 1280x1024, 1536x864, 1600x900, 1680x1050, 1920x1080, 2560x1080, 2560x1440,
   3440x1440, 3840x2160) that fit the monitor, ordered by total pixel count (ties by width) so the order is the
   same on every run. In true fullscreen a size the monitor does not support snaps to its nearest mode.
-
-## Resolution check (ScaleCheck)
-
-A one-shot debug run that shows what every approved resolution really looks like, so scaling is judged from
-pictures and not from the code. It never changes your saved settings: the window goes back to its original size
-and mode when a screen is done.
-
-**How to run it.** Put `ScaleCheck=1` under `[UI]` in `config.ini` (or start the game with `--scale-check`). Start the
-game and leave the mouse and keyboard alone. It captures every screen you pass through:
-
-1. **Login screen** (reached at start, no account needed): the login screen as it comes up, the server list, the
-   login form, the options window and the loading screen.
-2. **Character selection**: when you log in and reach it, it runs again (character screen and options).
-3. **In game**: once you are in the world, a last run captures the HUD, inventory + character windows, the window
-   menu and the options window.
-
-Each screen takes about a minute (15 resolutions). Resolutions larger than your monitor may not fit; the file name
-then ends in `_GOT<width>x<height>` with the size the window really got.
-
-**What you get.** A `ScaleCheck` folder next to `Main.exe`: `<width>x<height>_<screen>.png` for every capture,
-`scales.txt` with the computed scale numbers of each capture (window and pixel size, DPI, the layout scales, cursor
-and font sizes) and `progress.txt`. Send the folder (zip it) to be checked. Set `ScaleCheck=0` afterwards.

@@ -80,7 +80,6 @@
 #include "GameLogic/Pets/w_PetProcess.h"
 
 #include "UI/NewUI/NewUISystem.h"
-#include "UI/Scaling/ScaleCheck.h"
 #include "UI/Scaling/ScaleReport.h"
 #include "UI/Scaling/UITransform.h"
 #include "Camera/CameraConfig.h"
@@ -1325,23 +1324,6 @@ void MuApplyWindowResolution(unsigned int width, unsigned int height, bool windo
     MuReapplyVSyncPreference();
 }
 
-// Window metrics as one line, for the resolution check report.
-std::string MuDescribeWindowMetrics()
-{
-    const WindowScaleMetrics metrics = ReadWindowScaleMetrics();
-    char buffer[200];
-    std::snprintf(buffer, sizeof(buffer), "sdl window=%dx%d pixels=%dx%d density=%.3f display=%.3f content=%.3f",
-                  metrics.windowWidth, metrics.windowHeight, metrics.pixelWidth, metrics.pixelHeight,
-                  metrics.pixelDensity, metrics.displayScale, metrics.contentScale);
-    return buffer;
-}
-
-// Puts the game's mouse at a window pixel without a real mouse event (resolution check).
-void MuPlaceVirtualMouse(float windowX, float windowY)
-{
-    HandleMouseMotion(windowX, windowY);
-}
-
 MSG MainLoop()
 {
     constexpr auto target_resolution = 1;
@@ -1570,14 +1552,12 @@ MSG MainLoop()
                 g_MuEditorCore.Update();
 #endif
 
-                UI::Scaling::ScaleCheck::BeforeFrame();
                 RequestDiagnosticFrameCapture();
                 ApplyPendingVSyncPreference();
                 mu::GetRenderer().BeginFrame();
                 RenderScene(g_hDC);
                 mu::GetRenderer().EndFrame();
                 ConsumeDiagnosticFrameCapture();
-                UI::Scaling::ScaleCheck::AfterFrame();
             }
         }
         else
@@ -2040,8 +2020,6 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
         GameConfig::GetInstance().DecryptCredentials(m_Username, m_Password, _countof(m_Username),
                                                      _countof(m_Password));
     }
-
-    UI::Scaling::ScaleCheck::Initialise();
 
     const auto screenTransform = UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight);
     UI::Scaling::SetActiveTransform(screenTransform);

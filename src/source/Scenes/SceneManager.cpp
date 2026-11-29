@@ -46,7 +46,6 @@ FrameTimingState g_frameTiming;
 #include "Network/Server/ServerListManager.h"
 #include "UI/NewUI/NewUISystem.h"
 #include "Engine/Object/ZzzInterface.h"
-#include "UI/Scaling/ScaleCheck.h"
 #include "UI/NewUI/HUD/Notices.h"
 #include "I18N/All.h"
 #include "Engine/AI/ZzzAI.h"
@@ -1470,11 +1469,6 @@ void RenderScene(HDC hDC)
     try
     {
         g_Luminosity = sinf(WorldTime * 0.004f) * 0.15f + 0.6f;
-        if (UI::Scaling::ScaleCheck::RenderOverride())
-        {
-            ClearMousePressState();
-            return;
-        }
         switch (SceneFlag)
         {
         case WEBZEN_SCENE:
