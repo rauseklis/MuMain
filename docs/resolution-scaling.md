@@ -148,3 +148,17 @@ an inventory item, text readable and not clipped. Compare against the log line f
   use the centred uniform bottom-HUD scale (`HudCenter`). Still on the stretched overlay for now: the main
   frame shell, the minimap and the hotkey window (they read the mouse/world directly), the world overlays
   (name tags, tooltips) and the legacy login/character screens.
+- PR 3: the 2.0x / 2.25x scale caps are gone: every layout uses `U = max(1, min(W/640, H/480))`, so docks, dialogs,
+  the HUD and bars agree at every resolution. The Windows display scale is no longer multiplied in (window
+  sizes are already physical pixels). Text is rasterised at `base x U` (11 / 22 / 13 pt at 640x480) and rebuilt
+  when the resolution changes, so it grows in step with the panels. The main frame, minimap and hotkey windows
+  moved to the centred HUD scale.
+- PR 4: the default 2D space is now `ReferenceTransform` (the 640 x 480 reference, uniform, centred horizontally,
+  bottom-aligned, the same space as the bottom HUD) instead of the stretched overlay. The mouse (no longer
+  clamped to 0..640), world overlays (name tags, tooltips, health bars, chat bubbles, shop titles) and the legacy
+  login / character / loading screens use it; `WorldToScreen` returns coordinates in it. Weather, smoke and
+  fog layers keep the window-wide stretch on purpose (`ScreenOverlayTransform`).
+- PR 5: the Resolution list in the options window is the approved sizes (640x480, 800x600, 1024x768,
+  1280x720, 1366x768, 1440x900, 1280x1024, 1536x864, 1600x900, 1680x1050, 1920x1080, 2560x1080, 2560x1440,
+  3440x1440, 3840x2160) that fit the monitor, ordered by total pixel count (ties by width) so the order is the
+  same on every run. In true fullscreen a size the monitor does not support snaps to its nearest mode.
