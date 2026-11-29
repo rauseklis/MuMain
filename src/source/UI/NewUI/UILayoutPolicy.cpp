@@ -48,10 +48,13 @@ UI::Scaling::LayoutMode UI::Layout::ForInterface(std::uint32_t interfaceKey)
     case INTERFACE_EMPIREGUARDIAN_TIMER:
     case INTERFACE_GENSRANKING:
     case INTERFACE_CURSEDTEMPLE_GAMESYSTEM:
+        return LayoutMode::HudCenter;
+
+    // Still on the stretched overlay; moved in a later step (they read the mouse and the world directly).
     case INTERFACE_MAINFRAME:
     case INTERFACE_MINI_MAP:
     case INTERFACE_HOTKEY:
-        return LayoutMode::HudCenter;
+        return LayoutMode::Hud;
 
     case INTERFACE_SKILL_LIST:
         return LayoutMode::HudCenter;

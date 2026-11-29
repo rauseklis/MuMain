@@ -1913,10 +1913,7 @@ void SendMove(CHARACTER* c, OBJECT* o)
         {
 #endif	// WINDOWMODE
             int x = REFERENCE_WIDTH * MouseX / 260;
-            SetCursorPos(UI::Scaling::WindowPixelX(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight),
-                                                   static_cast<float>(x)),
-                         UI::Scaling::WindowPixelY(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight),
-                                                   static_cast<float>(MouseY)));
+            SetCursorPos((x)*WindowWidth / REFERENCE_WIDTH, (MouseY)*WindowHeight / REFERENCE_HEIGHT);
 #ifdef WINDOWMODE
         }
 #endif	// WINDOWMODE
@@ -3637,8 +3634,6 @@ void RenderInterface(bool Render)
 
 void RenderOutSides()
 {
-    // Weather and smoke layers cover the whole window, so they use the full-screen stretch.
-    const UI::Scaling::ScopedActiveTransform fullScreen(UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight));
     if (gMapManager.WorldActive == WD_8TARKAN)
     {
         EnableAlphaTest();

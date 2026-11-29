@@ -70,19 +70,10 @@ namespace UI::Scaling
         bool m_restoreMouse;
     };
 
-    // The window-wide stretch (X = W/640, Y = H/480). Only for effects that must cover the whole window (screen tints,
-    // fades, weather); everything with proportions uses ReferenceTransform.
     Transform ScreenOverlayTransform(int windowWidth, int windowHeight);
-    // The default 2D space: the 640 x 480 reference scaled uniformly, centred horizontally and bottom-aligned (the
-    // same space as the bottom HUD). Mouse, world overlays (name tags, tooltips) and the legacy login/character
-    // screens use it, so nothing is stretched on wide windows.
-    Transform ReferenceTransform(int windowWidth, int windowHeight);
     Viewport FullReferenceViewport();
     Transform LegacyUiTransform(int windowWidth, int windowHeight);
     Transform PanelTransform(int windowWidth, int windowHeight);
-    // Window pixel of a logical point in the default 2D space (where the mouse is warped or an IME window is placed).
-    int WindowPixelX(int windowWidth, int windowHeight, float logicalX);
-    int WindowPixelY(int windowWidth, int windowHeight, float logicalY);
     // Uniform scale of the 640x480 reference inside the window; the one scale the cursor is drawn with.
     float ReferenceUniformScale(int windowWidth, int windowHeight);
     // Uniform transform for the mouse cursor: square pixels, hotspot exactly at the window position (windowX, windowY).
@@ -117,8 +108,6 @@ namespace UI::Scaling
     int MaximumFontPointSize(FontRole role);
     int CachedFontPointSize(FontRole role);
     int FontPointSize(FontRole role, const Transform& transform);
-    // The scale glyphs are rasterised for: the largest layout scale the current window uses.
-    void SetFontReferenceScale(float scale);
     float FontScaleForBounds(FontRole role, const Transform& transform, float measuredWidth, float measuredHeight,
                              float boxWidth, float boxHeight);
     float ContentScaleFromMetrics(float displayScale, float pixelDensity);

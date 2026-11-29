@@ -18,7 +18,6 @@
 #include "Camera/CameraProjection.h"
 #include "Camera/CameraState.h"
 #include "UI/Combat/MonsterHealthBar.h"
-#include "UI/Scaling/UITransform.h"
 
 // DevEditor forward declarations (must be at global scope)
 #ifdef _EDITOR
@@ -266,16 +265,6 @@ void SEASON3B::CNewUINameWindow::RenderMonsterHealthBars()
     if (!m_bShowMonsterHealthBar)
         return;
 
-    // The visible window in logical coordinates, with a margin so bars slide in at the edges. On a wide window the
-    // window reaches well beyond the centred 640 x 480 block.
-    constexpr float kCullMargin = 100.0f;
-    const auto reference =
-        UI::Scaling::ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
-    const float visibleLeft = UI::Scaling::LogicalX(reference, 0.0f) - kCullMargin;
-    const float visibleTop = UI::Scaling::LogicalY(reference, 0.0f) - kCullMargin;
-    const float visibleRight = UI::Scaling::LogicalX(reference, static_cast<float>(WindowWidth)) + kCullMargin;
-    const float visibleBottom = UI::Scaling::LogicalY(reference, static_cast<float>(WindowHeight)) + kCullMargin;
-
     for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
     {
         CHARACTER* c = &CharactersClient[i];
@@ -295,7 +284,9 @@ void SEASON3B::CNewUINameWindow::RenderMonsterHealthBars()
 
         CameraProjection::WorldToScreen(g_Camera, Position, &ScreenX, &ScreenY);
 
-        if (ScreenX < visibleLeft || ScreenY < visibleTop || ScreenX > visibleRight || ScreenY > visibleBottom)
+        if (ScreenX < -100 || ScreenY < -100
+            || ScreenX > (REFERENCE_WIDTH + 100)
+            || ScreenY > (REFERENCE_HEIGHT + 100))
             continue;
 
         // Bar fixed at ~3/7 of the original width, with 8 segments so each one

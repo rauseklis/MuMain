@@ -10,7 +10,6 @@
 #include "UI/Legacy/UIManager.h"
 #include "UI/NewUI/NewUISystem.h"
 #include "Camera/CameraProjection.h"
-#include "UI/Scaling/UITransform.h"
 
 namespace
 {
@@ -417,12 +416,8 @@ void CPersonalShopTitleImp::CalculateBooleanPos(IN CHARACTER* pPlayer, IN const 
     CameraProjection::WorldToScreen(g_Camera, posTemp, (int*)&ptFloating.x, (int*)&ptFloating.y);
 
     //. pos : real position
-    constexpr float kTitleRaiseLogical = 12.0f * 3.0f;
-    const auto reference =
-        UI::Scaling::ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
-    pos.x = static_cast<LONG>(UI::Scaling::PositionX(reference, static_cast<float>(ptFloating.x))) - size.cx / 2;
-    pos.y = static_cast<LONG>(UI::Scaling::PositionY(reference, static_cast<float>(ptFloating.y)) -
-                              UI::Scaling::SizeY(reference, kTitleRaiseLogical));
+    pos.x = (ptFloating.x * (int)WindowWidth / REFERENCE_WIDTH) - size.cx / 2;
+    pos.y = (ptFloating.y * (int)WindowHeight / REFERENCE_HEIGHT) - (12 * 3 * (int)WindowHeight / REFERENCE_HEIGHT);
 }
 
 CPersonalShopTitleImp::CShopTitleDrawObj::CShopTitleDrawObj() { Init(); }
@@ -555,9 +550,9 @@ void CPersonalShopTitleImp::CShopTitleDrawObj::Draw(int iPkLevel)
     break;
     }
 
-    const auto activeTransform = UI::Scaling::GetActiveTransform();
-    POINT RenderPos = {static_cast<LONG>(UI::Scaling::LogicalX(activeTransform, static_cast<float>(m_pos.x))),
-                       static_cast<LONG>(UI::Scaling::LogicalY(activeTransform, static_cast<float>(m_pos.y)))};
+    
+    
+    POINT RenderPos = { static_cast<LONG>(m_pos.x / g_fScreenRate_x), static_cast<LONG>(m_pos.y / g_fScreenRate_y) };
     SIZE RenderBoxSize = { static_cast<LONG>(m_size.cx / g_fScreenRate_x), static_cast<LONG>(m_size.cy / g_fScreenRate_y) };
     SIZE RenderIconSize = { static_cast<LONG>(m_icon.cx / g_fScreenRate_x), static_cast<LONG>(m_icon.cy / g_fScreenRate_y) };
     const int iLineHeight = std::max<int>(1, RenderIconSize.cy);

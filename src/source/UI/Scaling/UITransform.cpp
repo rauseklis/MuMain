@@ -16,24 +16,37 @@ constexpr float kLeftBandEnd = 152.0f;
 constexpr float kCenterBandStart = 152.0f;
 constexpr float kCenterBandEnd = 488.0f;
 constexpr float kRightBandStart = 488.0f;
-// The interface never drops below the original 640 x 480 size, and has no upper limit: it grows with the window.
-constexpr float kMinimumUiScale = 1.0f;
+constexpr float kMinimumHudScale = 1.0f;
+// ponytail: 2x HUD ceiling; raise only if native screenshots show unreadable controls.
+constexpr float kMaximumHudScale = 2.0f;
+constexpr float kMinimumPanelScale = 1.0f;
+// ponytail: 2x ceiling; raise only if native screenshots still show unreadable UI.
+constexpr float kMaximumPanelScale = 2.0f;
+// ponytail: 2.25x dock ceiling; adjust only from rebuilt native screenshots.
+constexpr float kMaximumDockScale = 2.25f;
+constexpr float kMaximumTypographyScale = 2.25f;
 constexpr int kNormalFontPointSize = 11;
+constexpr int kMaximumNormalFontPointSize = 16;
 constexpr int kBigFontPointSize = 22;
+constexpr int kMaximumBigFontPointSize = 32;
 constexpr int kFixedFontPointSize = 13;
-// The scale text is rasterised for; set when the window size changes (see SetFontReferenceScale).
-float g_fontReferenceScale = 1.0f;
-// Kept for display metrics only: window sizes are physical pixels, so the system scale is already in them.
+constexpr int kMaximumFixedFontPointSize = 18;
 // ponytail: one gameplay window; move scale into a window context if multi-window rendering is added.
 float g_windowContentScale = 1.0f;
 
-int GetBaseFontPointSize(UI::Scaling::FontRole role)
+struct FontPointRange
+{
+    int minimum;
+    int maximum;
+};
+
+FontPointRange GetFontPointRange(UI::Scaling::FontRole role)
 {
     if (role == UI::Scaling::FontRole::Big)
-        return kBigFontPointSize;
+        return {kBigFontPointSize, kMaximumBigFontPointSize};
     if (role == UI::Scaling::FontRole::Fixed)
-        return kFixedFontPointSize;
-    return kNormalFontPointSize;
+        return {kFixedFontPointSize, kMaximumFixedFontPointSize};
+    return {kNormalFontPointSize, kMaximumNormalFontPointSize};
 }
 
 UI::Scaling::Transform BottomHudTransform(int windowWidth, int windowHeight, float offsetX)
@@ -57,16 +70,18 @@ int RoundedBottomHudTop(int windowWidth, int windowHeight)
     return std::max(static_cast<int>(std::lround(hudTop)), 1);
 }
 
-float UniformUiScale(int windowWidth, int windowHeight)
+float CappedUniformScale(int windowWidth, int windowHeight, float maximumScale)
 {
     const float widthScale = static_cast<float>(windowWidth) / kReferenceWidth;
     const float heightScale = static_cast<float>(windowHeight) / kReferenceHeight;
-    return std::max(std::min(widthScale, heightScale), kMinimumUiScale);
+    const float contentScale = UI::Scaling::GetWindowContentScale();
+    return std::clamp(std::min(widthScale, heightScale), kMinimumPanelScale * contentScale,
+                      maximumScale * contentScale);
 }
 
 UI::Scaling::Transform DockTransform(int windowWidth, int windowHeight)
 {
-    const float scale = UniformUiScale(windowWidth, windowHeight);
+    const float scale = CappedUniformScale(windowWidth, windowHeight, kMaximumDockScale);
     const float offsetY = static_cast<float>(RoundedBottomHudTop(windowWidth, windowHeight))
                           - UI::Scaling::DockLogicalBottom * scale;
     return {scale, scale, 0.0f, offsetY, scale};
@@ -85,21 +100,6 @@ UI::Scaling::Transform UI::Scaling::ScreenOverlayTransform(int windowWidth, int 
     };
 }
 
-UI::Scaling::Transform UI::Scaling::ReferenceTransform(int windowWidth, int windowHeight)
-{
-    return BottomHudCenterTransform(windowWidth, windowHeight);
-}
-
-int UI::Scaling::WindowPixelX(int windowWidth, int windowHeight, float logicalX)
-{
-    return static_cast<int>(std::lround(PositionX(ReferenceTransform(windowWidth, windowHeight), logicalX)));
-}
-
-int UI::Scaling::WindowPixelY(int windowWidth, int windowHeight, float logicalY)
-{
-    return static_cast<int>(std::lround(PositionY(ReferenceTransform(windowWidth, windowHeight), logicalY)));
-}
-
 UI::Scaling::Viewport UI::Scaling::FullReferenceViewport()
 {
     return {0, 0, kReferenceWidth, kReferenceHeight};
@@ -107,12 +107,14 @@ UI::Scaling::Viewport UI::Scaling::FullReferenceViewport()
 
 UI::Scaling::Transform UI::Scaling::LegacyUiTransform(int windowWidth, int windowHeight)
 {
-    return ReferenceTransform(windowWidth, windowHeight);
+    Transform transform = ScreenOverlayTransform(windowWidth, windowHeight);
+    transform.typographyScale = 1.0f;
+    return transform;
 }
 
 UI::Scaling::Transform UI::Scaling::PanelTransform(int windowWidth, int windowHeight)
 {
-    const float scale = UniformUiScale(windowWidth, windowHeight);
+    const float scale = CappedUniformScale(windowWidth, windowHeight, kMaximumPanelScale);
     return {
         scale,
         scale,
@@ -145,7 +147,9 @@ float UI::Scaling::BottomHudScale(int windowWidth, int windowHeight)
 {
     const float widthScale = static_cast<float>(windowWidth) / kReferenceWidth;
     const float heightScale = static_cast<float>(windowHeight) / kReferenceHeight;
-    return std::max(std::min(widthScale, heightScale), kMinimumUiScale);
+    const float contentScale = GetWindowContentScale();
+    return std::clamp(std::min(widthScale, heightScale), kMinimumHudScale * contentScale,
+                      kMaximumHudScale * contentScale);
 }
 
 // The three HUD regions share one centred 640-wide group, so the bar stays contiguous like the original client at
@@ -200,7 +204,7 @@ UI::Scaling::Transform UI::Scaling::PanelDockRightTransform(int windowWidth, int
 
 UI::Scaling::Transform UI::Scaling::FloatingWorkspaceTransform(int windowWidth, int windowHeight)
 {
-    const float scale = UniformUiScale(windowWidth, windowHeight);
+    const float scale = CappedUniformScale(windowWidth, windowHeight, kMaximumDockScale);
     return {scale, scale, 0.0f, 0.0f, scale};
 }
 
@@ -268,7 +272,7 @@ bool UI::Scaling::BottomHudContainsWindowPoint(int windowWidth, int windowHeight
 UI::Scaling::Transform UI::Scaling::TransformForLayout(LayoutMode mode, int windowWidth, int windowHeight)
 {
     if (mode == LayoutMode::Hud || mode == LayoutMode::WorldOverlay)
-        return ReferenceTransform(windowWidth, windowHeight);
+        return ScreenOverlayTransform(windowWidth, windowHeight);
     if (mode == LayoutMode::HudLeft)
         return BottomHudLeftTransform(windowWidth, windowHeight);
     if (mode == LayoutMode::HudCenter)
@@ -339,25 +343,28 @@ UI::Scaling::Position UI::Scaling::CenteredLogicalPosition(const Transform& tran
 
 int UI::Scaling::MinimumFontPointSize(FontRole role)
 {
-    return GetBaseFontPointSize(role);
+    return GetFontPointRange(role).minimum;
 }
 
-// The largest size a role is drawn at: the size its glyphs are rasterised for, so text is only ever scaled down.
 int UI::Scaling::MaximumFontPointSize(FontRole role)
 {
-    return CachedFontPointSize(role);
+    return GetFontPointRange(role).maximum;
 }
 
 int UI::Scaling::CachedFontPointSize(FontRole role)
 {
-    return std::max(static_cast<int>(std::lround(GetBaseFontPointSize(role) * g_fontReferenceScale)), 1);
+    return std::max(static_cast<int>(std::lround(MaximumFontPointSize(role) * GetWindowContentScale())), 1);
 }
 
-// Text grows with the layout scale exactly like the art around it: base size x scale.
 int UI::Scaling::FontPointSize(FontRole role, const Transform& transform)
 {
-    const float scale = std::max(transform.typographyScale, kMinimumUiScale);
-    return static_cast<int>(std::lround(GetBaseFontPointSize(role) * scale));
+    const FontPointRange range = GetFontPointRange(role);
+    const float typographyScale = transform.typographyScale / GetWindowContentScale();
+    const float growth =
+        std::clamp((typographyScale - kMinimumPanelScale) / (kMaximumTypographyScale - kMinimumPanelScale), 0.0f, 1.0f);
+    const float pointSize = static_cast<float>(range.minimum) +
+                            static_cast<float>(range.maximum - range.minimum) * growth;
+    return static_cast<int>(std::lround(pointSize));
 }
 
 float UI::Scaling::FontScaleForBounds(FontRole role, const Transform& transform, float measuredWidth,
@@ -373,11 +380,6 @@ float UI::Scaling::FontScaleForBounds(FontRole role, const Transform& transform,
         scale = std::min(scale, boxHeight / measuredHeight);
 
     return std::clamp(scale, minimumScale, 1.0f);
-}
-
-void UI::Scaling::SetFontReferenceScale(float scale)
-{
-    g_fontReferenceScale = std::isfinite(scale) ? std::max(scale, kMinimumUiScale) : kMinimumUiScale;
 }
 
 float UI::Scaling::ContentScaleFromMetrics(float displayScale, float pixelDensity)

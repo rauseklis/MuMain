@@ -43,7 +43,7 @@ UI::Options::NormalizeDisplayResolutions(std::vector<DisplayResolution> resoluti
     resolutions.erase(std::remove_if(resolutions.begin(), resolutions.end(), [](const DisplayResolution& resolution)
                                      { return resolution.first <= 0 || resolution.second <= 0; }),
                       resolutions.end());
-    SortByPixelCount(resolutions);
+    std::sort(resolutions.begin(), resolutions.end());
     resolutions.erase(std::unique(resolutions.begin(), resolutions.end()), resolutions.end());
     return resolutions;
 }
@@ -410,15 +410,7 @@ bool SEASON3B::CNewUIOptionWindow::Create(CNewUIManager* pNewUIMng, int x, int y
 
 void SEASON3B::CNewUIOptionWindow::InitResolutionCombo()
 {
-    // The monitor's largest mode is the desktop size: nothing bigger can be shown.
-    int desktopWidth = 0;
-    int desktopHeight = 0;
-    for (const auto& [width, height] : MuGetSupportedDisplayResolutions())
-    {
-        desktopWidth = std::max(desktopWidth, width);
-        desktopHeight = std::max(desktopHeight, height);
-    }
-    m_resolutions = UI::Options::ApprovedResolutionsFor(desktopWidth, desktopHeight);
+    m_resolutions = UI::Options::NormalizeDisplayResolutions(MuGetSupportedDisplayResolutions());
     if (m_resolutions.empty())
     {
         const int fallbackWidth = WindowWidth > 0 ? static_cast<int>(WindowWidth) : CfgDefaults::CfgDefaultWindowWidth;

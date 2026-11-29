@@ -81,7 +81,7 @@ bool SEASON3B::CNewUIItemEnduranceInfo::UpdateMouseEvent()
         return false;
 
     {
-        UI::Scaling::ScopedActiveTransform layout(UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight), true);
+        UI::Scaling::ScopedActiveTransform layout(UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight), true);
         int iNextPosY = m_UIStartPos.y;
 
         if (Hero->Helper.Type >= MODEL_HELPER && Hero->Helper.Type <= MODEL_DARK_HORSE_ITEM ||
@@ -261,7 +261,7 @@ bool SEASON3B::CNewUIItemEnduranceInfo::Render()
 
 void SEASON3B::CNewUIItemEnduranceInfo::RenderLeft()
 {
-    UI::Scaling::ScopedActiveTransform layout(UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight));
+    UI::Scaling::ScopedActiveTransform layout(UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight));
 
     // Todo
     int iNextPosY = m_UIStartPos.y;
