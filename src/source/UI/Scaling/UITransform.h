@@ -71,10 +71,6 @@ namespace UI::Scaling
     Viewport FullReferenceViewport();
     Transform LegacyUiTransform(int windowWidth, int windowHeight);
     Transform PanelTransform(int windowWidth, int windowHeight);
-    // Uniform scale of the 640x480 reference inside the window; the one scale the cursor is drawn with.
-    float ReferenceUniformScale(int windowWidth, int windowHeight);
-    // Uniform transform for the mouse cursor: square pixels, hotspot exactly at the window position (windowX, windowY).
-    Transform CursorTransform(int windowWidth, int windowHeight, float windowX, float windowY);
     float BottomHudScale(int windowWidth, int windowHeight);
     Transform BottomHudLeftTransform(int windowWidth, int windowHeight);
     Transform BottomHudCenterTransform(int windowWidth, int windowHeight);

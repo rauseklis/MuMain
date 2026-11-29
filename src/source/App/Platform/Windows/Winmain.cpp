@@ -80,7 +80,6 @@
 #include "GameLogic/Pets/w_PetProcess.h"
 
 #include "UI/NewUI/NewUISystem.h"
-#include "UI/Scaling/ScaleReport.h"
 #include "UI/Scaling/UITransform.h"
 #include "Camera/CameraConfig.h"
 #include "Camera/CameraProjection.h"
@@ -1011,12 +1010,6 @@ void HandleMouseButton(const SDL_Event& e)
     }
 }
 
-void LogScaleReport()
-{
-    mu::log::Get("render")->info(
-        "[ScaleDiag] {}", UI::Scaling::DescribeScales(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight)));
-}
-
 void HandleWindowResize(int width, int height)
 {
     if (width <= 0 || height <= 0)
@@ -1029,7 +1022,6 @@ void HandleWindowResize(int width, int height)
     OpenglWindowHeight = WindowHeight;
     UpdateResolutionDependentSystems();
     UpdateCursorClip();
-    LogScaleReport();
 }
 
 void HandleFocusChange(bool active)
@@ -2039,7 +2031,6 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     }
 
     RefreshWindowContentScale();
-    LogScaleReport();
 
 #if defined(__linux__)
     SDL_Surface* applicationIcon = SDL_LoadPNG("MuMainIcon.png");

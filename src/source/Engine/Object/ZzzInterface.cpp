@@ -3966,8 +3966,11 @@ void RenderTimes()
 
 extern int g_iKeyPadEnable;
 
-static void RenderCursorImage()
+void RenderCursor()
 {
+    if (!g_bRenderGameCursor)
+        return;
+
     EnableAlphaTest();
 
     float u = 0.f;
@@ -4074,20 +4077,6 @@ static void RenderCursorImage()
                 RenderBitmap(BITMAP_CURSOR + 1, (float)MouseX - 2.f, (float)MouseY - 2.f, 24.f, 24.f);
         }
     }
-}
-
-// The cursor is drawn with a uniform scale so it stays square and proportional to the original 24 pixel cursor at every
-// resolution, whatever the stretch of the overlay transform the rest of the frame uses.
-void RenderCursor()
-{
-    if (!g_bRenderGameCursor)
-        return;
-
-    const UI::Scaling::ScopedActiveTransform cursorSpace(UI::Scaling::CursorTransform(static_cast<int>(WindowWidth),
-                                                                                      static_cast<int>(WindowHeight),
-                                                                                      g_fWindowMouseX, g_fWindowMouseY),
-                                                         true);
-    RenderCursorImage();
 }
 
 void BackSelectModel()
