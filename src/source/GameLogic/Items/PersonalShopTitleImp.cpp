@@ -550,11 +550,11 @@ void CPersonalShopTitleImp::CShopTitleDrawObj::Draw(int iPkLevel)
     break;
     }
 
-    
-    
-    POINT RenderPos = { static_cast<LONG>(m_pos.x / g_fScreenRate_x), static_cast<LONG>(m_pos.y / g_fScreenRate_y) };
-    SIZE RenderBoxSize = { static_cast<LONG>(m_size.cx / g_fScreenRate_x), static_cast<LONG>(m_size.cy / g_fScreenRate_y) };
-    SIZE RenderIconSize = { static_cast<LONG>(m_icon.cx / g_fScreenRate_x), static_cast<LONG>(m_icon.cy / g_fScreenRate_y) };
+    POINT RenderPos = {static_cast<LONG>(m_pos.x / g_fScreenRate_x), static_cast<LONG>(m_pos.y / g_fScreenRate_y)};
+    SIZE RenderBoxSize = {static_cast<LONG>(m_size.cx / g_fScreenRate_x),
+                          static_cast<LONG>(m_size.cy / g_fScreenRate_y)};
+    SIZE RenderIconSize = {static_cast<LONG>(m_icon.cx / g_fScreenRate_x),
+                           static_cast<LONG>(m_icon.cy / g_fScreenRate_y)};
     const int iLineHeight = std::max<int>(1, RenderIconSize.cy);
 
     g_pRenderText->SetFont(g_hFontBold);
