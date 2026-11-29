@@ -23,6 +23,9 @@ constexpr int kBigFontPointSize = 22;
 constexpr int kFixedFontPointSize = 13;
 // The scale text is rasterised for; set when the window size changes (see SetFontReferenceScale).
 float g_fontReferenceScale = 1.0f;
+// The login, loading and character screens were laid out for the whole window (their 3D view and 2D windows share one
+// stretch and their legacy controls hit-test in pixels); only the game scene uses the uniform centred space.
+bool g_stretchedDefaultSpace = true;
 // Kept for display metrics only: window sizes are physical pixels, so the system scale is already in them.
 // ponytail: one gameplay window; move scale into a window context if multi-window rendering is added.
 float g_windowContentScale = 1.0f;
@@ -87,7 +90,19 @@ UI::Scaling::Transform UI::Scaling::ScreenOverlayTransform(int windowWidth, int 
 
 UI::Scaling::Transform UI::Scaling::ReferenceTransform(int windowWidth, int windowHeight)
 {
+    if (g_stretchedDefaultSpace)
+        return ScreenOverlayTransform(windowWidth, windowHeight);
     return BottomHudCenterTransform(windowWidth, windowHeight);
+}
+
+bool UI::Scaling::IsDefaultSpaceStretched()
+{
+    return g_stretchedDefaultSpace;
+}
+
+void UI::Scaling::SetDefaultSpaceStretched(bool stretched)
+{
+    g_stretchedDefaultSpace = stretched;
 }
 
 int UI::Scaling::WindowPixelX(int windowWidth, int windowHeight, float logicalX)
@@ -107,7 +122,10 @@ UI::Scaling::Viewport UI::Scaling::FullReferenceViewport()
 
 UI::Scaling::Transform UI::Scaling::LegacyUiTransform(int windowWidth, int windowHeight)
 {
-    return ReferenceTransform(windowWidth, windowHeight);
+    Transform transform = ReferenceTransform(windowWidth, windowHeight);
+    if (g_stretchedDefaultSpace)
+        transform.typographyScale = 1.0f;
+    return transform;
 }
 
 UI::Scaling::Transform UI::Scaling::PanelTransform(int windowWidth, int windowHeight)
