@@ -42,9 +42,6 @@ namespace UI::Scaling
         HudCenter,
         HudRight,
         HudExperience,
-        // The bottom HUD scale, anchored to the left edge: the chat log and chat input, which sit at the screen's
-        // bottom-left corner on a wide window instead of floating in the centred 4:3 block.
-        HudLeftEdge,
         DockLeft,
         DockRight,
         // The dialog scale, but anchored to the right edge like DockRight: a dialog-sized window that has to sit beside
@@ -83,7 +80,6 @@ namespace UI::Scaling
     Transform BottomHudCenterTransform(int windowWidth, int windowHeight);
     Transform BottomHudRightTransform(int windowWidth, int windowHeight);
     Transform BottomHudExperienceTransform(int windowWidth, int windowHeight);
-    Transform BottomHudLeftEdgeTransform(int windowWidth, int windowHeight);
     Transform DockLeftTransform(int windowWidth, int windowHeight);
     Transform DockRightTransform(int windowWidth, int windowHeight);
     Transform PanelDockRightTransform(int windowWidth, int windowHeight);

@@ -139,12 +139,3 @@ For each resolution in the list, windowed and fullscreen: login screen, characte
 (cursor shape/size, chat, minimap, hotbar and skill bar, EXP bar), open inventory + character +
 shop at once, a dialog (Connection lost), tooltip, name tags, hover/click accuracy on a hotbar slot and on
 an inventory item, text readable and not clipped. Compare against the log line for the computed scales.
-
-## Status
-
-- PR 1 (merged): the cursor is drawn square with one uniform scale; `[ScaleDiag]` log line per resolution change.
-- PR 2: HUD windows leave the stretched overlay. Chat input, chat log and system log anchor to the screen's
-  bottom-left (`HudLeftEdge`); the buff row, window menu, slide window, master tree, event/duel/siege windows
-  use the centred uniform bottom-HUD scale (`HudCenter`). Still on the stretched overlay for now: the main
-  frame shell, the minimap and the hotkey window (they read the mouse/world directly), the world overlays
-  (name tags, tooltips) and the legacy login/character screens.

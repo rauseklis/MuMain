@@ -24,15 +24,10 @@ UI::Scaling::LayoutMode UI::Layout::ForInterface(std::uint32_t interfaceKey)
     case INTERFACE_EXPHUNT:
         return LayoutMode::FloatingWorkspace;
 
-    // The chat sits in the bottom-left corner of the screen.
     case INTERFACE_CHATINPUTBOX:
-    case INTERFACE_CHATLOGWINDOW:
-    case INTERFACE_SYSTEMLOGWINDOW:
-        return LayoutMode::HudLeftEdge;
-
-    // Original proportions: one uniform scale in the centred 640 x 480 block, like the bottom bar.
     case INTERFACE_WINDOW_MENU:
     case INTERFACE_KANTURU_INFO:
+    case INTERFACE_CHATLOGWINDOW:
     case INTERFACE_BLOODCASTLE_TIME:
     case INTERFACE_CHAOSCASTLE_TIME:
     case INTERFACE_BATTLE_SOCCER_SCORE:
@@ -40,20 +35,18 @@ UI::Scaling::LayoutMode UI::Layout::ForInterface(std::uint32_t interfaceKey)
     case INTERFACE_DUEL_WINDOW:
     case INTERFACE_CRYWOLF:
     case INTERFACE_SIEGEWARFARE:
+    case INTERFACE_MAINFRAME:
     case INTERFACE_BUFF_WINDOW:
     case INTERFACE_MASTER_LEVEL:
     case INTERFACE_DUELWATCH_MAINFRAME:
     case INTERFACE_DUELWATCH_USERLIST:
     case INTERFACE_DOPPELGANGER_FRAME:
     case INTERFACE_EMPIREGUARDIAN_TIMER:
-    case INTERFACE_GENSRANKING:
-    case INTERFACE_CURSEDTEMPLE_GAMESYSTEM:
-        return LayoutMode::HudCenter;
-
-    // Still on the stretched overlay; moved in a later step (they read the mouse and the world directly).
-    case INTERFACE_MAINFRAME:
     case INTERFACE_MINI_MAP:
+    case INTERFACE_GENSRANKING:
     case INTERFACE_HOTKEY:
+    case INTERFACE_SYSTEMLOGWINDOW:
+    case INTERFACE_CURSEDTEMPLE_GAMESYSTEM:
         return LayoutMode::Hud;
 
     case INTERFACE_SKILL_LIST:

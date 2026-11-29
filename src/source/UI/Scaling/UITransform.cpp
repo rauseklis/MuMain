@@ -176,11 +176,6 @@ UI::Scaling::Transform UI::Scaling::BottomHudExperienceTransform(int windowWidth
     return BottomHudCenterTransform(windowWidth, windowHeight);
 }
 
-UI::Scaling::Transform UI::Scaling::BottomHudLeftEdgeTransform(int windowWidth, int windowHeight)
-{
-    return BottomHudTransform(windowWidth, windowHeight, 0.0f);
-}
-
 UI::Scaling::Transform UI::Scaling::DockLeftTransform(int windowWidth, int windowHeight)
 {
     Transform transform = DockTransform(windowWidth, windowHeight);
@@ -281,8 +276,6 @@ UI::Scaling::Transform UI::Scaling::TransformForLayout(LayoutMode mode, int wind
         return BottomHudRightTransform(windowWidth, windowHeight);
     if (mode == LayoutMode::HudExperience)
         return BottomHudExperienceTransform(windowWidth, windowHeight);
-    if (mode == LayoutMode::HudLeftEdge)
-        return BottomHudLeftEdgeTransform(windowWidth, windowHeight);
     if (mode == LayoutMode::DockLeft)
         return DockLeftTransform(windowWidth, windowHeight);
     if (mode == LayoutMode::DockRight)

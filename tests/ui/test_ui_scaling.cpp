@@ -184,26 +184,6 @@ TEST_CASE("the cursor stays square and follows the mouse at every aspect ratio [
     }
 }
 
-TEST_CASE("chat windows anchor to the left edge and event HUD windows stay uniform [ui][scaling]")
-{
-    using UI::Scaling::LayoutMode;
-    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_CHATINPUTBOX) == LayoutMode::HudLeftEdge);
-    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_CHATLOGWINDOW) == LayoutMode::HudLeftEdge);
-    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_BUFF_WINDOW) == LayoutMode::HudCenter);
-
-    for (const auto [width, height] : {std::pair{1920, 1080}, std::pair{3440, 1440}, std::pair{1280, 1024}})
-    {
-        const auto chat = UI::Scaling::TransformForLayout(LayoutMode::HudLeftEdge, width, height);
-        CHECK(chat.scaleX == doctest::Approx(chat.scaleY));
-        CHECK(chat.offsetX == doctest::Approx(0.0f));
-        CHECK(UI::Scaling::PositionY(chat, 480.0f) == doctest::Approx(static_cast<float>(height)));
-
-        const auto centre = UI::Scaling::TransformForLayout(LayoutMode::HudCenter, width, height);
-        CHECK(centre.scaleX == doctest::Approx(centre.scaleY));
-        CHECK(UI::Scaling::PositionX(centre, 320.0f) == doctest::Approx(static_cast<float>(width) * 0.5f));
-    }
-}
-
 TEST_CASE("HUD fills the viewport while dialogs stay capped [ui][scaling]")
 {
     const auto hud = UI::Scaling::TransformForLayout(UI::Scaling::LayoutMode::Hud, 1920, 1080);
