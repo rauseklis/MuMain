@@ -11,6 +11,7 @@
 #include "GameLogic/NPCs/MonsterDash.h"
 #include "Render/Items/RoyalMaceFlames.h"
 #include "Engine/Object/ArenaWarriors.h"
+#include "Engine/Object/BloodCastleAngels.h"
 #include "Engine/Object/DarkSkeletons.h"
 #include "Engine/Object/FallenAngels.h"
 #include "Core/Time/FrameTiming.h"
@@ -8747,6 +8748,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                 o->HiddenMesh = 2;
             else if (c->MonsterIndex == MONSTER_MESSENGER_OF_ARCH)
                 o->HiddenMesh = 2;
+            else if (IsBloodCastleAngel(c->MonsterIndex))
+                o->HiddenMesh = 2;
 
             if (o->Type != MODEL_STATUE_OF_SAINT && o->Type != MODEL_CASTLE_GATE
                 && !(o->Type >= MODEL_FACE
@@ -8770,6 +8773,10 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                 Vector(Luminosity * 0.5f, Luminosity * 0.5f, Luminosity, Light);
                 RenderTerrainAlphaBitmap(BITMAP_MAGIC + 1, o->Position[0], o->Position[1], 2.7f, 2.7f, Light, -o->Angle[2]);
 
+                o->HiddenMesh = -1;
+            }
+            else if (IsBloodCastleAngel(c->MonsterIndex))
+            {
                 o->HiddenMesh = -1;
             }
         }
@@ -13472,6 +13479,13 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
     }
 
     c = CreateFallenAngel(Type, Key, PositionX, PositionY);
+    if (c != NULL)
+    {
+        Setting_Monster(c, Type, PositionX, PositionY);
+        return c;
+    }
+
+    c = CreateBloodCastleAngel(Type, Key, PositionX, PositionY);
     if (c != NULL)
     {
         Setting_Monster(c, Type, PositionX, PositionY);
