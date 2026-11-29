@@ -336,8 +336,8 @@ int UI::Scaling::FontPointSize(FontRole role, const Transform& transform)
     const float typographyScale = transform.typographyScale / GetWindowContentScale();
     const float growth =
         std::clamp((typographyScale - kMinimumPanelScale) / (kMaximumTypographyScale - kMinimumPanelScale), 0.0f, 1.0f);
-    const float pointSize = static_cast<float>(range.minimum) +
-                            static_cast<float>(range.maximum - range.minimum) * growth;
+    const float pointSize =
+        static_cast<float>(range.minimum) + static_cast<float>(range.maximum - range.minimum) * growth;
     return static_cast<int>(std::lround(pointSize));
 }
 

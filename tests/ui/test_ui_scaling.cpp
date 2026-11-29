@@ -930,10 +930,10 @@ TEST_CASE("layout typography grows gradually and fits bounded controls [ui][scal
     const auto dialog = UI::Scaling::PanelTransform(1280, 720);
     CHECK(UI::Scaling::FontPointSize(FontRole::Normal, dialog) == 13);
     CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Normal) == 16);
-    CHECK(UI::Scaling::FontScaleForBounds(FontRole::Normal, dialog, 160.0f, 20.0f, 200.0f, 30.0f)
-          == doctest::Approx(13.0f / 16.0f));
-    CHECK(UI::Scaling::FontScaleForBounds(FontRole::Normal, dialog, 160.0f, 20.0f, 100.0f, 30.0f)
-          == doctest::Approx(11.0f / 16.0f));
+    CHECK(UI::Scaling::FontScaleForBounds(FontRole::Normal, dialog, 160.0f, 20.0f, 200.0f, 30.0f) ==
+          doctest::Approx(13.0f / 16.0f));
+    CHECK(UI::Scaling::FontScaleForBounds(FontRole::Normal, dialog, 160.0f, 20.0f, 100.0f, 30.0f) ==
+          doctest::Approx(11.0f / 16.0f));
 
     const auto dock = UI::Scaling::DockRightTransform(1920, 1080);
     CHECK(UI::Scaling::FontPointSize(FontRole::Normal, dock) == 16);

@@ -284,9 +284,7 @@ void SEASON3B::CNewUINameWindow::RenderMonsterHealthBars()
 
         CameraProjection::WorldToScreen(g_Camera, Position, &ScreenX, &ScreenY);
 
-        if (ScreenX < -100 || ScreenY < -100
-            || ScreenX > (REFERENCE_WIDTH + 100)
-            || ScreenY > (REFERENCE_HEIGHT + 100))
+        if (ScreenX < -100 || ScreenY < -100 || ScreenX > (REFERENCE_WIDTH + 100) || ScreenY > (REFERENCE_HEIGHT + 100))
             continue;
 
         // Bar fixed at ~3/7 of the original width, with 8 segments so each one
