@@ -72,21 +72,24 @@ constexpr float DEATH_FALL_SPEED = 8.f; // units per frame at the original 25 FP
 
 // The body is drawn with this share of the terrain light. A Chaos Castle body takes its light from the terrain
 // (BodyLight in ZzzObject.cpp), not from c->Light: with LightEnable off it is 0.1 x terrain + o->Light, so o->Light is
-// set to the rest. The weapons keep the normal light so the Archangel weapons still shine.
-constexpr float BODY_LIGHT_FACTOR = 0.3f;
+// set to the rest. The armour is dark grey: the Chaos Castle armour texture is blue-grey, so the body gets less blue
+// light (ARMOUR_TINT) and a grey chrome shine over it (ARMOUR_SHINE). The wings are white and get the full light.
+constexpr float BODY_LIGHT_FACTOR = 0.7f;
 constexpr float BODY_LIGHT_WITHOUT_TERRAIN = 0.1f;
-constexpr float WING_LIGHT_FACTOR = 0.45f;
+constexpr float ARMOUR_TINT[3] = {1.f, 0.93f, 0.8f};
+constexpr float ARMOUR_SHINE = 0.45f;
+constexpr float WING_LIGHT_FACTOR = 1.f;
 
-// The ember colour of the Kalima monsters (the same as the dark skeletons, rauseklis/MuMain#182).
-constexpr float EMBER_LIGHT_RED = 1.f;
-constexpr float EMBER_LIGHT_GREEN = 0.45f;
-constexpr float EMBER_LIGHT_BLUE = 0.12f;
+// The blue glow in the head.
+constexpr float GLOW_LIGHT_RED = 0.3f;
+constexpr float GLOW_LIGHT_GREEN = 0.6f;
+constexpr float GLOW_LIGHT_BLUE = 1.f;
 
-// The pulsing ember glow in the head.
+// The pulsing blue glow in the head.
 constexpr int HEAD_BONE = 20; // Bip01 Head of the Chaos Castle bodies
-constexpr float HEAD_GLOW_SCALE = 1.2f;
+constexpr float HEAD_GLOW_SCALE = 2.f;
 constexpr float HEAD_GLOW_PULSE_SPEED = 0.002f;
-constexpr float HEAD_GLOW_MIN = 0.5f;
+constexpr float HEAD_GLOW_MIN = 0.8f;
 constexpr float HEAD_GLOW_PULSE = 0.3f;
 
 // The wings are mesh 3 of the Archangel model (Data\Npc\BloodCastle01.bmd, texture ju01_R.jpg), skinned to bone 45
@@ -540,7 +543,11 @@ void ApplyFallenAngelLight(CHARACTER* c, OBJECT* o, vec3_t terrainLight)
     }
 
     o->LightEnable = false;
-    VectorScale(terrainLight, BODY_LIGHT_FACTOR - BODY_LIGHT_WITHOUT_TERRAIN, o->Light);
+    const float bodyShare = BODY_LIGHT_FACTOR - BODY_LIGHT_WITHOUT_TERRAIN;
+    for (int i = 0; i < 3; ++i)
+    {
+        o->Light[i] = terrainLight[i] * bodyShare * ARMOUR_TINT[i];
+    }
     Vector(terrainLight[0], terrainLight[1], terrainLight[2], c->Light);
 
     if (c->Dead > 0)
@@ -557,10 +564,38 @@ void ApplyFallenAngelLight(CHARACTER* c, OBJECT* o, vec3_t terrainLight)
     const float luminosity =
         sinf(static_cast<float>(WorldTime) * HEAD_GLOW_PULSE_SPEED) * HEAD_GLOW_PULSE + HEAD_GLOW_MIN;
     vec3_t light;
-    Vector(luminosity * EMBER_LIGHT_RED, luminosity * EMBER_LIGHT_GREEN, luminosity * EMBER_LIGHT_BLUE, light);
+    Vector(luminosity * GLOW_LIGHT_RED, luminosity * GLOW_LIGHT_GREEN, luminosity * GLOW_LIGHT_BLUE, light);
     CreateSprite(BITMAP_LIGHT, position, HEAD_GLOW_SCALE, light, o, static_cast<float>(WorldTime));
     CreateSprite(BITMAP_LIGHT, position, HEAD_GLOW_SCALE, light, o, static_cast<float>(WorldTime));
 }
+
+namespace
+{
+// The shine of the armour: the body once more, as a grey chrome shine over its texture. Its bones of this frame are in
+// o->BoneTransform (with the bent legs), so the body is placed again from them.
+void ShineArmour(OBJECT* o)
+{
+    BMD* b = &Models[o->Type];
+    if (o->BoneTransform == nullptr || b->Meshs == nullptr || b->NumMeshs <= 0)
+    {
+        return;
+    }
+
+    vec3_t boundingBoxMin, boundingBoxMax;
+    Vector(-150.f, -150.f, 0.f, boundingBoxMin);
+    Vector(150.f, 150.f, 300.f, boundingBoxMax);
+    OBB_t obb{};
+    b->BodyScale = o->Scale;
+    VectorCopy(o->Position, b->BodyOrigin);
+    b->Transform(o->BoneTransform, boundingBoxMin, boundingBoxMax, &obb, true);
+
+    Vector(ARMOUR_SHINE, ARMOUR_SHINE, ARMOUR_SHINE, b->BodyLight);
+    b->BeginRender(o->Alpha);
+    b->RenderBody(RENDER_CHROME | RENDER_BRIGHT, o->Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU,
+                  o->BlendMeshTexCoordV, o->HiddenMesh);
+    b->EndRender();
+}
+} // namespace
 
 void RenderFallenAngelWings(CHARACTER* c, OBJECT* o)
 {
@@ -568,6 +603,8 @@ void RenderFallenAngelWings(CHARACTER* c, OBJECT* o)
     {
         return;
     }
+
+    ShineArmour(o);
 
     BMD* b = &Models[MODEL_NPC_ARCHANGEL];
     const bool wingsLoaded = b->Meshs != nullptr && b->NumMeshs > WING_MESH && b->NumBones > WING_BONE;
@@ -586,7 +623,9 @@ void RenderFallenAngelWings(CHARACTER* c, OBJECT* o)
     b->BodyHeight = 0.f;
     b->ContrastEnable = false;
     b->LightEnable = true;
-    VectorScale(terrainLight, WING_LIGHT_FACTOR, b->BodyLight);
+    // White wings: as bright as the terrain light, without its colour (torches would make them orange).
+    const float wingLight = (terrainLight[0] + terrainLight[1] + terrainLight[2]) / 3.f * WING_LIGHT_FACTOR;
+    Vector(wingLight, wingLight, wingLight, b->BodyLight);
     b->BodyScale = o->Scale;
     b->CurrentAction = 0;
     VectorCopy(o->Position, b->BodyOrigin);

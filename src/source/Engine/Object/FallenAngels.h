@@ -1,9 +1,10 @@
 #pragma once
 
 // The fallen angels (monsters 1114-1118): the Chaos Castle warrior bodies with the white wings of the Blood Castle
-// Archangel, an Archangel weapon in the right hand (the left hand stays empty), drawn darker in the ember look of the
-// Kalima monsters and hovering above the ground. The server decides which skill their attacks show: the Knight hits
-// normally, the Lord shows Force, the Elf shoots a single arrow, the Wizard Energy Ball and the Summoner Drain Life.
+// Archangel, an Archangel weapon in the right hand (the left hand stays empty), in dark grey armour with a grey shine
+// and a blue glow in the head, and hovering above the ground. The server decides which skill their attacks show: the
+// Knight hits normally, the Lord shows Force, the Elf shoots a single arrow, the Wizard Energy Ball and the Summoner
+// Drain Life.
 
 struct CHARACTER;
 struct OBJECT;
@@ -32,9 +33,10 @@ void StraightenFallenAngelLegs(const CHARACTER* c);
 /// Lifts a living fallen angel above the ground with a gentle bob. Called every frame before the body is placed.
 void HoverFallenAngel(CHARACTER* c, OBJECT* o);
 
-/// Darkens the body of a fallen angel (it still follows the terrain light: day, night, torches) and draws the ember
+/// Lights the body of a fallen angel dark grey (it follows the terrain light: day, night, torches) and draws the blue
 /// glow in its head. terrainLight is the light of the terrain at its position. Does nothing for other characters.
 void ApplyFallenAngelLight(CHARACTER* c, OBJECT* o, vec3_t terrainLight);
 
-/// Draws the Archangel wings on the back of a fallen angel. Call right after its body is drawn.
+/// Draws the grey shine of the armour of a fallen angel and the Archangel wings on its back. Call right after its
+/// body is drawn.
 void RenderFallenAngelWings(CHARACTER* c, OBJECT* o);
