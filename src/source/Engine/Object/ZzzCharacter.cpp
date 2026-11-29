@@ -8650,7 +8650,11 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
     }
 
     if (byRender == CHARACTER_ANIMATION)
+    {
+        BendFallenAngelLegs(c);
         Calc_ObjectAnimation(o, Translate, Select);
+        StraightenFallenAngelLegs(c);
+    }
 
     if (o->Alpha >= 0.5f && c->HideShadow == false)
     {
@@ -8719,7 +8723,9 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
             }
             else
             {
+                BendFallenAngelLegs(c);
                 RenderObject(o, Translate, Select, 0);
+                StraightenFallenAngelLegs(c);
             }
         }
 
