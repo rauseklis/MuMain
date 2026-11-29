@@ -23,6 +23,12 @@ int GetFallenAngelAttackAction(int monsterIndex);
 /// Shows the flying pose of a fallen angel (its standing pose with bent knees), for standing and moving.
 void SetFallenAngelIdle(CHARACTER* c);
 
+/// Gives the body of a fallen angel bent knees in all its actions but dying (attacks and hits too). Call right before
+/// its bones are animated and StraightenFallenAngelLegs right after: the real Chaos Castle monsters share the body.
+/// Both do nothing for other characters.
+void BendFallenAngelLegs(const CHARACTER* c);
+void StraightenFallenAngelLegs(const CHARACTER* c);
+
 /// Lifts a living fallen angel above the ground with a gentle bob. Called every frame before the body is placed.
 void HoverFallenAngel(CHARACTER* c, OBJECT* o);
 

@@ -47,6 +47,19 @@ constexpr FallenAngelLook FALLEN_ANGEL_LOOKS[] = {
 constexpr int CHAOS_CASTLE_ACTIONS = 7;
 constexpr int FLY_ACTION = CHAOS_CASTLE_ACTIONS;
 constexpr int LEG_BONES[] = {3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15}; // thigh, calf, foot, toes; left and right
+constexpr int LEG_BONE_COUNT = static_cast<int>(sizeof(LEG_BONES) / sizeof(LEG_BONES[0]));
+
+// The attacks and the hit of a fallen angel also keep the bent knees. These actions are shared with the real Chaos
+// Castle monsters, so the bent legs are kept in their own copy of the leg bone data, which is swapped in only while a
+// fallen angel is animated (BendFallenAngelLegs / StraightenFallenAngelLegs). The die action keeps its own legs.
+struct BentLegs
+{
+    BMD* body = nullptr;
+    BoneMatrix_t* original[LEG_BONE_COUNT] = {};
+    BoneMatrix_t* bent[LEG_BONE_COUNT] = {};
+};
+constexpr int CHAOS_CASTLE_BODIES = 3;
+BentLegs g_bentLegs[CHAOS_CASTLE_BODIES];
 
 // The Chaos Castle monsters are drawn at 0.9.
 constexpr float BODY_SCALE = 0.9f;
@@ -135,6 +148,130 @@ void CopyVector4(const vec4_t from, vec4_t to)
     }
 }
 
+// Builds the bent leg data of a Chaos Castle body that has the flying pose: for every action but the die action, the
+// leg bones get the legs of the Archangel pose (the original positions stay).
+void BuildBentLegs(BMD* body, const BMD* angel)
+{
+    BentLegs* slot = nullptr;
+    for (BentLegs& legs : g_bentLegs)
+    {
+        if (legs.body == body || (slot == nullptr && legs.body == nullptr))
+        {
+            slot = &legs;
+        }
+    }
+
+    if (slot == nullptr)
+    {
+        return;
+    }
+
+    // A model loaded again gets new bone data: the old bent copies are ours to free (the die action and the positions
+    // they share belonged to the released model and are not freed here).
+    for (BoneMatrix_t*& bent : slot->bent)
+    {
+        if (bent == nullptr)
+        {
+            continue;
+        }
+
+        for (int j = 0; j < CHAOS_CASTLE_ACTIONS + 1; ++j)
+        {
+            if (j != MONSTER01_DIE)
+            {
+                delete[] bent[j].Rotation;
+                delete[] bent[j].Quaternion;
+            }
+        }
+
+        delete[] bent;
+        bent = nullptr;
+    }
+
+    slot->body = body;
+    const int angelKeys = angel->Actions[0].NumAnimationKeys;
+    for (int l = 0; l < LEG_BONE_COUNT; ++l)
+    {
+        const int i = LEG_BONES[l];
+        slot->original[l] = nullptr;
+        if (i >= body->NumBones || i >= angel->NumBones)
+        {
+            continue;
+        }
+
+        Bone_t* bone = &body->Bones[i];
+        const Bone_t* angelBone = &angel->Bones[i];
+        if (bone->Dummy || bone->BoneMatrixes == nullptr || angelBone->Dummy || angelBone->BoneMatrixes == nullptr)
+        {
+            continue;
+        }
+
+        const BoneMatrix_t& angelLeg = angelBone->BoneMatrixes[0];
+        if (angelLeg.Rotation == nullptr || angelLeg.Quaternion == nullptr)
+        {
+            continue;
+        }
+
+        auto* bent = new BoneMatrix_t[CHAOS_CASTLE_ACTIONS + 1]();
+        for (int j = 0; j < CHAOS_CASTLE_ACTIONS + 1; ++j)
+        {
+            bent[j] = bone->BoneMatrixes[j]; // the positions stay shared
+            if (j == MONSTER01_DIE)
+            {
+                continue;
+            }
+
+            const int keys = body->Actions[j].NumAnimationKeys;
+            bent[j].Rotation = new vec3_t[std::max(keys, 1)]();
+            bent[j].Quaternion = new vec4_t[std::max(keys, 1)]();
+            for (int k = 0; k < keys; ++k)
+            {
+                const int angelKey = k * angelKeys / keys;
+                VectorCopy(angelLeg.Rotation[angelKey], bent[j].Rotation[k]);
+                CopyVector4(angelLeg.Quaternion[angelKey], bent[j].Quaternion[k]);
+            }
+        }
+
+        slot->original[l] = bone->BoneMatrixes;
+        slot->bent[l] = bent;
+    }
+}
+
+// Swaps the bent leg data in (bend) or out of the body of a fallen angel. Does nothing when the data does not belong
+// to the body as it is loaded now.
+void SwapLegs(const CHARACTER* c, bool bend)
+{
+    if (!IsFallenAngel(c->MonsterIndex))
+    {
+        return;
+    }
+
+    const BMD* body = &Models[c->Object.Type];
+    for (const BentLegs& legs : g_bentLegs)
+    {
+        if (legs.body != body || body->Bones == nullptr)
+        {
+            continue;
+        }
+
+        for (int l = 0; l < LEG_BONE_COUNT; ++l)
+        {
+            const int i = LEG_BONES[l];
+            if (legs.original[l] == nullptr || i >= body->NumBones)
+            {
+                continue;
+            }
+
+            BoneMatrix_t*& current = body->Bones[i].BoneMatrixes;
+            BoneMatrix_t* from = bend ? legs.original[l] : legs.bent[l];
+            if (current == from)
+            {
+                current = bend ? legs.bent[l] : legs.original[l];
+            }
+        }
+    }
+}
+
 // Adds the flying pose to a Chaos Castle body, once per loaded model (a model loaded again starts without it).
 void EnsureFlyAction(BMD* body)
 {
@@ -220,22 +357,88 @@ void EnsureFlyAction(BMD* body)
     delete[] body->Actions;
     body->Actions = actions;
     body->NumActions = CHAOS_CASTLE_ACTIONS + 1;
+
+    BuildBentLegs(body, angel);
 }
 
-bool HeadPosition(const OBJECT* o, vec3_t position)
+// The wings are one stiff mesh on one bone, so they cannot flap. They sway instead: a slow tilt back and forth around
+// their root on the back, about the monster's left-right axis.
+constexpr float WING_SWAY_DEGREES = 6.f;
+constexpr float WING_SWAY_SPEED = 0.002f; // per millisecond of WorldTime: one sway in about 3 seconds
+
+void SwayWings(const OBJECT* o, float wing[3][4])
+{
+    const float yaw = o->Angle[2] * Q_PI / 180.f;
+    const float axis[3] = {cosf(yaw), sinf(yaw), 0.f}; // the model's x axis (its left-right) turned to its facing
+    const float angle = sinf(static_cast<float>(WorldTime) * WING_SWAY_SPEED) * WING_SWAY_DEGREES * Q_PI / 180.f;
+    const float s = sinf(angle);
+    const float c = cosf(angle);
+    const float t = 1.f - c;
+
+    // Rotation about the axis (Rodrigues), applied to the wing's orientation; its root (the position) stays.
+    const float rotation[3][3] = {
+        {t * axis[0] * axis[0] + c, t * axis[0] * axis[1] - s * axis[2], t * axis[0] * axis[2] + s * axis[1]},
+        {t * axis[0] * axis[1] + s * axis[2], t * axis[1] * axis[1] + c, t * axis[1] * axis[2] - s * axis[0]},
+        {t * axis[0] * axis[2] - s * axis[1], t * axis[1] * axis[2] + s * axis[0], t * axis[2] * axis[2] + c},
+    };
+
+    float turned[3][3];
+    for (int r = 0; r < 3; ++r)
+    {
+        for (int col = 0; col < 3; ++col)
+        {
+            turned[r][col] =
+                rotation[r][0] * wing[0][col] + rotation[r][1] * wing[1][col] + rotation[r][2] * wing[2][col];
+        }
+    }
+
+    for (int r = 0; r < 3; ++r)
+    {
+        for (int col = 0; col < 3; ++col)
+        {
+            wing[r][col] = turned[r][col];
+        }
+    }
+}
+
+bool BonePosition(const OBJECT* o, int bone, vec3_t position)
 {
     const BMD* b = &Models[o->Type];
-    if (o->BoneTransform == nullptr || HEAD_BONE >= b->NumBones)
+    if (o->BoneTransform == nullptr || bone >= b->NumBones)
     {
         return false;
     }
 
     vec3_t offset, local;
     Vector(0.f, 0.f, 0.f, offset);
-    VectorTransform(offset, o->BoneTransform[HEAD_BONE], local);
+    VectorTransform(offset, o->BoneTransform[bone], local);
     VectorScale(local, o->Scale, local);
     VectorAdd(local, o->Position, position);
     return true;
+}
+
+// When a fallen angel dies, white feathers burst from its back and drift away (the feather effect of the Stinger Bow,
+// MODEL_FEATHER; subtypes 4 and 5 are its subtypes 0 (falls slowly) and 1 (floats) living twice as long, both spin
+// and fade out).
+constexpr int DEATH_FEATHERS = 20;
+constexpr int DEATH_FEATHER_SUBTYPE = 4;
+constexpr float DEATH_FEATHER_SCALE = 0.7f;
+
+void ScatterFeathers(OBJECT* o)
+{
+    vec3_t position;
+    if (!BonePosition(o, BACK_BONE, position))
+    {
+        VectorCopy(o->Position, position);
+    }
+
+    vec3_t light;
+    Vector(1.f, 1.f, 1.f, light);
+    for (int i = 0; i < DEATH_FEATHERS; ++i)
+    {
+        const int subType = DEATH_FEATHER_SUBTYPE + i % 2;
+        CreateEffect(MODEL_FEATHER, position, o->Angle, light, subType, nullptr, -1, 0, 0, 0, DEATH_FEATHER_SCALE);
+    }
 }
 } // namespace
 
@@ -287,6 +490,16 @@ void SetFallenAngelIdle(CHARACTER* c)
     SetAction(o, idle);
 }
 
+void BendFallenAngelLegs(const CHARACTER* c)
+{
+    SwapLegs(c, true);
+}
+
+void StraightenFallenAngelLegs(const CHARACTER* c)
+{
+    SwapLegs(c, false);
+}
+
 void HoverFallenAngel(CHARACTER* c, OBJECT* o)
 {
     if (!IsFallenAngel(c->MonsterIndex))
@@ -297,6 +510,12 @@ void HoverFallenAngel(CHARACTER* c, OBJECT* o)
     const float ground = RequestTerrainHeight(o->Position[0], o->Position[1]);
     if (c->Dead > 0)
     {
+        // The first frame of its death (the death packet sets Dead to 1; MoveCharacter counts it up after this call).
+        if (c->Dead == 1.f)
+        {
+            ScatterFeathers(o);
+        }
+
         // A dying fallen angel sinks down to the ground instead of hanging in the air.
         o->Position[2] = std::max(ground, o->Position[2] - DEATH_FALL_SPEED * FPS_ANIMATION_FACTOR);
         return;
@@ -330,7 +549,7 @@ void ApplyFallenAngelLight(CHARACTER* c, OBJECT* o, vec3_t terrainLight)
     }
 
     vec3_t position;
-    if (!HeadPosition(o, position))
+    if (!BonePosition(o, HEAD_BONE, position))
     {
         return;
     }
@@ -383,6 +602,7 @@ void RenderFallenAngelWings(CHARACTER* c, OBJECT* o)
     InvertBoneMatrix(wingBones[BACK_BONE], archangelBackInverse);
     R_ConcatTransforms(archangelBackInverse, wingBones[WING_BONE], wingOnBack);
     R_ConcatTransforms(o->BoneTransform[BACK_BONE], wingOnBack, wingBones[WING_BONE]);
+    SwayWings(o, wingBones[WING_BONE]);
 
     vec3_t boundingBoxMin, boundingBoxMax;
     Vector(-150.f, -150.f, 0.f, boundingBoxMin);
@@ -393,6 +613,7 @@ void RenderFallenAngelWings(CHARACTER* c, OBJECT* o)
     // Like RenderBody: a mesh whose texture script makes it bright is drawn as its own blend mesh.
     const Mesh_t* m = &b->Meshs[WING_MESH];
     const int blendMesh = (m->m_csTScript != nullptr && m->m_csTScript->getBright()) ? WING_MESH : -1;
+
     b->BeginRender(o->Alpha);
     b->RenderMesh(WING_MESH, RENDER_TEXTURE, o->Alpha, blendMesh, 1.f);
     b->EndRender();

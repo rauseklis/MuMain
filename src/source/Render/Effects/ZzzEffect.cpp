@@ -4710,6 +4710,8 @@ void CreateEffect(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Sub
                 case 1:
                 case 2:
                 case 3:
+                case 4: // 4 and 5: the death feathers of the fallen angels, 0 and 1 for twice as long
+                case 5:
                 {
                     vec3_t vOriginPos;
                     VectorCopy(o->Position, vOriginPos);
@@ -4743,6 +4745,12 @@ void CreateEffect(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Sub
                     o->EyeRight[0] = (float)(rand() % 10 - 5);
                     o->EyeRight[1] = (float)(rand() % 10 - 5);
                     o->EyeRight[2] = (float)(rand() % 10 - 5);
+
+                    if (o->SubType == 4 || o->SubType == 5)
+                    {
+                        o->LifeTime *= 2;
+                        o->Gravity = 0.05f; // half the fall speed, so they stay in the air twice as long
+                    }
                 }break;
                 }
             }break;
@@ -8412,6 +8420,23 @@ void MoveEffect(OBJECT* o, int iIndex)
 
             VectorAdd(o->EyeRight, o->Angle, o->Angle);
         }break;
+        case 4: // like 0 and 1, fading half as fast (they live twice as long)
+        case 5:
+        {
+            o->Light[0] *= pow(0.985f, FPS_ANIMATION_FACTOR);
+            o->Light[1] *= pow(0.985f, FPS_ANIMATION_FACTOR);
+            o->Light[2] *= pow(0.985f, FPS_ANIMATION_FACTOR);
+
+            o->Alpha *= pow(0.985f, FPS_ANIMATION_FACTOR);
+
+            if (o->SubType == 5)
+            {
+                o->Scale *= pow(0.995f, FPS_ANIMATION_FACTOR);
+            }
+
+            VectorAdd(o->EyeRight, o->Angle, o->Angle);
+        }
+        break;
         }
     }break;
 
