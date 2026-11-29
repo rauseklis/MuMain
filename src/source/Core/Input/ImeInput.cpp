@@ -5,7 +5,6 @@
 #include "App/Platform/Windows/Winmain.h"   // g_hWnd, WindowWidth/Height
 #include "UI/Legacy/UIControls.h"       // g_pRenderText
 #include "Engine/Object/ZzzInterface.h" // LockInputStatus
-#include "UI/Scaling/UITransform.h"
 
 // Defined in Winmain.cpp; declared per-TU across the codebase (no header).
 extern int g_iChatInputType;
@@ -21,12 +20,13 @@ namespace Input::IME
 {
     void SetCompositionWindow(float x, float y)
     {
+        float xRatio_Input = x / (float)REFERENCE_WIDTH;
+        float yRatio_Input = y / (float)REFERENCE_HEIGHT;
+
         COMPOSITIONFORM comForm;
         comForm.dwStyle = CFS_POINT;
-        comForm.ptCurrentPos.x =
-            UI::Scaling::WindowPixelX(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight), x);
-        comForm.ptCurrentPos.y =
-            UI::Scaling::WindowPixelY(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight), y);
+        comForm.ptCurrentPos.x = (long)(WindowWidth * xRatio_Input);
+        comForm.ptCurrentPos.y = (long)(WindowHeight * yRatio_Input);
         SetRect(&comForm.rcArea, 0, 0, WindowWidth, WindowHeight);
 
         HWND hWnd = ImmGetDefaultIMEWnd(g_hWnd);

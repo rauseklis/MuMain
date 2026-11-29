@@ -80,8 +80,6 @@
 #include "GameLogic/Pets/w_PetProcess.h"
 
 #include "UI/NewUI/NewUISystem.h"
-#include "UI/Scaling/ScaleCheck.h"
-#include "UI/Scaling/ScaleReport.h"
 #include "UI/Scaling/UITransform.h"
 #include "Camera/CameraConfig.h"
 #include "Camera/CameraProjection.h"
@@ -919,10 +917,9 @@ void HandleMouseMotion(float winX, float winY)
 {
     g_fWindowMouseX = winX;
     g_fWindowMouseY = winY;
-    // Not clamped to 0..640: on a wide window the world and the screen edges lie outside the centred 640 x 480 block.
-    const auto transform = UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight);
-    MouseX = static_cast<int>(std::floor(UI::Scaling::LogicalX(transform, winX)));
-    MouseY = static_cast<int>(std::floor(UI::Scaling::LogicalY(transform, winY)));
+    const auto transform = UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight);
+    MouseX = std::clamp(static_cast<int>(UI::Scaling::LogicalX(transform, winX)), 0, REFERENCE_WIDTH);
+    MouseY = std::clamp(static_cast<int>(UI::Scaling::LogicalY(transform, winY)), 0, REFERENCE_HEIGHT);
 
     static bool firstMotionLogged = false;
     if (InputDiagnosticsEnabled() && !firstMotionLogged)
@@ -1013,38 +1010,6 @@ void HandleMouseButton(const SDL_Event& e)
     }
 }
 
-// Text is rasterised at the size the window's layout scale needs, so it stays sharp at every resolution. Returns
-// whether the glyph size changed and the fonts must be rebuilt.
-bool UpdateFontReferenceScale()
-{
-    const int previousSize = UI::Scaling::CachedFontPointSize(UI::Scaling::FontRole::Normal);
-    UI::Scaling::SetFontReferenceScale(
-        UI::Scaling::ReferenceUniformScale(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight)));
-    return previousSize != UI::Scaling::CachedFontPointSize(UI::Scaling::FontRole::Normal);
-}
-
-// The login, loading and character screens keep the window-wide stretch; the game scene uses the uniform centred
-// space. Re-applied every frame so every way of changing scene is covered.
-void SyncDefaultSpaceToScene()
-{
-    const bool stretched = SceneFlag != MAIN_SCENE;
-    if (stretched == UI::Scaling::IsDefaultSpaceStretched())
-        return;
-
-    UI::Scaling::SetDefaultSpaceStretched(stretched);
-    const auto reference =
-        UI::Scaling::ReferenceTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
-    UI::Scaling::SetActiveTransform(reference);
-    MouseX = static_cast<int>(std::floor(UI::Scaling::LogicalX(reference, g_fWindowMouseX)));
-    MouseY = static_cast<int>(std::floor(UI::Scaling::LogicalY(reference, g_fWindowMouseY)));
-}
-
-void LogScaleReport()
-{
-    mu::log::Get("render")->info(
-        "[ScaleDiag] {}", UI::Scaling::DescribeScales(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight)));
-}
-
 void HandleWindowResize(int width, int height)
 {
     if (width <= 0 || height <= 0)
@@ -1052,14 +1017,11 @@ void HandleWindowResize(int width, int height)
     WindowWidth = width;
     WindowHeight = height;
     CInput::Instance().SetScreenSize(WindowWidth, WindowHeight);
-    UI::Scaling::SetActiveTransform(UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight));
+    UI::Scaling::SetActiveTransform(UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight));
     OpenglWindowWidth = WindowWidth;
     OpenglWindowHeight = WindowHeight;
     UpdateResolutionDependentSystems();
     UpdateCursorClip();
-    if (UpdateFontReferenceScale() && g_pRenderText != nullptr)
-        ReinitializeFonts();
-    LogScaleReport();
 }
 
 void HandleFocusChange(bool active)
@@ -1325,23 +1287,6 @@ void MuApplyWindowResolution(unsigned int width, unsigned int height, bool windo
     MuReapplyVSyncPreference();
 }
 
-// Window metrics as one line, for the resolution check report.
-std::string MuDescribeWindowMetrics()
-{
-    const WindowScaleMetrics metrics = ReadWindowScaleMetrics();
-    char buffer[200];
-    std::snprintf(buffer, sizeof(buffer), "sdl window=%dx%d pixels=%dx%d density=%.3f display=%.3f content=%.3f",
-                  metrics.windowWidth, metrics.windowHeight, metrics.pixelWidth, metrics.pixelHeight,
-                  metrics.pixelDensity, metrics.displayScale, metrics.contentScale);
-    return buffer;
-}
-
-// Puts the game's mouse at a window pixel without a real mouse event (resolution check).
-void MuPlaceVirtualMouse(float windowX, float windowY)
-{
-    HandleMouseMotion(windowX, windowY);
-}
-
 MSG MainLoop()
 {
     constexpr auto target_resolution = 1;
@@ -1351,7 +1296,6 @@ MSG MainLoop()
 
     while (!Destroy)
     {
-        SyncDefaultSpaceToScene();
         SDL_Event event;
         int messageProcessed = 0;
 
@@ -1570,14 +1514,12 @@ MSG MainLoop()
                 g_MuEditorCore.Update();
 #endif
 
-                UI::Scaling::ScaleCheck::BeforeFrame();
                 RequestDiagnosticFrameCapture();
                 ApplyPendingVSyncPreference();
                 mu::GetRenderer().BeginFrame();
                 RenderScene(g_hDC);
                 mu::GetRenderer().EndFrame();
                 ConsumeDiagnosticFrameCapture();
-                UI::Scaling::ScaleCheck::AfterFrame();
             }
         }
         else
@@ -2041,9 +1983,7 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
                                                      _countof(m_Password));
     }
 
-    UI::Scaling::ScaleCheck::Initialise();
-
-    const auto screenTransform = UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight);
+    const auto screenTransform = UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight);
     UI::Scaling::SetActiveTransform(screenTransform);
     g_fWindowMouseX = static_cast<float>(WindowWidth) * 0.5f;
     g_fWindowMouseY = static_cast<float>(WindowHeight) * 0.5f;
@@ -2091,7 +2031,6 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     }
 
     RefreshWindowContentScale();
-    LogScaleReport();
 
 #if defined(__linux__)
     SDL_Surface* applicationIcon = SDL_LoadPNG("MuMainIcon.png");
@@ -2112,7 +2051,6 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int nC
     OpenglWindowHeight = WindowHeight;
 
     const std::string selectedFontFamily = WideToUtf8(GameConfig::GetInstance().GetFontSelection());
-    UpdateFontReferenceScale();
     const FontSizes initialFontSizes = CalculateFontSizes();
     const mu::GraphicsQualitySettings graphicsQuality{
         GameConfig::GetInstance().GetAntiAliasing(),

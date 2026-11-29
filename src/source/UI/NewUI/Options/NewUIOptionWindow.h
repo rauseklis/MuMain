@@ -13,11 +13,12 @@
 
 #include "UI/NewUI/NewUIManager.h"
 #include "UI/NewUI/Inventory/NewUIMyInventory.h"
-#include "UI/NewUI/Options/ResolutionList.h"
 #include "UI/NewUI/Widgets/NewUIComboBox.h"
 
 namespace UI::Options
 {
+using DisplayResolution = std::pair<int, int>;
+
 std::vector<DisplayResolution> NormalizeDisplayResolutions(std::vector<DisplayResolution> resolutions);
 int FindExactDisplayResolutionIndex(const std::vector<DisplayResolution>& resolutions, int width, int height);
 int FindClosestDisplayResolutionIndex(const std::vector<DisplayResolution>& resolutions, int width, int height);

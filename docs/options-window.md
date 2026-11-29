@@ -29,13 +29,13 @@ What was added on top of that:
   the window on the display. Fullscreen picks the closest real display mode
   (or borderless desktop when nothing matches), and the combo and
   `config.ini` record the mode that actually resulted, not the one requested.
-- **The resolution list is a fixed set of popular sizes.** It offers 640x480, 800x600, 1024x768, 1280x720,
-  1366x768, 1440x900, 1280x1024, 1536x864, 1600x900, 1680x1050, 1920x1080, 2560x1080, 2560x1440, 3440x1440 and
-  3840x2160, limited to what fits the monitor (the largest mode SDL reports), always ordered by total pixel count
-  and then width. See `docs/resolution-scaling.md`.
+- **The resolution list comes from the current monitor.** Opening the options
+  window queries SDL for that display's fullscreen modes, collapses duplicate
+  refresh-rate entries to one width/height choice, and sorts the result.
 - **The UI reflows immediately after resolution changes.** Docked side menus
-  and centered dialogs share one scale (the window height over 480, never below
-  1) with no upper limit, and text grows with it, shrinking only when needed to
+  scale up to 2.25 times their reference size on large displays, while
+  centered dialogs remain capped at 2 times their reference size. Text grows
+  with the active layout up to the dock scale, shrinking only when needed to
   fit an existing control.
 
 ## What it stores in `config.ini`

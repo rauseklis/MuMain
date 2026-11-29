@@ -8,7 +8,6 @@
 #include <SDL3/SDL.h>
 
 #include <algorithm>
-#include <cmath>
 
 // SDL text input buffer (SDLKeyboardState.cpp) — populated here, read by UIControls.
 // [VS1-SDL-INPUT-TEXT]
@@ -34,6 +33,8 @@ void SetTargetFps(double fps);
 // Throttled FPS when inactive in fullscreen.
 // Must match REFERENCE_FPS in ZzzAI.h — duplicated to avoid Platform->Gameplay coupling.
 constexpr double INACTIVE_REFERENCE_FPS = 25.0;
+constexpr int kReferenceWidth = 640;
+constexpr int kReferenceHeight = 480;
 
 // Mouse state (ZzzOpenglUtil.cpp) — cleared on focus-loss in windowed mode,
 // and populated from SDL mouse events in PollEvents(). [VS1-SDL-INPUT-MOUSE]
@@ -237,9 +238,11 @@ bool SDLEventLoop::PollEvents()
             g_fWindowMouseX = event.motion.x;
             g_fWindowMouseY = event.motion.y;
             {
-                const auto transform = UI::Scaling::ReferenceTransform(WindowWidth, WindowHeight);
-                MouseX = static_cast<int>(std::floor(UI::Scaling::LogicalX(transform, event.motion.x)));
-                MouseY = static_cast<int>(std::floor(UI::Scaling::LogicalY(transform, event.motion.y)));
+                const auto transform = UI::Scaling::ScreenOverlayTransform(WindowWidth, WindowHeight);
+                MouseX =
+                    std::clamp(static_cast<int>(UI::Scaling::LogicalX(transform, event.motion.x)), 0, kReferenceWidth);
+                MouseY =
+                    std::clamp(static_cast<int>(UI::Scaling::LogicalY(transform, event.motion.y)), 0, kReferenceHeight);
             }
             break;
 

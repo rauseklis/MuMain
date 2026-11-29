@@ -2,8 +2,6 @@
 
 #include <doctest.h>
 
-#include <cmath>
-
 #include "Character/CharSelMainWin.h"
 #include "Core/Input/Input.h"
 #include "Core/Platform/WinCompat.h"
@@ -144,7 +142,7 @@ TEST_CASE("teleport drag release maps, exits, and consumes input [ui][scaling]")
     CHECK(state.releaseConsumed);
 }
 
-TEST_CASE("dialogs scale with the viewport and have no upper limit [ui][scaling]")
+TEST_CASE("dialogs scale with the viewport and stop at a readable cap [ui][scaling]")
 {
     const auto hd = UI::Scaling::PanelTransform(1280, 720);
     CHECK(hd.scaleX == doctest::Approx(1.5f));
@@ -153,104 +151,29 @@ TEST_CASE("dialogs scale with the viewport and have no upper limit [ui][scaling]
     CHECK(hd.offsetY == doctest::Approx(0.0f));
 
     const auto fullHd = UI::Scaling::PanelTransform(1920, 1080);
-    CHECK(fullHd.scaleX == doctest::Approx(2.25f));
-    CHECK(fullHd.offsetX == doctest::Approx(240.0f));
-    CHECK(fullHd.offsetY == doctest::Approx(0.0f));
+    CHECK(fullHd.scaleX == doctest::Approx(2.0f));
+    CHECK(fullHd.offsetX == doctest::Approx(320.0f));
+    CHECK(fullHd.offsetY == doctest::Approx(60.0f));
 
     const auto fourK = UI::Scaling::PanelTransform(3840, 2160);
-    CHECK(fourK.scaleX == doctest::Approx(4.5f));
-    CHECK(fourK.offsetX == doctest::Approx(480.0f));
-    CHECK(fourK.offsetY == doctest::Approx(0.0f));
+    CHECK(fourK.scaleX == doctest::Approx(2.0f));
+    CHECK(fourK.offsetX == doctest::Approx(1280.0f));
+    CHECK(fourK.offsetY == doctest::Approx(600.0f));
 }
 
-TEST_CASE("the cursor stays square and follows the mouse at every aspect ratio [ui][scaling]")
+TEST_CASE("HUD fills the viewport while dialogs stay capped [ui][scaling]")
 {
-    struct Size
-    {
-        int width;
-        int height;
-        float scale;
-    };
-    const Size sizes[] = {{640, 480, 1.0f},   {1920, 1080, 2.25f}, {2560, 1440, 3.0f},
-                          {3440, 1440, 3.0f}, {3840, 2160, 4.5f},  {1280, 1024, 2.0f}};
-    for (const Size& size : sizes)
-    {
-        const auto cursor = UI::Scaling::CursorTransform(size.width, size.height, 123.4f, 77.7f);
-        CHECK(cursor.scaleX == doctest::Approx(size.scale));
-        CHECK(cursor.scaleY == doctest::Approx(size.scale));
-        CHECK(std::floor(UI::Scaling::LogicalX(cursor, 123.4f)) == std::floor(123.4f / size.scale));
-        CHECK(std::floor(UI::Scaling::LogicalY(cursor, 77.7f)) == std::floor(77.7f / size.scale));
-        CHECK(UI::Scaling::PositionX(cursor, std::floor(123.4f / size.scale)) == doctest::Approx(123.4f).epsilon(0.01));
-    }
-}
-
-TEST_CASE("chat windows anchor to the left edge and event HUD windows stay uniform [ui][scaling]")
-{
-    using UI::Scaling::LayoutMode;
-    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_CHATINPUTBOX) == LayoutMode::HudLeftEdge);
-    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_CHATLOGWINDOW) == LayoutMode::HudLeftEdge);
-    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_BUFF_WINDOW) == LayoutMode::HudCenter);
-
-    for (const auto [width, height] : {std::pair{1920, 1080}, std::pair{3440, 1440}, std::pair{1280, 1024}})
-    {
-        const auto chat = UI::Scaling::TransformForLayout(LayoutMode::HudLeftEdge, width, height);
-        CHECK(chat.scaleX == doctest::Approx(chat.scaleY));
-        CHECK(chat.offsetX == doctest::Approx(0.0f));
-        CHECK(UI::Scaling::PositionY(chat, 480.0f) == doctest::Approx(static_cast<float>(height)));
-
-        const auto centre = UI::Scaling::TransformForLayout(LayoutMode::HudCenter, width, height);
-        CHECK(centre.scaleX == doctest::Approx(centre.scaleY));
-        CHECK(UI::Scaling::PositionX(centre, 320.0f) == doctest::Approx(static_cast<float>(width) * 0.5f));
-    }
-}
-
-TEST_CASE("the login and character screens keep the window-wide stretch [ui][scaling]")
-{
-    UI::Scaling::SetDefaultSpaceStretched(true);
-    const auto stretched = UI::Scaling::ReferenceTransform(1920, 1080);
-    CHECK(stretched.scaleX == doctest::Approx(3.0f));
-    CHECK(stretched.scaleY == doctest::Approx(2.25f));
-    CHECK(stretched.offsetX == doctest::Approx(0.0f));
-    CHECK(UI::Scaling::LegacyUiTransform(1920, 1080).typographyScale == doctest::Approx(1.0f));
-}
-
-TEST_CASE("the default 2D space is uniform, centred and bottom-aligned [ui][scaling]")
-{
-    using UI::Scaling::LayoutMode;
-    UI::Scaling::SetDefaultSpaceStretched(false);
-    for (const auto [width, height] : {std::pair{640, 480}, std::pair{1920, 1080}, std::pair{3440, 1440},
-                                       std::pair{1280, 1024}, std::pair{3840, 2160}})
-    {
-        const auto reference = UI::Scaling::ReferenceTransform(width, height);
-        CHECK(reference.scaleX == doctest::Approx(reference.scaleY));
-        CHECK(UI::Scaling::PositionX(reference, 320.0f) == doctest::Approx(static_cast<float>(width) * 0.5f));
-        CHECK(UI::Scaling::PositionY(reference, 480.0f) == doctest::Approx(static_cast<float>(height)));
-        CHECK(UI::Scaling::LogicalX(reference, UI::Scaling::PositionX(reference, 123.0f)) == doctest::Approx(123.0f));
-
-        for (const LayoutMode mode : {LayoutMode::Hud, LayoutMode::WorldOverlay})
-        {
-            const auto layout = UI::Scaling::TransformForLayout(mode, width, height);
-            CHECK(layout.scaleX == doctest::Approx(reference.scaleX));
-            CHECK(layout.offsetX == doctest::Approx(reference.offsetX));
-        }
-        CHECK(UI::Scaling::LegacyUiTransform(width, height).typographyScale == doctest::Approx(reference.scaleX));
-    }
-    UI::Scaling::SetDefaultSpaceStretched(true);
-}
-
-TEST_CASE("the stretched overlay fills the viewport while dialogs keep their proportions [ui][scaling]")
-{
-    const auto hud = UI::Scaling::ScreenOverlayTransform(1920, 1080);
+    const auto hud = UI::Scaling::TransformForLayout(UI::Scaling::LayoutMode::Hud, 1920, 1080);
     CHECK(UI::Scaling::PositionX(hud, 640.0f) == doctest::Approx(1920.0f));
     CHECK(UI::Scaling::PositionY(hud, 480.0f) == doctest::Approx(1080.0f));
 
     const auto dialog = UI::Scaling::TransformForLayout(UI::Scaling::LayoutMode::Dialog, 1920, 1080);
-    CHECK(dialog.scaleX == doctest::Approx(2.25f));
-    CHECK(dialog.offsetX == doctest::Approx(240.0f));
-    CHECK(dialog.offsetY == doctest::Approx(0.0f));
+    CHECK(dialog.scaleX == doctest::Approx(2.0f));
+    CHECK(dialog.offsetX == doctest::Approx(320.0f));
+    CHECK(dialog.offsetY == doctest::Approx(60.0f));
 }
 
-TEST_CASE("docks and dialogs share one scale at every size [ui][scaling]")
+TEST_CASE("docks use a moderate large-screen cap without changing dialogs [ui][scaling]")
 {
     const auto smallDock = UI::Scaling::DockLeftTransform(1280, 720);
     CHECK(smallDock.scaleX == doctest::Approx(1.5f));
@@ -259,18 +182,18 @@ TEST_CASE("docks and dialogs share one scale at every size [ui][scaling]")
     const auto fullHdDock = UI::Scaling::DockLeftTransform(1920, 1080);
     CHECK(fullHdDock.scaleX == doctest::Approx(2.25f));
     CHECK(fullHdDock.scaleY == doctest::Approx(2.25f));
-    CHECK(UI::Scaling::PositionY(fullHdDock, UI::Scaling::DockLogicalBottom) == doctest::Approx(965.0f));
+    CHECK(UI::Scaling::PositionY(fullHdDock, UI::Scaling::DockLogicalBottom) == doctest::Approx(978.0f));
 
     const auto fourKDock = UI::Scaling::DockLeftTransform(3840, 2160);
-    CHECK(fourKDock.scaleX == doctest::Approx(4.5f));
-    CHECK(fourKDock.scaleY == doctest::Approx(4.5f));
+    CHECK(fourKDock.scaleX == doctest::Approx(2.25f));
+    CHECK(fourKDock.scaleY == doctest::Approx(2.25f));
 
     const auto fourKDialog = UI::Scaling::PanelTransform(3840, 2160);
-    CHECK(fourKDialog.scaleX == doctest::Approx(4.5f));
-    CHECK(fourKDialog.scaleY == doctest::Approx(4.5f));
+    CHECK(fourKDialog.scaleX == doctest::Approx(2.0f));
+    CHECK(fourKDialog.scaleY == doctest::Approx(2.0f));
 }
 
-TEST_CASE("panel dock keeps the dialog scale and anchors to the right edge [ui][scaling]")
+TEST_CASE("panel dock keeps the dialog scale but anchors to the right edge [ui][scaling]")
 {
     const auto panel = UI::Scaling::PanelTransform(1920, 1080);
     const auto dock = UI::Scaling::DockRightTransform(1920, 1080);
@@ -279,7 +202,7 @@ TEST_CASE("panel dock keeps the dialog scale and anchors to the right edge [ui][
     CHECK(panelDock.scaleX == doctest::Approx(panel.scaleX));
     CHECK(panelDock.scaleY == doctest::Approx(panel.scaleY));
     CHECK(panelDock.typographyScale == doctest::Approx(panel.typographyScale));
-    CHECK(panelDock.scaleX == doctest::Approx(dock.scaleX));
+    CHECK(panelDock.scaleX < dock.scaleX);
     CHECK(panelDock.offsetY == doctest::Approx(panel.offsetY));
     CHECK(UI::Scaling::PositionX(panelDock, 640.0f) == doctest::Approx(1920.0f));
 
@@ -322,28 +245,6 @@ TEST_CASE("display resolution options use unique supported sizes [ui][options]")
     CHECK(UI::Options::FindExactDisplayResolutionIndex(resolutions, 1920, 1080) == 1);
     CHECK(UI::Options::FindExactDisplayResolutionIndex(resolutions, 1600, 900) == -1);
     CHECK(UI::Options::FindClosestDisplayResolutionIndex(resolutions, 1366, 768) == 0);
-}
-
-TEST_CASE("the resolution list is the approved sizes, smallest to largest, within the desktop [ui][options]")
-{
-    const auto fullHd = UI::Options::ApprovedResolutionsFor(1920, 1080);
-    const std::vector<UI::Options::DisplayResolution> expected = {
-        {640, 480},   {800, 600},  {1024, 768}, {1280, 720},  {1366, 768},  {1440, 900},
-        {1280, 1024}, {1536, 864}, {1600, 900}, {1680, 1050}, {1920, 1080},
-    };
-    REQUIRE(fullHd.size() == expected.size());
-    for (size_t i = 0; i < expected.size(); ++i)
-        CHECK(fullHd[i] == expected[i]);
-
-    CHECK(UI::Options::ApprovedResolutionsFor(3840, 2160).size() == 15);
-    CHECK(UI::Options::ApprovedResolutionsFor(3840, 2160).back() == UI::Options::DisplayResolution(3840, 2160));
-    CHECK(UI::Options::ApprovedResolutionsFor(320, 200).empty());
-    CHECK(UI::Options::ApprovedResolutionsFor(1920, 1080) == UI::Options::ApprovedResolutionsFor(1920, 1080));
-
-    std::vector<UI::Options::DisplayResolution> tie = {{1600, 900}, {1200, 1200}, {1440, 1000}};
-    UI::Options::SortByPixelCount(tie);
-    CHECK(tie[0] == UI::Options::DisplayResolution(1200, 1200));
-    CHECK(tie[2] == UI::Options::DisplayResolution(1600, 900));
 }
 
 TEST_CASE("VSync preference defaults on and remains mutable [config][render]")
@@ -642,7 +543,7 @@ TEST_CASE("3D item rendering uses its owner layout for hover input [ui][scaling]
     camera.Render3D();
 
     CHECK(object.mouseX == 500);
-    CHECK(object.mouseY == 205);
+    CHECK(object.mouseY == 200);
     CHECK(MouseX == 546);
     CHECK(MouseY == 228);
     CHECK(UI::Scaling::GetActiveTransform().scaleX == doctest::Approx(3.0f));
@@ -682,7 +583,7 @@ TEST_CASE("managed rendering uses its layout mouse coordinates [ui][scaling]")
     manager.Render();
 
     CHECK(object.renderMouseX == 500);
-    CHECK(object.renderMouseY == 205);
+    CHECK(object.renderMouseY == 200);
     CHECK(MouseX == 535);
     CHECK(MouseY == 202);
     CHECK(UI::Scaling::GetActiveTransform().scaleX == doctest::Approx(3.0f));
@@ -728,7 +629,7 @@ TEST_CASE("bottom HUD regions reconstruct at 640x480 and 1024x768 [ui][scaling]"
     CHECK(UI::Scaling::PositionX(right, 488.0f) == doctest::Approx(780.8f));
 }
 
-TEST_CASE("bottom HUD stays one centred contiguous group at every size [ui][scaling]")
+TEST_CASE("bottom HUD stays one centred contiguous group and caps at 2x [ui][scaling]")
 {
     const auto hdLeft = UI::Scaling::BottomHudLeftTransform(1280, 720);
     const auto hdCenter = UI::Scaling::BottomHudCenterTransform(1280, 720);
@@ -743,11 +644,11 @@ TEST_CASE("bottom HUD stays one centred contiguous group at every size [ui][scal
     const auto wideLeft = UI::Scaling::BottomHudLeftTransform(1920, 1200);
     const auto wideCenter = UI::Scaling::BottomHudCenterTransform(1920, 1200);
     const auto wideRight = UI::Scaling::BottomHudRightTransform(1920, 1200);
-    CHECK(wideCenter.scaleX == doctest::Approx(2.5f));
-    CHECK(UI::Scaling::PositionX(wideLeft, 0.0f) == doctest::Approx(160.0f));
+    CHECK(wideCenter.scaleX == doctest::Approx(2.0f));
+    CHECK(UI::Scaling::PositionX(wideLeft, 0.0f) == doctest::Approx(320.0f));
     CHECK(UI::Scaling::PositionX(wideCenter, 320.0f) == doctest::Approx(960.0f));
-    CHECK(UI::Scaling::PositionX(wideRight, 640.0f) == doctest::Approx(1760.0f));
-    CHECK(UI::Scaling::PositionY(wideCenter, 429.0f) == doctest::Approx(1072.5f));
+    CHECK(UI::Scaling::PositionX(wideRight, 640.0f) == doctest::Approx(1600.0f));
+    CHECK(UI::Scaling::PositionY(wideCenter, 429.0f) == doctest::Approx(1098.0f));
 }
 
 TEST_CASE("bottom HUD regional transforms round trip window positions [ui][scaling]")
@@ -845,25 +746,23 @@ TEST_CASE("bottom HUD hit-region edges block controls and leave the margins free
     CHECK_FALSE(UI::Scaling::BottomHudContainsWindowPoint(1280, 720, 640.0f, 720.0f));
 }
 
-TEST_CASE("legacy UI uses the default 2D space for input and world-overlay coordinates [ui][scaling]")
+TEST_CASE("legacy UI preserves logical input and world-overlay coordinates [ui][scaling]")
 {
-    UI::Scaling::SetDefaultSpaceStretched(false);
     const auto legacy = UI::Scaling::LegacyUiTransform(1280, 720);
-    CHECK(UI::Scaling::PositionX(legacy, 123.0f) == doctest::Approx(344.5f));
+    CHECK(UI::Scaling::PositionX(legacy, 123.0f) == doctest::Approx(246.0f));
     CHECK(UI::Scaling::PositionY(legacy, 45.0f) == doctest::Approx(67.5f));
-    CHECK(UI::Scaling::SizeX(legacy, 190.0f) == doctest::Approx(285.0f));
+    CHECK(UI::Scaling::SizeX(legacy, 190.0f) == doctest::Approx(380.0f));
     CHECK(UI::Scaling::SizeY(legacy, 13.0f) == doctest::Approx(19.5f));
-    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, legacy) == 17);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, legacy) == 20);
-    UI::Scaling::SetDefaultSpaceStretched(true);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, legacy) == 11);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, legacy) == 13);
 }
 
 TEST_CASE("interface policy selects viewport dock and dialog layouts [ui][scaling]")
 {
     using UI::Scaling::LayoutMode;
-    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_MAINFRAME) == LayoutMode::HudCenter);
+    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_MAINFRAME) == LayoutMode::Hud);
     CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_SKILL_LIST) == LayoutMode::HudCenter);
-    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_HOTKEY) == LayoutMode::HudCenter);
+    CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_HOTKEY) == LayoutMode::Hud);
     CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_ITEM_ENDURANCE_INFO) == LayoutMode::DockRight);
     CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_PARTY_INFO_WINDOW) == LayoutMode::DockRight);
     CHECK(UI::Layout::ForInterface(SEASON3B::INTERFACE_INVENTORY) == LayoutMode::DockRight);
@@ -878,36 +777,36 @@ TEST_CASE("floating windows keep uniform scale across the full viewport [ui][sca
     const auto transform = UI::Scaling::FloatingWorkspaceTransform(3840, 2160);
     const auto bounds = UI::Scaling::FloatingWorkspaceBounds(3840, 2160);
 
-    CHECK(transform.scaleX == doctest::Approx(4.5f));
-    CHECK(transform.scaleY == doctest::Approx(4.5f));
+    CHECK(transform.scaleX == doctest::Approx(2.25f));
+    CHECK(transform.scaleY == doctest::Approx(2.25f));
     CHECK(transform.offsetX == doctest::Approx(0.0f));
     CHECK(transform.offsetY == doctest::Approx(0.0f));
-    CHECK(bounds.width == 853);
-    CHECK(bounds.height == 480);
+    CHECK(bounds.width == 1706);
+    CHECK(bounds.height == 960);
     CHECK(UI::Scaling::PositionX(transform, static_cast<float>(bounds.width)) <= 3840.0f);
     CHECK(UI::Scaling::PositionY(transform, static_cast<float>(bounds.height)) <= 2160.0f);
 }
 
-TEST_CASE("screen coverage follows the HUD boundary [ui][scaling]")
+TEST_CASE("screen coverage follows the capped HUD boundary [ui][scaling]")
 {
     const auto screen = UI::Scaling::ScreenOverlayTransform(3840, 2160);
     const float screenHeight = UI::Scaling::ScreenOverlayContentHeight(3840, 2160);
 
-    CHECK(screenHeight == doctest::Approx(429.0f));
-    CHECK(UI::Scaling::SizeY(screen, screenHeight) == doctest::Approx(1930.5f));
+    CHECK(screenHeight == doctest::Approx(457.333333f));
+    CHECK(UI::Scaling::SizeY(screen, screenHeight) == doctest::Approx(2058.0f));
     CHECK(UI::Scaling::ScreenOverlayContentHeight(640, 480) == doctest::Approx(429.0f));
-    CHECK(UI::Scaling::FloatingWorkspaceContentHeight(3840, 2160) == doctest::Approx(429.0f));
+    CHECK(UI::Scaling::FloatingWorkspaceContentHeight(3840, 2160) == doctest::Approx(914.666667f));
 }
 
 TEST_CASE("positions include offsets and sizes do not [ui][scaling]")
 {
     const auto transform = UI::Scaling::PanelTransform(1920, 1080);
-    CHECK(UI::Scaling::PositionX(transform, 10.0f) == doctest::Approx(262.5f));
-    CHECK(UI::Scaling::PositionY(transform, 20.0f) == doctest::Approx(45.0f));
-    CHECK(UI::Scaling::SizeX(transform, 10.0f) == doctest::Approx(22.5f));
-    CHECK(UI::Scaling::SizeY(transform, 20.0f) == doctest::Approx(45.0f));
-    CHECK(UI::Scaling::LogicalX(transform, 262.5f) == doctest::Approx(10.0f));
-    CHECK(UI::Scaling::LogicalY(transform, 45.0f) == doctest::Approx(20.0f));
+    CHECK(UI::Scaling::PositionX(transform, 10.0f) == doctest::Approx(340.0f));
+    CHECK(UI::Scaling::PositionY(transform, 20.0f) == doctest::Approx(100.0f));
+    CHECK(UI::Scaling::SizeX(transform, 10.0f) == doctest::Approx(20.0f));
+    CHECK(UI::Scaling::SizeY(transform, 20.0f) == doctest::Approx(40.0f));
+    CHECK(UI::Scaling::LogicalX(transform, 340.0f) == doctest::Approx(10.0f));
+    CHECK(UI::Scaling::LogicalY(transform, 100.0f) == doctest::Approx(20.0f));
 }
 
 TEST_CASE("letter preview viewport includes active layout offsets [ui][scaling]")
@@ -942,7 +841,7 @@ TEST_CASE("screen overlays fill the window [ui][scaling]")
     CHECK(transform.offsetY == doctest::Approx(0.0f));
 }
 
-TEST_CASE("the system display scale is not applied twice to the UI [ui][scaling]")
+TEST_CASE("Windows content scaling enlarges capped UI without double-scaling Retina [ui][scaling]")
 {
     CHECK(UI::Scaling::ContentScaleFromMetrics(2.0f, 1.0f) == doctest::Approx(2.0f));
     CHECK(UI::Scaling::ContentScaleFromMetrics(2.0f, 2.0f) == doctest::Approx(1.0f));
@@ -952,11 +851,11 @@ TEST_CASE("the system display scale is not applied twice to the UI [ui][scaling]
     UI::Scaling::SetWindowContentScale(2.0f);
 
     const auto dialog = UI::Scaling::PanelTransform(3840, 2160);
-    CHECK(dialog.scaleX == doctest::Approx(4.5f));
-    CHECK(dialog.scaleY == doctest::Approx(4.5f));
-    CHECK(dialog.offsetX == doctest::Approx(480.0f));
-    CHECK(dialog.offsetY == doctest::Approx(0.0f));
-    CHECK(UI::Scaling::CachedFontPointSize(FontRole::Normal) == 11);
+    CHECK(dialog.scaleX == doctest::Approx(4.0f));
+    CHECK(dialog.scaleY == doctest::Approx(4.0f));
+    CHECK(dialog.offsetX == doctest::Approx(640.0f));
+    CHECK(dialog.offsetY == doctest::Approx(120.0f));
+    CHECK(UI::Scaling::CachedFontPointSize(FontRole::Normal) == 32);
 
     UI::Scaling::SetWindowContentScale(previousScale);
 }
@@ -1020,9 +919,8 @@ TEST_CASE("scoped active transform restores transform and logical mouse [ui][sca
     g_fWindowMouseY = previousWindowMouseY;
 }
 
-TEST_CASE("layout typography grows in proportion and fits bounded controls [ui][scaling]")
+TEST_CASE("layout typography grows gradually and fits bounded controls [ui][scaling]")
 {
-    UI::Scaling::SetFontReferenceScale(2.25f);
     const auto reference = UI::Scaling::PanelTransform(640, 480);
     CHECK(UI::Scaling::FontPointSize(FontRole::Normal, reference) == 11);
     CHECK(UI::Scaling::FontPointSize(FontRole::Bold, reference) == 11);
@@ -1030,25 +928,22 @@ TEST_CASE("layout typography grows in proportion and fits bounded controls [ui][
     CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, reference) == 13);
 
     const auto dialog = UI::Scaling::PanelTransform(1280, 720);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, dialog) == 17);
-    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Normal) == 25);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, dialog) == 13);
+    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Normal) == 16);
     CHECK(UI::Scaling::FontScaleForBounds(FontRole::Normal, dialog, 160.0f, 20.0f, 200.0f, 30.0f) ==
-          doctest::Approx(17.0f / 25.0f));
+          doctest::Approx(13.0f / 16.0f));
     CHECK(UI::Scaling::FontScaleForBounds(FontRole::Normal, dialog, 160.0f, 20.0f, 100.0f, 30.0f) ==
-          doctest::Approx(100.0f / 160.0f));
-    CHECK(UI::Scaling::FontScaleForBounds(FontRole::Normal, dialog, 160.0f, 20.0f, 40.0f, 30.0f) ==
-          doctest::Approx(11.0f / 25.0f));
+          doctest::Approx(11.0f / 16.0f));
 
     const auto dock = UI::Scaling::DockRightTransform(1920, 1080);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, dock) == 25);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Big, dock) == 50);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, dock) == 29);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, dock) == 16);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Big, dock) == 32);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, dock) == 18);
 
     const auto fourK = UI::Scaling::ScreenOverlayTransform(3840, 2160);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, fourK) == 50);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Big, fourK) == 99);
-    CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, fourK) == 59);
-    UI::Scaling::SetFontReferenceScale(1.0f);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Normal, fourK) == 16);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Big, fourK) == 32);
+    CHECK(UI::Scaling::FontPointSize(FontRole::Fixed, fourK) == 18);
 }
 
 TEST_CASE("window cursor centers detached content in the active layout [ui][scaling]")

@@ -39,10 +39,10 @@ TEST_CASE("bundled font paths follow the normalized runtime directory [platform]
 TEST_CASE("bundled font roles load their maximum responsive size [platform][bundled_font]")
 {
     using UI::Scaling::FontRole;
-    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Normal) == 11);
-    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Bold) == 11);
-    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Big) == 22);
-    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Fixed) == 13);
+    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Normal) == 16);
+    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Bold) == 16);
+    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Big) == 32);
+    CHECK(UI::Scaling::MaximumFontPointSize(FontRole::Fixed) == 18);
 }
 
 TEST_CASE("bundled fallback font covers Hangul and Latin accents [platform][bundled_font]")
