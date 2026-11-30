@@ -13,8 +13,10 @@ namespace
 constexpr float DARK_PHOENIX_SCALE = 0.8f;
 constexpr float AZURE_PHOENIX_SCALE = 1.2f;
 
-constexpr const wchar_t* AZURE_TEXTURE_FILE = L"Data\\Monster\\PnixBlue.jpg"; // read as PnixBlue.OZJ
-constexpr const char* PHOENIX_TEXTURE_NAME = "Pnix.jpg"; // the flame texture of the phoenix model
+// The blue flame texture, read as PnixBlue.OZJ.
+constexpr const wchar_t* AZURE_TEXTURE_FILE = L"Data\\Monster\\PnixBlue.jpg";
+// The flame texture of the phoenix model.
+constexpr const char* PHOENIX_TEXTURE_NAME = "Pnix.jpg";
 
 GLuint g_azureTexture = BITMAP_UNKNOWN;
 bool g_azureTextureTried = false;
