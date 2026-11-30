@@ -694,4 +694,5 @@
 1116	1	"Fallen Elf"	
 1117	1	"Fallen Wizard"	
 1118	1	"Fallen Summoner"	
+1121	1	"Azure Phoenix"	
 end		

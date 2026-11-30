@@ -11,6 +11,7 @@
 #include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/Object/ZzzCharacter.h"
+#include "Engine/Object/AzurePhoenix.h"
 #include "Engine/Object/DarkSkeletons.h"
 #include "Engine/Object/FallenAngels.h"
 #include "Engine/Object/ZzzInterface.h"
@@ -4364,7 +4365,7 @@ BOOL ReceiveMagic(const BYTE* ReceiveBuffer, int Size, BOOL bEncrypted)
 #ifdef ADD_ELF_SUMMON
     case AT_SKILL_SUMMON + 7:
 #endif // ADD_ELF_SUMMON
-        if (sc->MonsterIndex != MONSTER_DARK_PHOENIX)
+        if (!IsPhoenixMonster(sc->MonsterIndex))
         {
             PlayBuffer(SOUND_SKILL_DEFENSE);
         }

@@ -12,6 +12,7 @@
 #include "Render/Items/RoyalMaceFlames.h"
 #include "Render/Items/ArchangelWeaponGlow.h"
 #include "Engine/Object/ArenaWarriors.h"
+#include "Engine/Object/AzurePhoenix.h"
 #include "Engine/Object/DarkSkeletons.h"
 #include "Engine/Object/FallenAngels.h"
 #include "Core/Time/FrameTiming.h"
@@ -1810,6 +1811,7 @@ void AttackEffect(CHARACTER* c)
 
         break;
     case MONSTER_DARK_PHOENIX:
+    case MONSTER_AZURE_PHOENIX:
         if ((c->Skill) == AT_SKILL_BOSS)
         {
             if (c->CheckAttackTime(2) || c->CheckAttackTime(6))
@@ -2133,6 +2135,7 @@ void AttackEffect(CHARACTER* c)
                 break;
 
             case MONSTER_DARK_PHOENIX://불사조공격
+            case MONSTER_AZURE_PHOENIX:
                 if (c->CheckAttackTime(14))
                 {
                     Vector(0.f, 0.f, 0.f, p);
@@ -2308,6 +2311,7 @@ void AttackEffect(CHARACTER* c)
             break;
 
             case MONSTER_DARK_PHOENIX://불사조공격
+            case MONSTER_AZURE_PHOENIX:
                 if (8 <= c->AttackTime && rand_fps_check(1))
                 {
                     Vector(0.f, 0.f, 0.f, p);
@@ -5155,6 +5159,7 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
                 case MONSTER_DRAKAN:
                 case MONSTER_GREAT_DRAKAN:
                 case MONSTER_DARK_PHOENIX:
+                case MONSTER_AZURE_PHOENIX:
                 case MONSTER_MAGIC_SKELETON_1:
                 case MONSTER_MAGIC_SKELETON_2:
                 case MONSTER_MAGIC_SKELETON_3:
@@ -8530,6 +8535,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
     BMD* b = &Models[o->Type];
     if (Models[o->Type].NumActions == 0) return;
 
+    const AzurePhoenixTextureScope azurePhoenixTexture(c);
+
     bool Translate = true;
 
     vec3_t p, Position, Light;
@@ -8933,7 +8940,7 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
             RenderPartObjectBodyColor2(&Models[o->Type], o, o->Type, o->Alpha, RENDER_CHROME2 | RENDER_LIGHTMAP | RENDER_BRIGHT, 1.f);
         }
     }
-    else if (c->MonsterIndex == MONSTER_DARK_PHOENIX)
+    else if (IsPhoenixMonster(c->MonsterIndex))
     {
         float fSin = 0.5f * (1.0f + sinf((float)((int)WorldTime % 10000) * 0.001f));
         RenderPartObjectBodyColor(&Models[o->Type], o, o->Type, o->Alpha, RENDER_CHROME | RENDER_BRIGHT, 0.3f + fSin * 0.7f);
@@ -13804,13 +13811,18 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         Models[c->Object.Type].Meshs[4].NoneBlendMesh = true;
         break;
     case MONSTER_DARK_PHOENIX:
+    case MONSTER_AZURE_PHOENIX:
     {
         OpenMonsterModel(MONSTER_MODEL_DARK_PHOENIX_SHIELD);
         OpenMonsterModel(MONSTER_MODEL_DARK_PHOENIX);
         c = CreateCharacter(Key, MODEL_DARK_PHEONIX_SHIELD, PositionX, PositionY);
         c->NotRotateOnMagicHit = true;
-        c->Object.Scale = 1.0f;
+        c->Object.Scale = GetPhoenixScale(Type);
         Models[MODEL_DARK_PHEONIX_SHIELD].StreamMesh = 0;
+        if (Type == MONSTER_AZURE_PHOENIX)
+        {
+            LoadAzurePhoenixTexture();
+        }
     }
     break;
     case MONSTER_ORC_ARCHER:

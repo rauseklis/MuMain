@@ -5243,7 +5243,9 @@ enum EMonsterType : int
     MONSTER_FALLEN_LORD = 1115,
     MONSTER_FALLEN_ELF = 1116,
     MONSTER_FALLEN_WIZARD = 1117,
-    MONSTER_FALLEN_SUMMONER = 1118
+    MONSTER_FALLEN_SUMMONER = 1118,
+    // An event monster: the Dark Phoenix bigger and with blue flames (see AzurePhoenix.cpp).
+    MONSTER_AZURE_PHOENIX = 1121
 };
 
 enum
