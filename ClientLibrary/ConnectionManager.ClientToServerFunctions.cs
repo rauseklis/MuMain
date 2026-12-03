@@ -5375,7 +5375,7 @@ public unsafe partial class ConnectionManager
     /// Causes reaction on server side: The server checks if the player is inside the event etc. and performs the skills accordingly.
     /// </remarks>
     [UnmanagedCallersOnly(EntryPoint = "SendIllusionTempleSkillRequest")]
-    public static void SendIllusionTempleSkillRequest(int handle, ushort @skillNumber, byte @targetObjectIndex, byte @distance)
+    public static void SendIllusionTempleSkillRequest(int handle, ushort @skillNumber, ushort @targetObjectIndex, byte @distance)
     {
         if (!Connections.TryGetValue(handle, out var connection))
         {

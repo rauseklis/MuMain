@@ -1679,7 +1679,7 @@ void PacketFunctions_ClientToServer::SendIllusionTempleEnterRequest(BYTE mapNumb
     dotnet_SendIllusionTempleEnterRequest(this->GetHandle(), mapNumber, itemSlot);
 }
 
-void PacketFunctions_ClientToServer::SendIllusionTempleSkillRequest(uint16_t skillNumber, BYTE targetObjectIndex, BYTE distance)
+void PacketFunctions_ClientToServer::SendIllusionTempleSkillRequest(uint16_t skillNumber, uint16_t targetObjectIndex, BYTE distance)
 {
     static const auto dotnet_SendIllusionTempleSkillRequest = LoadManagedSymbol<::SendIllusionTempleSkillRequest>("SendIllusionTempleSkillRequest");
     if (!dotnet_SendIllusionTempleSkillRequest)
