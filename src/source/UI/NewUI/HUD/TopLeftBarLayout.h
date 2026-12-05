@@ -26,14 +26,24 @@ struct SnappedRect
     float height;
 };
 
+// Every size below is the compact design size multiplied by kSizeNumerator / kSizeDenominator (15% bigger), rounded to
+// whole logical pixels. Change the pair to make the whole bar bigger or smaller; the art in the atlas is not touched.
+inline constexpr int kSizeNumerator = 23;
+inline constexpr int kSizeDenominator = 20;
+
+[[nodiscard]] constexpr int Sized(int designSize)
+{
+    return (designSize * kSizeNumerator + kSizeDenominator / 2) / kSizeDenominator;
+}
+
 // The bar is the original three pieces, scaled down: a left end, a middle that is stretched, and a right end with the
 // three button slots. The left end and the middle are taller than the right end, as in the original.
-inline constexpr int kLeftWidth = 18;
+inline constexpr int kLeftWidth = Sized(18);
 inline constexpr int kMiddleSourceWidth = 22;
-inline constexpr int kMiddleWidth = 76;
-inline constexpr int kRightWidth = 74;
-inline constexpr int kFrameHeight = 20;
-inline constexpr int kRightHeight = 16;
+inline constexpr int kMiddleWidth = Sized(76);
+inline constexpr int kRightWidth = Sized(74);
+inline constexpr int kFrameHeight = Sized(20);
+inline constexpr int kRightHeight = Sized(16);
 inline constexpr int kFrameWidth = kLeftWidth + kMiddleWidth + kRightWidth;
 
 inline constexpr Rect kLeftPiece{0, 0, kLeftWidth, kFrameHeight};
@@ -41,14 +51,17 @@ inline constexpr Rect kMiddlePiece{kLeftWidth, 0, kMiddleWidth, kFrameHeight};
 inline constexpr Rect kRightPiece{kLeftWidth + kMiddleWidth, 0, kRightWidth, kRightHeight};
 
 // Where the map name and coordinates are written (centred in this box).
-inline constexpr Rect kTextBox{10, 1, 88, 14};
+inline constexpr Rect kTextBox{Sized(10), 1, Sized(88), Sized(14)};
 inline constexpr int kTextInset = 2;
 
 inline constexpr int kButtonCount = 3;
-inline constexpr int kButtonWidth = 14;
-inline constexpr int kButtonHeight = 10;
-inline constexpr int kButtonFirstX = kLeftWidth + kMiddleWidth + 15;
-inline constexpr int kButtonStep = 14;
+inline constexpr int kButtonWidth = Sized(14);
+inline constexpr int kButtonHeight = Sized(10);
+inline constexpr int kButtonFirstX = kLeftWidth + kMiddleWidth + Sized(15);
+inline constexpr int kButtonStep = Sized(14);
+// The button faces in the atlas keep their size in texels; they are drawn stretched to the button rectangles.
+inline constexpr int kFaceWidth = 14;
+inline constexpr int kFaceHeight = 10;
 inline constexpr int kButtonY = 1;
 
 enum class Button
@@ -67,9 +80,10 @@ enum class ButtonState
 
 // The atlas (one texture holds the three pieces and every button face).
 inline constexpr int kAtlasSize = 128;
-inline constexpr Rect kLeftSource{0, 0, kLeftWidth, kFrameHeight};
-inline constexpr Rect kMiddleSource{24, 0, kMiddleSourceWidth, kFrameHeight};
-inline constexpr Rect kRightSource{0, 26, kRightWidth, kRightHeight};
+// Sizes in texels: they stay the size of the art, whatever size the bar is drawn at.
+inline constexpr Rect kLeftSource{0, 0, 18, 20};
+inline constexpr Rect kMiddleSource{24, 0, kMiddleSourceWidth, 20};
+inline constexpr Rect kRightSource{0, 26, 74, 16};
 inline constexpr int kFaceStrideX = 16;
 inline constexpr int kFaceStrideY = 12;
 inline constexpr int kFaceOriginY = 48;
@@ -91,8 +105,8 @@ enum class Face
 // Where a face sits in the atlas, in texels.
 [[nodiscard]] constexpr Rect FaceRect(Face face, ButtonState state)
 {
-    return {static_cast<int>(state) * kFaceStrideX, kFaceOriginY + static_cast<int>(face) * kFaceStrideY, kButtonWidth,
-            kButtonHeight};
+    return {static_cast<int>(state) * kFaceStrideX, kFaceOriginY + static_cast<int>(face) * kFaceStrideY, kFaceWidth,
+            kFaceHeight};
 }
 
 [[nodiscard]] constexpr float AtlasUv(int texel)

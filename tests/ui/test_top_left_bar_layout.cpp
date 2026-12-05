@@ -21,10 +21,11 @@ TEST_CASE("top-left bar: the buttons sit inside the right piece and do not touch
     }
 }
 
-TEST_CASE("top-left bar: the bar is clearly narrower than the old 217 pixel bar and the pieces add up")
+TEST_CASE("top-left bar: the bar is narrower than the old 217 pixel bar and the pieces add up")
 {
     constexpr int oldWidth = 217;
-    CHECK(Bar::kFrameWidth * 5 <= oldWidth * 4);
+    CHECK(Bar::kFrameWidth < oldWidth);
+    CHECK(Bar::kFrameWidth * 10 >= oldWidth * 8); // and not shrunk back to the too-small size
     CHECK(Bar::kMiddlePiece.x == Bar::kLeftPiece.x + Bar::kLeftPiece.width);
     CHECK(Bar::kRightPiece.x == Bar::kMiddlePiece.x + Bar::kMiddlePiece.width);
 }
