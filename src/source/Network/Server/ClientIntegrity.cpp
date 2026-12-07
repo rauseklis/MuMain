@@ -174,12 +174,20 @@ std::future<std::optional<Hash>> g_programHash;
 bool g_programHashStarted = false;
 std::optional<Hash> g_result;
 int g_reportsSent = 0;
+bool g_trafficReportsEnabled = false;
 } // namespace
 
 namespace ClientIntegrity
 {
 void OnTick(bool loggedIn)
 {
+    if (loggedIn && !g_trafficReportsEnabled && SocketClient != nullptr)
+    {
+        g_trafficReportsEnabled = true;
+        SocketClient->EnableTrafficReports();
+        mu::log::Get("gameplay")->info("[Client check] traffic reports started");
+    }
+
     if (!loggedIn || g_reportsSent >= MaximumReportsPerConnection)
     {
         return;
@@ -231,5 +239,6 @@ void OnTick(bool loggedIn)
 void OnDisconnected()
 {
     g_reportsSent = 0;
+    g_trafficReportsEnabled = false;
 }
 } // namespace ClientIntegrity

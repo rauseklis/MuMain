@@ -2345,4 +2345,18 @@ public:
     /// Causes reaction on server side: The server records the report for the session. Nothing changes in the game.
     /// </remarks>
     void SendClientIntegrityReport(const BYTE* build, uint32_t buildByteLength, const BYTE* programHash, uint32_t programHashByteLength);
+
+    /// <summary>
+    /// Sends a ClientTrafficReport to this connection.
+    /// </summary>
+    /// <param name="sequence">The sequence.</param>
+    /// <param name="packetCount">The packet count.</param>
+    /// <param name="byteCount">The byte count.</param>
+    /// <param name="signature">The signature.</param>
+    /// <param name="signatureByteLength">The length of <paramref name="signature"/> in bytes.
+    /// <remarks>
+    /// Is sent by the client when: Regularly after the player logged in. It tells how many messages and bytes the client itself has sent on this connection before this report.
+    /// Causes reaction on server side: The server compares the numbers with what it received. Nothing changes in the game.
+    /// </remarks>
+    void SendClientTrafficReport(uint32_t sequence, uint32_t packetCount, uint32_t byteCount, const BYTE* signature, uint32_t signatureByteLength);
 };

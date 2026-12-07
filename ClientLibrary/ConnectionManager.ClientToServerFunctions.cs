@@ -7516,4 +7516,45 @@ public unsafe partial class ConnectionManager
         {
             Debug.WriteLine(ex);
         }
+    }
+
+    /// <summary>
+    /// Sends a <see cref="ClientTrafficReport" /> to this connection.
+    /// </summary>
+    /// <param name="handle">The handle of the connection.</param>
+    /// <param name="sequence">The sequence.</param>
+    /// <param name="packetCount">The packet count.</param>
+    /// <param name="byteCount">The byte count.</param>
+    /// <param name="signature">The signature.</param>
+    /// <param name="signatureByteLength">The length of <paramref name="signature"/>.</param>
+    /// <remarks>
+    /// Is sent by the client when: Regularly after the player logged in. It tells how many messages and bytes the client itself has sent on this connection before this report.
+    /// Causes reaction on server side: The server compares the numbers with what it received. Nothing changes in the game.
+    /// </remarks>
+    [UnmanagedCallersOnly(EntryPoint = "SendClientTrafficReport")]
+    public static void SendClientTrafficReport(int handle, uint @sequence, uint @packetCount, uint @byteCount, byte* @signature, uint signatureByteLength)
+    {
+        if (!Connections.TryGetValue(handle, out var connection))
+        {
+            return;
+        }
+
+        try
+        {
+            connection.CreateAndSend(pipeWriter =>
+            {
+                var length = ClientTrafficReportRef.Length;
+                var packet = new ClientTrafficReportRef(pipeWriter.GetSpan(length)[..length]);
+                packet.Sequence = @sequence;
+                packet.PacketCount = @packetCount;
+                packet.ByteCount = @byteCount;
+                new Span<byte>(@signature, (int)signatureByteLength).CopyTo(packet.Signature);
+
+                return length;
+            });
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(ex);
+        }
     }}

@@ -110,6 +110,9 @@ public:
     void Send(const BYTE* data, const int32_t length);
     void Close();
 
+    // Starts the regular report of what this connection has sent (see ClientTrafficReport on the server).
+    void EnableTrafficReports();
+
     int32_t GetHandle() const
     {
         return _handle;
