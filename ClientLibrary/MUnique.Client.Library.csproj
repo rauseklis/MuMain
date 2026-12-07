@@ -15,7 +15,7 @@
     <WarningsAsErrors>nullable;CS4014;VSTHRD110;VSTHRD100</WarningsAsErrors>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <!-- The version of the packet definitions this client is built against. -->
-    <OpenMuPacketsVersion>0.9.27</OpenMuPacketsVersion>
+    <OpenMuPacketsVersion>0.9.28</OpenMuPacketsVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,6 +27,14 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <!-- A release build can sign its traffic reports with a private key from the build environment (never in the repository). -->
+  <ItemGroup Condition="'$(OPENMU_TRAFFIC_REPORT_KEY)' != ''">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>TrafficReportKey</_Parameter1>
+      <_Parameter2>$(OPENMU_TRAFFIC_REPORT_KEY)</_Parameter2>
+    </AssemblyAttribute>
   </ItemGroup>
 
   <ItemGroup>

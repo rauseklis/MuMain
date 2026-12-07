@@ -160,6 +160,7 @@ typedef int32_t(CORECLR_DELEGATE_CALLTYPE* Connect)(const char16_t*, int32_t, BY
 typedef void(CORECLR_DELEGATE_CALLTYPE* Disconnect)(int32_t);
 typedef void(CORECLR_DELEGATE_CALLTYPE* BeginReceive)(int32_t);
 typedef void(CORECLR_DELEGATE_CALLTYPE* Send)(int32_t, const BYTE*, int32_t);
+typedef void(CORECLR_DELEGATE_CALLTYPE* EnableTrafficReport)(int32_t);
 
 Connect GetConnect()
 {
@@ -182,6 +183,12 @@ BeginReceive GetBeginReceive()
 Send GetSend()
 {
     static const auto function = LoadManagedSymbol<Send>("ConnectionManager_Send");
+    return function;
+}
+
+EnableTrafficReport GetEnableTrafficReport()
+{
+    static const auto function = LoadManagedSymbol<EnableTrafficReport>("ConnectionManager_EnableTrafficReport");
     return function;
 }
 } // anonymous namespace
@@ -247,6 +254,19 @@ Connection::Connection(const char16_t* host, int32_t port, bool isEncrypted,
         _chatServer->SetHandle(this->_handle);
         _connectServer->SetHandle(this->_handle);
         _gameServer->SetHandle(this->_handle);
+    }
+}
+
+void Connection::EnableTrafficReports()
+{
+    if (!IsConnected())
+    {
+        return;
+    }
+
+    if (const auto enable = GetEnableTrafficReport())
+    {
+        enable(this->_handle);
     }
 }
 

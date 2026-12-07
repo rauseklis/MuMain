@@ -151,6 +151,20 @@ public unsafe partial class ConnectionManager
         }
     }
 
+    /// <summary>
+    /// Starts the regular traffic report on the connection of the specified handle (the game server connection,
+    /// after the player logged in).
+    /// </summary>
+    /// <param name="connectionHandle">The handle of the connection.</param>
+    [UnmanagedCallersOnly(EntryPoint = "ConnectionManager_EnableTrafficReport")]
+    public static void EnableTrafficReport(int connectionHandle)
+    {
+        if (Connections.TryGetValue(connectionHandle, out var connection))
+        {
+            connection.EnableTrafficReports();
+        }
+    }
+
     private static int ConnectInner(string host, int port, bool isEncrypted, delegate* unmanaged<int, int, byte*, void> onPacketReceived, delegate* unmanaged<int, void> onDisconnected)
     {
         var tcpClient = new TcpClient(host, port);

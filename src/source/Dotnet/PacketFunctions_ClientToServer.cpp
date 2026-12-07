@@ -2327,3 +2327,14 @@ void PacketFunctions_ClientToServer::SendClientIntegrityReport(const BYTE* build
 
     dotnet_SendClientIntegrityReport(this->GetHandle(), build, buildByteLength, programHash, programHashByteLength);
 }
+
+void PacketFunctions_ClientToServer::SendClientTrafficReport(uint32_t sequence, uint32_t packetCount, uint32_t byteCount, const BYTE* signature, uint32_t signatureByteLength)
+{
+    static const auto dotnet_SendClientTrafficReport = LoadManagedSymbol<::SendClientTrafficReport>("SendClientTrafficReport");
+    if (!dotnet_SendClientTrafficReport)
+    {
+        return;
+    }
+
+    dotnet_SendClientTrafficReport(this->GetHandle(), sequence, packetCount, byteCount, signature, signatureByteLength);
+}

@@ -39,6 +39,11 @@ public sealed class ConnectionWrapper : IDisposable
     private int _isDisconnecting;
     private long _lastOutboundDiagnosticTimestamp;
 
+    // What this connection has sent, counted under the output lock (see TrafficReport).
+    private uint _sentPackets;
+    private uint _sentBytes;
+    private TrafficReport? _trafficReport;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="ConnectionWrapper"/> class.
     /// </summary>
@@ -112,6 +117,7 @@ public sealed class ConnectionWrapper : IDisposable
 
         bytes.CopyTo(this._connection.Output.GetSpan(bytes.Length));
         this._connection.Output.Advance(bytes.Length);
+        this.CountSent(TrafficReport.CountPackets(bytes), bytes.Length);
         this._outboundFlushLoop.RequestFlush();
     }
 
@@ -135,6 +141,48 @@ public sealed class ConnectionWrapper : IDisposable
 
         var length = packetFactory(this._connection.Output);
         this._connection.Output.Advance(length);
+        this.CountSent(1, length);
+        this._outboundFlushLoop.RequestFlush();
+    }
+
+    /// <summary>
+    /// Starts the regular report of what this connection has sent. Called by the game once the player is logged in
+    /// on the game server connection (the other servers do not know the report).
+    /// </summary>
+    public void EnableTrafficReports()
+    {
+        if (this._trafficReport is not null || this._isDisposed)
+        {
+            return;
+        }
+
+        this._trafficReport = new TrafficReport(this.SendTrafficReport);
+    }
+
+    private void CountSent(int packets, int bytes)
+    {
+        this._sentPackets = unchecked(this._sentPackets + (uint)packets);
+        this._sentBytes = unchecked(this._sentBytes + (uint)bytes);
+    }
+
+    private void SendTrafficReport(uint sequence)
+    {
+        if (this._isDisposed || Volatile.Read(ref this._isDisconnecting) != 0)
+        {
+            return;
+        }
+
+        // The numbers and the report are written under the same lock, so nothing can be sent in between:
+        // the server must have received exactly these numbers of messages before this report.
+        using var outputLock = this._connection.OutputLock.Lock();
+        if (this._isDisposed || Volatile.Read(ref this._isDisconnecting) != 0)
+        {
+            return;
+        }
+
+        var length = TrafficReport.Write(this._connection.Output.GetSpan(TrafficReport.Length), sequence, this._sentPackets, this._sentBytes);
+        this._connection.Output.Advance(length);
+        this.CountSent(1, length);
         this._outboundFlushLoop.RequestFlush();
     }
 
@@ -196,6 +244,7 @@ public sealed class ConnectionWrapper : IDisposable
             using (await this._connection.OutputLock.LockAsync().ConfigureAwait(false))
             {
                 this._outboundFlushLoop.Stop();
+                this._trafficReport?.Dispose();
             }
 
             await this._outboundFlushLoop.CompleteAsync().ConfigureAwait(false);
