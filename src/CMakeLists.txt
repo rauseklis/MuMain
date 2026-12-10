@@ -39,6 +39,12 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   endif()
 endif()
 
+if(MSVC)
+  # Control Flow Guard for the game and the libraries built with it.
+  add_compile_options(/guard:cf)
+  add_link_options(/guard:cf)
+endif()
+
 add_subdirectory(ThirdParty/SDL EXCLUDE_FROM_ALL)
 set(_saved_BUILD_SHARED_LIBS "${BUILD_SHARED_LIBS}")
 set(BUILD_SHARED_LIBS OFF)
@@ -125,6 +131,8 @@ list(FILTER MU_CLIENT_SOURCES EXCLUDE REGEX "[/\\]Platform[/\\][^/\\]+[/\\]main\
 # The build serial of the login is compiled into the executable itself: nothing references it, so the linker
 # would drop it from the static library together with its initializer (see the file).
 list(FILTER MU_CLIENT_SOURCES EXCLUDE REGEX "[/\\]Network[/\\]Server[/\\]BuildSerial\\.cpp$")
+# Only part of the game executable, added to the Main target below.
+list(FILTER MU_CLIENT_SOURCES EXCLUDE REGEX "[/\\]Platform[/\\]Windows[/\\]SystemLibraries\\.cpp$")
 
 # The in-game shop uses one libcurl transport on every platform. Keep the
 # legacy WinINet implementation out of the build.
@@ -315,6 +323,18 @@ target_sources(Main PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/source/Network/Server/B
 target_include_directories(Main PRIVATE "${CMAKE_BINARY_DIR}/Generated")
 add_dependencies(Main GitCommitHeader)
 target_link_libraries(Main PRIVATE MuClient::MuClient)
+if(MSVC)
+  # Windows libraries must come from the Windows folder (see SystemLibraries.cpp).
+  # Delay loading them keeps the loader from resolving them before that code runs.
+  # libcurl and libcrypto are delayed too, because they load such libraries.
+  target_sources(Main PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/source/App/Platform/Windows/SystemLibraries.cpp")
+  target_link_libraries(Main PRIVATE delayimp)
+  foreach(MU_DELAYED_LIBRARY crypt32.dll usp10.dll version.dll winmm.dll libcurl.dll libcrypto-3-x64.dll)
+    target_link_options(Main PRIVATE "/DELAYLOAD:${MU_DELAYED_LIBRARY}")
+  endforeach()
+  # Not every build configuration links all of them.
+  target_link_options(Main PRIVATE /IGNORE:4199)
+endif()
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND MU_LINK_SDL_PLATFORM_BACKENDS)
   target_link_libraries(Main PRIVATE Vulkan::Vulkan)
 endif()
