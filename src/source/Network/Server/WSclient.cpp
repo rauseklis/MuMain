@@ -1862,6 +1862,13 @@ void ReceiveTradeInventoryExtended(std::span<const BYTE> ReceiveBuffer)
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x31 [ReceiveTradeInventoryExtended]");
 }
 
+// The number of message bytes of a chat packet, never more than the buffers for it can take.
+static int GetChatMessageSize(const PCHATING& packet)
+{
+    const int size = packet.Header.Size - MAX_USERNAME_SIZE - static_cast<int>(sizeof(PBMSG_HEADER));
+    return std::clamp(size, 0, MAX_CHAT_SIZE);
+}
+
 void ReceiveChat(const BYTE* ReceiveBuffer)
 {
     if (SceneFlag == LOG_IN_SCENE)
@@ -1877,9 +1884,9 @@ void ReceiveChat(const BYTE* ReceiveBuffer)
         CMultiLanguage::ConvertFromUtf8(ID, Data->ID, MAX_USERNAME_SIZE);
         ID[MAX_USERNAME_SIZE] = L'\0';
 
-        const auto messageSize = Data->Header.Size - MAX_USERNAME_SIZE - sizeof(PBMSG_HEADER);
+        const int messageSize = GetChatMessageSize(*Data);
         wchar_t Text[MAX_CHAT_SIZE + 1]{};
-        CMultiLanguage::ConvertFromUtf8(Text, Data->ChatText);
+        CMultiLanguage::ConvertFromUtf8(Text, Data->ChatText, messageSize);
         Text[MAX_CHAT_SIZE] = L'\0';
 
         // The prefix the branches below consume is what says which channel
@@ -1993,7 +2000,7 @@ void ReceiveChatWhisper(const BYTE* ReceiveBuffer)
     CMultiLanguage::ConvertFromUtf8(ID, Data->ID, MAX_USERNAME_SIZE);
     ID[MAX_USERNAME_SIZE] = L'\0';
 
-    const auto messageSize = Data->Header.Size - MAX_USERNAME_SIZE - sizeof(PBMSG_HEADER);
+    const int messageSize = GetChatMessageSize(*Data);
     wchar_t Text[MAX_CHAT_SIZE + 1]{};
     CMultiLanguage::ConvertFromUtf8(Text, Data->ChatText, messageSize);
     Text[messageSize] = L'\0';
@@ -2053,7 +2060,7 @@ void ReceiveNotice(const BYTE* ReceiveBuffer)
 {
     auto Data = (LPPRECEIVE_NOTICE)ReceiveBuffer;
     wchar_t Text[256]{};
-    CMultiLanguage::ConvertFromUtf8(Text, Data->Notice);
+    CMultiLanguage::ConvertFromUtf8(Text, Data->Notice, static_cast<int>(sizeof Data->Notice) - 1);
 
     if (Data->Result == 0)
     {
@@ -10168,12 +10175,14 @@ void ReceiveLetterText(std::span<const BYTE> ReceiveBuffer, bool isCached)
         return;
     }
 
+    // The text is as long as the sender made it, so only as much as fits is kept.
+    FS_LETTER_TEXT letter{};
+    memcpy(&letter, ReceiveBuffer.data(), std::min(ReceiveBuffer.size(), sizeof letter));
+
     if (!isCached)
     {
         // Cache it if you can :)
-        auto CopiedData = new FS_LETTER_TEXT();
-        memcpy(CopiedData, ReceiveBuffer.data(), ReceiveBuffer.size());
-        g_pLetterList->CacheLetterText(Data->Index, CopiedData);
+        g_pLetterList->CacheLetterText(Data->Index, new FS_LETTER_TEXT(letter));
     }
 
     auto pLetterHead = g_pLetterList->GetLetter(Data->Index);
@@ -10200,9 +10209,8 @@ void ReceiveLetterText(std::span<const BYTE> ReceiveBuffer, bool isCached)
     }
 
     auto* pWindow = (CUILetterReadWindow*)g_pWindowMgr->GetWindow(dwUIID);
-    auto* pLetterText = (char*)ReceiveBuffer.subspan(sizeof(FS_LETTER_TEXT_HEADER)).data();
-    wchar_t letterText[1000 + 1] = {};
-    CMultiLanguage::ConvertFromUtf8(letterText, pLetterText, MAX_LETTERTEXT_LENGTH);
+    wchar_t letterText[MAX_LETTERTEXT_LENGTH + 1] = {};
+    CMultiLanguage::ConvertFromUtf8(letterText, letter.Memo, MAX_LETTERTEXT_LENGTH);
     letterText[MAX_LETTERTEXT_LENGTH] = '\0';
     pWindow->SetLetter(pLetterHead, letterText);
 
