@@ -1313,11 +1313,13 @@ void OpenMonsterModel(EMonsterModelType Type)
     BMD* b = &Models[Index];
     if (b->NumActions > 0 || b->NumMeshs > 0) return;
 
-    Data::Models::RememberModelForMap(gMapManager.WorldActive,
-                                      {Data::Models::PreloadKind::Monster, static_cast<int>(Type)});
     gLoadData.AccessModel(Index, L"Data\\Monster\\", L"Monster", Type + 1);
 
     if (b->NumMeshs == 0) return;
+
+    // Only a model that loaded is remembered: a missing file on the list would stop the game on every visit of the map.
+    Data::Models::RememberModelForMap(gMapManager.WorldActive,
+                                      {Data::Models::PreloadKind::Monster, static_cast<int>(Type)});
 
     if (gMapManager.InChaosCastle() == true && Type >= 70 && Type <= 72)
     {

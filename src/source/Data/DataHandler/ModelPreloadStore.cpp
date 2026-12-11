@@ -5,6 +5,7 @@
 #include <iterator>
 #include <string>
 
+#include "Data/DataHandler/LoadData.h"
 #include "Engine/Object/ZzzOpenData.h"
 
 namespace Data::Models
@@ -63,8 +64,10 @@ void PreloadModelsForMap(int map)
         {
             OpenNpc(entry.id);
         }
-        else
+        else if (CLoadData::ModelFileExists(L"Data\\Monster\\", L"Monster", entry.id + 1))
         {
+            // A model whose file is missing (a list written by an older client) is skipped: loading it would show
+            // "file does not exist" and close the game.
             OpenMonsterModel(static_cast<EMonsterModelType>(entry.id));
         }
     }

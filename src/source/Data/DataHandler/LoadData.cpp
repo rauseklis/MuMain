@@ -44,6 +44,18 @@ std::wstring GetModelFileName(const wchar_t* FileName, int i)
 }
 } // namespace
 
+bool CLoadData::ModelFileExists(const wchar_t* Dir, const wchar_t* FileName, int i)
+{
+    const std::wstring path = std::wstring(Dir) + GetModelFileName(FileName, i);
+    FILE* fp = _wfopen(path.c_str(), L"rb");
+    if (fp == nullptr)
+    {
+        return false;
+    }
+    fclose(fp);
+    return true;
+}
+
 bool CLoadData::AccessModel(int Type, const wchar_t* Dir, const wchar_t* FileName, int i)
 {
     CUIMng::Instance().PumpTitleSceneUI();
