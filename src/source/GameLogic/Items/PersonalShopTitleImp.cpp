@@ -311,7 +311,9 @@ CPersonalShopTitleImp* CPersonalShopTitleImp::GetObjPtr()
 
 void CPersonalShopTitleImp::UpdatePosition()
 {
-    float Width = GetScreenWidth(), Height = REFERENCE_HEIGHT;
+    // The world is drawn across the whole window; open panels only cover it. Project with the same width,
+    // not the narrower GetScreenWidth(), or the shop titles move left of their players while a panel is open.
+    float Width = REFERENCE_WIDTH, Height = REFERENCE_HEIGHT;
 
     if (!g_Camera.TopViewEnable)
         Height = REFERENCE_HEIGHT - 48;
