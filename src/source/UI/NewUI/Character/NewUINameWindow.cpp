@@ -18,6 +18,8 @@
 #include "Camera/CameraProjection.h"
 #include "Camera/CameraState.h"
 #include "UI/Combat/MonsterHealthBar.h"
+#include "GameLogic/Quests/QuestMng.h"
+#include "Render/Textures/ZzzTexture.h"
 
 // DevEditor forward declarations (must be at global scope)
 #ifdef _EDITOR
@@ -104,6 +106,9 @@ bool SEASON3B::CNewUINameWindow::Create(CNewUIManager* pNewUIMng, int x, int y)
 
     SetPos(x, y);
 
+    LoadBitmap(L"Interface\\quest_marker_available.tga", BITMAP_INTERFACE_QUEST_MARKER_BEGIN, GL_LINEAR);
+    LoadBitmap(L"Interface\\quest_marker_ready.tga", BITMAP_INTERFACE_QUEST_MARKER_BEGIN + 1, GL_LINEAR);
+
     Show(true);
 
     return true;
@@ -111,6 +116,8 @@ bool SEASON3B::CNewUINameWindow::Create(CNewUIManager* pNewUIMng, int x, int y)
 
 void SEASON3B::CNewUINameWindow::Release()
 {
+    DeleteBitmap(BITMAP_INTERFACE_QUEST_MARKER_BEGIN);
+    DeleteBitmap(BITMAP_INTERFACE_QUEST_MARKER_BEGIN + 1);
     if (m_pNewUIMng)
     {
         m_pNewUIMng->RemoveUIObj(this);
@@ -157,6 +164,7 @@ bool SEASON3B::CNewUINameWindow::Render()
     matchEvent::RenderMatchTimes();
     UI::Chat::RenderBooleans();
     RenderMonsterHealthBars();
+    RenderQuestMarkers();
     DrawPersonalShopTitleImp();
     DisableAlphaBlend();
 
@@ -290,6 +298,71 @@ void SEASON3B::CNewUINameWindow::RenderMonsterHealthBars()
         // Bar fixed at ~3/7 of the original width, with 8 segments so each one
         // stays close to the original thickness (see DrawHealthBar for geometry).
         DrawHealthBar(ScreenX, ScreenY, c->HealthStatus, 8, 3.f / 7.f);
+    }
+}
+
+void SEASON3B::CNewUINameWindow::RenderQuestMarkers()
+{
+    constexpr GLuint ImageAvailable = BITMAP_INTERFACE_QUEST_MARKER_BEGIN;
+    constexpr GLuint ImageReady = BITMAP_INTERFACE_QUEST_MARKER_BEGIN + 1;
+    constexpr float MarkerSize = 21.f; // in the 640x480 reference space
+
+    bool prepared = false;
+    for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
+    {
+        CHARACTER* c = &CharactersClient[i];
+        OBJECT* o = &c->Object;
+
+        if (!o->Live || !o->Visible || o->Alpha <= 0.f || c->Dead > 0 || o->Kind != KIND_NPC)
+            continue;
+
+        const BYTE marker = g_QuestMng.GetNpcMarker(static_cast<WORD>(c->MonsterIndex));
+        if (marker == 0)
+            continue;
+
+        // The animation of the npc changes its bounding box a little all the time, which would make the marker
+        // wobble. So the highest value seen so far is kept for this character.
+        static float markerHeight[MAX_CHARACTERS_CLIENT] = {};
+        static int markerOwner[MAX_CHARACTERS_CLIENT] = {};
+        if (markerOwner[i] != c->MonsterIndex)
+        {
+            markerOwner[i] = c->MonsterIndex;
+            markerHeight[i] = 0.f;
+        }
+        markerHeight[i] = (std::max)(markerHeight[i], o->BoundingBoxMax[2]);
+
+        // The anchor is fixed above the head. The floating is added on the screen afterwards, so that it goes
+        // exactly straight up and down, whatever the perspective does at the sides of the screen.
+        vec3_t Position;
+        Vector(o->Position[0], o->Position[1], o->Position[2] + markerHeight[i] + 55.f, Position);
+
+        vec3_t transformPos;
+        VectorTransform(Position, g_Camera.Matrix, transformPos);
+        if (transformPos[2] >= 0)
+            continue;
+
+        // The same projection as CameraProjection::WorldToScreen, but without rounding to whole pixels,
+        // so that the marker moves smoothly.
+        const float screenX = (-(transformPos[0] / g_Camera.PerspectiveX / transformPos[2]) + g_Camera.ScreenCenterX) *
+                              REFERENCE_WIDTH / static_cast<float>(WindowWidth);
+        const float bob = static_cast<float>(sin(WorldTime * 0.004)) * 3.f;
+        const float screenY =
+            bob + ((transformPos[1] / g_Camera.PerspectiveY / transformPos[2]) + g_Camera.ScreenCenterY) *
+                      REFERENCE_HEIGHT / static_cast<float>(WindowHeight);
+        if (screenX < -100.f || screenY < -100.f || screenX > (REFERENCE_WIDTH + 100) ||
+            screenY > (REFERENCE_HEIGHT + 100))
+            continue;
+
+        if (!prepared)
+        {
+            EnableAlphaTest();
+            prepared = true;
+        }
+
+        // The whole image is stretched over the marker (RenderImage would cut out a piece of it, because it
+        // expects the image to be drawn in its own size).
+        RenderBitmap(marker == 2 ? ImageReady : ImageAvailable, screenX - (MarkerSize / 2.f), screenY - MarkerSize,
+                     MarkerSize, MarkerSize, 0.f, 0.f, 1.f, 1.f);
     }
 }
 

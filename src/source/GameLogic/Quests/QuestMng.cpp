@@ -127,10 +127,10 @@ void CQuestMng::LoadQuestWordsScript()
 
     while (0 != ::fread(&sQuestWordsHeader, nSize, 1, fp))
     {
-        ::BuxConvert((BYTE*)&sQuestWordsHeader, nSize);
+        ::BuxConvert(reinterpret_cast<BYTE*>(&sQuestWordsHeader), nSize);
 
         ::fread(rawWords, sQuestWordsHeader.m_nWordsLen, 1, fp);
-        ::BuxConvert((BYTE*)rawWords, sQuestWordsHeader.m_nWordsLen);
+        ::BuxConvert(reinterpret_cast<BYTE*>(rawWords), sQuestWordsHeader.m_nWordsLen);
         CMultiLanguage::ConvertFromUtf8(szWords, rawWords, 1024);
 
         std::wstring strWords = szWords;
@@ -142,8 +142,7 @@ void CQuestMng::LoadQuestWordsScript()
 
 void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
 {
-    auto pRequestRewardPacket
-        = (LPPMSG_NPC_QUESTEXP_INFO)pbyRequestRewardPacket;
+    auto pRequestRewardPacket = reinterpret_cast<LPPMSG_NPC_QUESTEXP_INFO>(const_cast<BYTE*>(pbyRequestRewardPacket));
     DWORD dwQuestIndex = pRequestRewardPacket->m_dwQuestIndex;
     int i;
 
@@ -161,8 +160,8 @@ void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
     SQuestRequestReward sRequestReward;
     ::memset(&sRequestReward, 0, sizeof(SQuestRequestReward));
 
-    auto pRequestPacket
-        = (LPNPC_QUESTEXP_REQUEST_INFO)(pbyRequestRewardPacket + sizeof(PMSG_NPC_QUESTEXP_INFO));
+    auto pRequestPacket = reinterpret_cast<LPNPC_QUESTEXP_REQUEST_INFO>(const_cast<BYTE*>(pbyRequestRewardPacket) +
+                                                                        sizeof(PMSG_NPC_QUESTEXP_INFO));
 
     if (pRequestPacket->m_dwType == QUEST_REQUEST_NONE || pRequestRewardPacket->m_byRequestCount == 0)
     {
@@ -188,7 +187,9 @@ void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
         }
     }
 
-    auto pRewardPacket = (LPNPC_QUESTEXP_REWARD_INFO)(pbyRequestRewardPacket + sizeof(PMSG_NPC_QUESTEXP_INFO) + sizeof(NPC_QUESTEXP_REQUEST_INFO) * 5);
+    auto pRewardPacket = reinterpret_cast<LPNPC_QUESTEXP_REWARD_INFO>(const_cast<BYTE*>(pbyRequestRewardPacket) +
+                                                                      sizeof(PMSG_NPC_QUESTEXP_INFO) +
+                                                                      sizeof(NPC_QUESTEXP_REQUEST_INFO) * 5);
 
     if (pRewardPacket->m_dwType == QUEST_REWARD_NONE || pRequestRewardPacket->m_byRewardCount == 0)
     {
@@ -398,6 +399,17 @@ const wchar_t* CQuestMng::GetAnswer(DWORD dwQuestIndex, int nAnswer)
     return GetWords(nNowAnswer);
 }
 
+void CQuestMng::SetNpcMarkers(const std::map<WORD, BYTE>& markers)
+{
+    m_mapNpcMarker = markers;
+}
+
+BYTE CQuestMng::GetNpcMarker(WORD npcNumber) const
+{
+    const auto iter = m_mapNpcMarker.find(npcNumber);
+    return iter == m_mapNpcMarker.end() ? 0 : iter->second;
+}
+
 const wchar_t* CQuestMng::GetSubject(DWORD dwQuestIndex)
 {
     QuestProgressMap::const_iterator iter = m_mapQuestProgress.find(dwQuestIndex);
@@ -426,6 +438,32 @@ bool CQuestMng::IsRequestRewardQS(DWORD dwQuestIndex)
     else
         return false;
 }
+
+namespace
+{
+const wchar_t* GetQuestEventName(DWORD type)
+{
+    switch (type)
+    {
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_BLOOD:
+        return L"Blood Castle";
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_CHAOS:
+        return L"Chaos Castle";
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_DEVIL:
+        return L"Devil Square";
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_ILLUSION:
+        return L"Illusion Temple";
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_DOPPELGANGER:
+        return L"Doppelganger";
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_IMPERIAL_GUARDIAN:
+        return L"Imperial Guardian";
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_KANTURU:
+        return L"Kanturu";
+    default:
+        return L"event";
+    }
+}
+} // namespace
 
 bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, DWORD dwQuestIndex)
 {
@@ -619,7 +657,7 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
             else
                 aDest[nLine].m_dwColor = ARGB(255, 223, 191, 103);
 
-            const BuffInfo buffinfo = g_BuffInfo((eBuffState)pRequestInfo->m_wIndex);
+            const BuffInfo buffinfo = g_BuffInfo(static_cast<eBuffState>(pRequestInfo->m_wIndex));
             ::mu_swprintf(aDest[nLine].m_szText, L"Bonus: %ls", buffinfo.s_BuffName);
         }
         break;
@@ -671,12 +709,16 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
         case QUEST_REQUEST_EVENT_MAP_CLEAR_CHAOS:
         case QUEST_REQUEST_EVENT_MAP_CLEAR_DEVIL:
         case QUEST_REQUEST_EVENT_MAP_CLEAR_ILLUSION:
+        case QUEST_REQUEST_EVENT_MAP_CLEAR_DOPPELGANGER:
+        case QUEST_REQUEST_EVENT_MAP_CLEAR_IMPERIAL_GUARDIAN:
+        case QUEST_REQUEST_EVENT_MAP_CLEAR_KANTURU:
         {
 #ifdef ASG_ADD_TIME_LIMIT_QUEST
-            if (pRequestInfo->m_dwCurValue == 0)
+            const DWORD dwCurrent = pRequestInfo->m_dwCurValue;
 #else	// ASG_ADD_TIME_LIMIT_QUEST
-            if (pRequestInfo->m_wCurValue == 0)
+            const DWORD dwCurrent = pRequestInfo->m_wCurValue;
 #endif	// ASG_ADD_TIME_LIMIT_QUEST
+            if (dwCurrent < pRequestInfo->m_dwValue)
             {
                 aDest[nLine].m_dwColor = ARGB(255, 255, 30, 30);
                 bRequestComplete = false;
@@ -684,23 +726,18 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
             else
                 aDest[nLine].m_dwColor = ARGB(255, 223, 191, 103);
 
-            int nTextIndex = 0;
-            switch (pRequestInfo->m_dwType)
+            const DWORD dwShown = MIN(dwCurrent, pRequestInfo->m_dwValue);
+            const wchar_t* szEventName = GetQuestEventName(pRequestInfo->m_dwType);
+            // Level 0 means that any level of the event counts.
+            if (pRequestInfo->m_wIndex == 0)
             {
-            case QUEST_REQUEST_EVENT_MAP_CLEAR_BLOOD:
-                nTextIndex = 3078;
-                break;
-            case QUEST_REQUEST_EVENT_MAP_CLEAR_CHAOS:
-                nTextIndex = 3076;
-                break;
-            case QUEST_REQUEST_EVENT_MAP_CLEAR_DEVIL:
-                nTextIndex = 3080;
-                break;
-            case QUEST_REQUEST_EVENT_MAP_CLEAR_ILLUSION:
-                nTextIndex = 3081;
-                break;
+                mu_swprintf(aDest[nLine].m_szText, L"Win %ls: %lu/%lu", szEventName, dwShown, pRequestInfo->m_dwValue);
             }
-            mu_swprintf(aDest[nLine].m_szText, I18N::Game::Lookup(nTextIndex), pRequestInfo->m_wIndex);
+            else
+            {
+                mu_swprintf(aDest[nLine].m_szText, L"Win %ls %u: %lu/%lu", szEventName,
+                            static_cast<unsigned int>(pRequestInfo->m_wIndex), dwShown, pRequestInfo->m_dwValue);
+            }
         }
         break;
         }
@@ -758,9 +795,17 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
                     szItemName, pRewardInfo->m_dwValue);
                 break;
 
+            case QUEST_REWARD_LEVELUP_POINTS:
+                ::mu_swprintf(aDest[nLine].m_szText, L"Stat points: %lu", pRewardInfo->m_dwValue);
+                break;
+
+            case QUEST_REWARD_LEVELS:
+                ::mu_swprintf(aDest[nLine].m_szText, L"Level up: +%lu", pRewardInfo->m_dwValue);
+                break;
+
             case QUEST_REWARD_BUFF:
             {
-                const BuffInfo buffinfo = g_BuffInfo((eBuffState)pRewardInfo->m_wIndex);
+                const BuffInfo buffinfo = g_BuffInfo(static_cast<eBuffState>(pRewardInfo->m_wIndex));
                 ::mu_swprintf(aDest[nLine].m_szText, L"Bonus: %ls x %lu%ls", buffinfo.s_BuffName,
                     pRewardInfo->m_dwValue, I18N::Game::Minute);
             }

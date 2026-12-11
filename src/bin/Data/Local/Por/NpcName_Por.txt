@@ -430,7 +430,7 @@
 382	1	"Ancião feiticeiro da ilusão"
 383	1	"Armaz. Item Sagr. da Aliança"
 384	1	"Armaz. It. Sagr. Cast. Ilusão"
-385	1	"Miragem"
+385	1	"Roland the Quest Master"
 // ?? ???? 1 (?? 220~270)		
 386	1	"Espírito do Feitic. da Ilusão"
 387	1	"Espírito do Feitic. da Ilusão"

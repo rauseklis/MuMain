@@ -430,7 +430,7 @@
 382	1	"Illusion Sorcerer Elder"	
 383	1	"Alliance Sacred Item Storage"	
 384	1	"Illusion Castle Sacred Item Storage"	
-385	1	"Mirage"	
+385	1	"Roland the Quest Master"	
 // ½Å±Ô ÀÌº¥Æ®¸Ê 1 (·¹º§ 220~270)			
 386	1	"Illusion Sorcerer Spirit"	
 387	1	"Illusion Sorcerer Spirit"	

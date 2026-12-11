@@ -9463,7 +9463,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
     {
         RenderPartObject(&c->Object, o->SubType, NULL, c->Light, o->Alpha, 0, 0, 0, false, false, Translate, Select);
     }
-    else if (o->Kind == KIND_PLAYER && o->Type == MODEL_PLAYER && o->SubType == MODEL_CURSEDTEMPLE_ILLUSION_PLAYER)
+    else if ((o->Kind == KIND_PLAYER || o->Kind == KIND_NPC) && o->Type == MODEL_PLAYER &&
+             o->SubType == MODEL_CURSEDTEMPLE_ILLUSION_PLAYER)
     {
         RenderPartObject(&c->Object, o->SubType, NULL, c->Light, o->Alpha, 0, 0, 0, false, false, Translate, Select);
     }
@@ -13178,6 +13179,7 @@ namespace
         case 383:
         case 384:
         case 385:
+        case 405: // Illusion Sorcerer, the entrance to the Illusion Temple
         case 406:
         case 407:
         case 408:
