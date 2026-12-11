@@ -682,6 +682,23 @@ if (MSVC)
   )
 endif()
 
+if (MSVC AND VCPKG_TARGET_TRIPLET MATCHES "^(x64|x86)-windows$")
+  # vcpkg's copy step does not follow delay-loaded imports, so the delayed
+  # libraries' files have to be staged here.
+  set(MU_VCPKG_BIN "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/$<$<CONFIG:Debug>:debug/>bin")
+  set(MU_DELAYED_RUNTIME_FILES "${MU_VCPKG_BIN}/$<IF:$<CONFIG:Debug>,zd,z>.dll")
+  if (VCPKG_TARGET_TRIPLET STREQUAL "x64-windows")
+    list(APPEND MU_DELAYED_RUNTIME_FILES "${MU_VCPKG_BIN}/libcrypto-3-x64.dll")
+  endif()
+  add_custom_command(TARGET Main POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+      ${MU_DELAYED_RUNTIME_FILES}
+      "$<TARGET_FILE_DIR:Main>"
+    COMMENT "Staging delay-loaded runtime DLLs"
+    VERBATIM
+  )
+endif()
+
 # .NET Client Library and tools (platform-agnostic, requires dotnet SDK)
 # DOTNET_EXECUTABLE, mu_native_path() and MU_NUGET_CACHE_DIR are already
 # resolved above (shared with the wire-size codegen block).
