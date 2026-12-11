@@ -7276,7 +7276,8 @@ void RenderPartObjectBody(BMD* b, OBJECT* o, int Type, float Alpha, int RenderTy
             }
         }
     }
-    else if (o->Kind == KIND_PLAYER && o->Type == MODEL_PLAYER && o->SubType == MODEL_CURSEDTEMPLE_ILLUSION_PLAYER)
+    else if ((o->Kind == KIND_PLAYER || o->Kind == KIND_NPC) && o->Type == MODEL_PLAYER &&
+             o->SubType == MODEL_CURSEDTEMPLE_ILLUSION_PLAYER)
     {
         b->RenderBody(RenderType, Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV, 2);
 

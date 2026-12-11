@@ -323,7 +323,7 @@ void CNewUINPCDialogue::RenderContributePoint()
         RenderImage(IMAGE_ND_CONTRIBUTE_BG, m_Pos.x + 11, m_Pos.y + 27, 168.f, 18.f);
 
         wchar_t szContribute[32];
-        ::wprintf(szContribute, I18N::Game::GainContributionU, m_dwContributePoint);
+        ::mu_swprintf(szContribute, I18N::Game::GainContributionU, m_dwContributePoint);
         g_pRenderText->SetTextColor(255, 230, 210, 255);
         g_pRenderText->RenderText(m_Pos.x, m_Pos.y + 30, szContribute, ND_WIDTH, 0, RT3_SORT_CENTER);
     }
@@ -493,7 +493,8 @@ void CNewUINPCDialogue::CalculateSelTextMaxPage(int nSelTextCount)
 
 void CNewUINPCDialogue::SetQuestListText(DWORD* adwSrcQuestIndex, int nIndexCount)
 {
-    _ASSERT(0 <= nIndexCount && nIndexCount <= ND_QUEST_INDEX_MAX_COUNT);
+    // The count comes from the server; more than the list can hold would be written past its end.
+    nIndexCount = std::clamp(nIndexCount, 0, ND_QUEST_INDEX_MAX_COUNT);
 
     ::memset(m_adwQuestIndex, 0, sizeof(DWORD) * ND_QUEST_INDEX_MAX_COUNT);
     ::memcpy(m_adwQuestIndex, adwSrcQuestIndex, sizeof(DWORD) * nIndexCount);
@@ -573,6 +574,11 @@ void CNewUINPCDialogue::ProcessSelTextResult()
             {
             case 901:
                 SocketClient->ToGameServer()->SendAvailableQuestsRequest();
+                break;
+
+            case 908:
+                // The quest master answers this request with the quests which can be handed in.
+                SocketClient->ToGameServer()->SendActiveQuestListRequest();
                 break;
 
             case 902:

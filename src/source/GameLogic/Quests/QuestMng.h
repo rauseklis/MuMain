@@ -137,7 +137,13 @@ public:
     void RemoveCurQuestIndexList(DWORD dwQuestIndex);
     bool IsIndexInCurQuestIndexList(DWORD dwQuestIndex);
 
+    // Quest markers above npcs: 1 = a quest is available (yellow ?), 2 = a quest can be handed in (green !).
+    void SetNpcMarkers(const std::map<WORD, BYTE>& markers);
+    BYTE GetNpcMarker(WORD npcNumber) const;
+
 protected:
+    std::map<WORD, BYTE> m_mapNpcMarker;
+
     void LoadNPCDialogueScript();
     void LoadQuestProgressScript();
     void LoadQuestWordsScript();

@@ -367,7 +367,16 @@ void CNewUIQuestProgressByEtc::SetContents(DWORD dwQuestIndex)
         m_eLowerView = NON_PLAYER_WORDS_MODE;
         m_nSelAnswer = QuestProceedAction::Undefined;
 
-        m_btnProgressR.UnLock();
+        if (0 == m_nMaxNPCPage)
+        {
+            // The text fits on one page: show the answers right below it instead of behind a page button.
+            m_eLowerView = PLAYER_WORDS_MODE;
+            m_btnProgressR.Lock();
+        }
+        else
+        {
+            m_btnProgressR.UnLock();
+        }
     }
     else
     {
@@ -389,8 +398,8 @@ void CNewUIQuestProgressByEtc::SetCurNPCWords()
     ::memset(m_aszNPCWords[0], 0, sizeof(char) * QPE_NPC_LINE_MAX * QPE_WORDS_ROW_MAX);
 
     g_pRenderText->SetFont(g_hFont);
-    int nLine = ::DivideStringByPixel(&m_aszNPCWords[0][0],
-        QPE_NPC_LINE_MAX, QPE_WORDS_ROW_MAX, g_QuestMng.GetNPCWords(m_dwCurQuestIndex), 160);
+    int nLine = ::DivideStringByPixel(&m_aszNPCWords[0][0], QPE_NPC_LINE_MAX, QPE_WORDS_ROW_MAX,
+                                      g_QuestMng.GetNPCWords(m_dwCurQuestIndex), 140);
 
     if (1 > nLine)
         return;
@@ -421,7 +430,8 @@ void CNewUIQuestProgressByEtc::SetCurPlayerWords()
             break;
         ::wcscat(szAnswer, pszAnswer);
 
-        m_anAnswerLine[i] = ::DivideStringByPixel(&m_aszPlayerWords[nPlayerWordsRow][0], 2, QPE_WORDS_ROW_MAX, szAnswer, 160, false);
+        m_anAnswerLine[i] =
+            ::DivideStringByPixel(&m_aszPlayerWords[nPlayerWordsRow][0], 2, QPE_WORDS_ROW_MAX, szAnswer, 140, false);
 
         nPlayerWordsRow += m_anAnswerLine[i];
 

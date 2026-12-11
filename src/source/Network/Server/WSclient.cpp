@@ -10589,6 +10589,23 @@ void ReceiveQuestHistory(const BYTE* ReceiveBuffer)
     g_csQuest.setQuestLists(Data->m_byQuest, Data->m_byCount, Hero->Class);
 }
 
+// C1 F6 30 [count] then per npc [number lo] [number hi] [marker]: which npcs have a quest to take or to hand in.
+void ReceiveQuestNpcMarkers(const BYTE* ReceiveBuffer, int size)
+{
+    std::map<WORD, BYTE> markers;
+    if (size >= 5)
+    {
+        const int count = ReceiveBuffer[4];
+        for (int i = 0; i < count && 5 + (i * 3) + 2 < size; ++i)
+        {
+            const BYTE* entry = ReceiveBuffer + 5 + (i * 3);
+            markers[static_cast<WORD>(entry[0] | (entry[1] << 8))] = entry[2];
+        }
+    }
+
+    g_QuestMng.SetNpcMarkers(markers);
+}
+
 void ReceiveQuestState(const BYTE* ReceiveBuffer)
 {
     auto Data = (LPPRECEIVE_QUEST_STATE)ReceiveBuffer;
@@ -14402,6 +14419,9 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
 #endif // ASG_ADD_TIME_LIMIT_QUEST
         case 0x03:
             ReceiveQuestByEtcEPList(ReceiveBuffer);
+            break;
+        case 0x30:
+            ReceiveQuestNpcMarkers(ReceiveBuffer, Size);
             break;
 #ifdef ASG_ADD_TIME_LIMIT_QUEST
         case 0x04:
