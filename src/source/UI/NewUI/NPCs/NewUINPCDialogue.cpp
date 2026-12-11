@@ -323,7 +323,7 @@ void CNewUINPCDialogue::RenderContributePoint()
         RenderImage(IMAGE_ND_CONTRIBUTE_BG, m_Pos.x + 11, m_Pos.y + 27, 168.f, 18.f);
 
         wchar_t szContribute[32];
-        ::wprintf(szContribute, I18N::Game::GainContributionU, m_dwContributePoint);
+        ::mu_swprintf(szContribute, I18N::Game::GainContributionU, m_dwContributePoint);
         g_pRenderText->SetTextColor(255, 230, 210, 255);
         g_pRenderText->RenderText(m_Pos.x, m_Pos.y + 30, szContribute, ND_WIDTH, 0, RT3_SORT_CENTER);
     }
