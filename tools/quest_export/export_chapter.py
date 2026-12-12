@@ -32,7 +32,7 @@ def read_words(path):
     while pos + 6 <= len(data):
         index, length = struct.unpack("<ih", _xor(data[pos:pos + 6]))
         pos += 6
-        words[index] = _xor(data[pos:pos + length]).rstrip(b"\0").decode("utf-8")
+        words[index] = _xor(data[pos:pos + length]).rstrip(b"\0").decode("utf-8", errors="surrogateescape")
         pos += length
     return words
 
@@ -40,7 +40,7 @@ def read_words(path):
 def _write_words(path, words):
     out = bytearray()
     for index, text in words.items():
-        body = text.encode("utf-8") + b"\0"
+        body = text.encode("utf-8", errors="surrogateescape") + b"\0"
         out += _xor(struct.pack("<ih", index, len(body)))
         out += _xor(body)
     open(path, "wb").write(out)
