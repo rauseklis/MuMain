@@ -20,19 +20,9 @@
     "Summary": "Return to Roland after defeating;Worm."
   },
   {
-    "Id": "c001-collection-01",
-    "Group": 100,
-    "Number": 7,
-    "Title": "Slay: Ice Monster",
-    "Offer": "I need proof of strength. Hunt in;Devias and bring me word of your;triumph.",
-    "Task": "Defeat Ice Monster and Hommerd,;then return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Ice Monster and Hommerd."
-  },
-  {
     "Id": "c001-hunting-02",
     "Group": 100,
-    "Number": 10,
+    "Number": 7,
     "Title": "Hunt: Ice Monster",
     "Offer": "The land needs a hunter. Thin out;the Ice Monster in Devias for a;fair reward.",
     "Task": "Defeat Ice Monster in Devias, then;return to Roland.",
@@ -40,17 +30,27 @@
     "Summary": "Return to Roland after defeating;Ice Monster."
   },
   {
-    "Id": "c001-challenge-01",
+    "Id": "c001-hunting-03",
+    "Group": 100,
+    "Number": 10,
+    "Title": "Hunt: Ice Monster II",
+    "Offer": "The land needs a hunter. Thin out;the Ice Monster in Devias for a;fair reward.",
+    "Task": "Defeat Ice Monster in Devias, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Monster."
+  },
+  {
+    "Id": "c001-hunting-04",
     "Group": 100,
     "Number": 13,
-    "Title": "Trial: Hommerd",
-    "Offer": "A true trial awaits. Only the bold;take on the Hommerd in Devias.",
+    "Title": "Hunt: Hommerd",
+    "Offer": "The land needs a hunter. Thin out;the Hommerd in Devias for a fair;reward.",
     "Task": "Defeat Hommerd in Devias, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Hommerd."
   },
   {
-    "Id": "c001-hunting-03",
+    "Id": "c001-hunting-05",
     "Group": 100,
     "Number": 16,
     "Title": "Hunt: Assassin",
@@ -60,27 +60,27 @@
     "Summary": "Return to Roland after defeating;Assassin."
   },
   {
-    "Id": "c001-collection-02",
+    "Id": "c001-collection-01",
     "Group": 100,
     "Number": 19,
     "Title": "Slay: Assassin",
     "Offer": "I need proof of strength. Hunt in;Devias and bring me word of your;triumph.",
-    "Task": "Defeat Assassin and Elite Yeti,;then return to Roland.",
+    "Task": "Defeat Assassin and Yeti, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Assassin and Elite Yeti."
+    "Summary": "Return to Roland after defeating;Assassin and Yeti."
   },
   {
-    "Id": "c001-hunting-04",
+    "Id": "c001-hunting-06",
     "Group": 100,
     "Number": 22,
-    "Title": "Hunt: Elite Yeti",
-    "Offer": "The land needs a hunter. Thin out;the Elite Yeti in Devias for a;fair reward.",
-    "Task": "Defeat Elite Yeti in Devias, then;return to Roland.",
+    "Title": "Hunt: Yeti",
+    "Offer": "The land needs a hunter. Thin out;the Yeti in Devias for a fair;reward.",
+    "Task": "Defeat Yeti in Devias, then return;to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Elite Yeti."
+    "Summary": "Return to Roland after defeating;Yeti."
   },
   {
-    "Id": "c001-challenge-02",
+    "Id": "c001-challenge-01",
     "Group": 100,
     "Number": 25,
     "Title": "Trial: Elite Yeti",
@@ -90,7 +90,7 @@
     "Summary": "Return to Roland after defeating;Elite Yeti."
   },
   {
-    "Id": "c001-hunting-05",
+    "Id": "c001-hunting-07",
     "Group": 100,
     "Number": 28,
     "Title": "Hunt: Ice Queen",
@@ -110,7 +110,7 @@
     "Summary": "Return to Roland after defeating;Skeleton Warrior."
   },
   {
-    "Id": "c001-hunting-06",
+    "Id": "c001-hunting-08",
     "Group": 100,
     "Number": 34,
     "Title": "Hunt: Larva",
@@ -120,49 +120,39 @@
     "Summary": "Return to Roland after defeating;Larva."
   },
   {
-    "Id": "c001-collection-03",
+    "Id": "c001-hunting-09",
     "Group": 100,
     "Number": 37,
-    "Title": "Slay: Cyclops",
-    "Offer": "I need proof of strength. Hunt in;Dungeon and bring me word of your;triumph.",
-    "Task": "Defeat Cyclops and Ghost, then;return to Roland.",
+    "Title": "Hunt: Cyclops",
+    "Offer": "The land needs a hunter. Thin out;the Cyclops in Dungeon for a fair;reward.",
+    "Task": "Defeat Cyclops in Dungeon, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Cyclops and Ghost."
+    "Summary": "Return to Roland after defeating;Cyclops."
   },
   {
-    "Id": "c001-hunting-07",
+    "Id": "c001-collection-02",
     "Group": 100,
     "Number": 40,
-    "Title": "Hunt: Skeleton Archer",
-    "Offer": "The land needs a hunter. Thin out;the Skeleton Archer in Dungeon for;a fair reward.",
-    "Task": "Defeat Skeleton Archer in Dungeon,;then return to Roland.",
+    "Title": "Slay: Ghost",
+    "Offer": "I need proof of strength. Hunt in;Dungeon and bring me word of your;triumph.",
+    "Task": "Defeat Ghost and Skeleton Archer,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Skeleton Archer."
+    "Summary": "Return to Roland after defeating;Ghost and Skeleton Archer."
   },
   {
-    "Id": "c001-challenge-03",
+    "Id": "c001-collection-03",
     "Group": 100,
     "Number": 43,
-    "Title": "Trial: Hell Hound",
-    "Offer": "A true trial awaits. Only the bold;take on the Hell Hound in Dungeon.",
-    "Task": "Defeat Hell Hound in Dungeon, then;return to Roland.",
+    "Title": "Slay: Hell Hound",
+    "Offer": "I need proof of strength. Hunt in;Dungeon and bring me word of your;triumph.",
+    "Task": "Defeat Hell Hound and Hell Spider,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Hell Hound."
-  },
-  {
-    "Id": "c001-hunting-08",
-    "Group": 100,
-    "Number": 46,
-    "Title": "Hunt: Hell Spider",
-    "Offer": "The land needs a hunter. Thin out;the Hell Spider in Dungeon for a;fair reward.",
-    "Task": "Defeat Hell Spider in Dungeon,;then return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Hell Spider."
+    "Summary": "Return to Roland after defeating;Hell Hound and Hell Spider."
   },
   {
     "Id": "c001-collection-04",
     "Group": 100,
-    "Number": 49,
+    "Number": 46,
     "Title": "Slay: Elite Skeleton",
     "Offer": "I need proof of strength. Hunt in;Dungeon and bring me word of your;triumph.",
     "Task": "Defeat Elite Skeleton and Thunder;Lich, then return to Roland.",
@@ -170,7 +160,17 @@
     "Summary": "Return to Roland after defeating;Elite Skeleton and Thunder Lich."
   },
   {
-    "Id": "c001-hunting-09",
+    "Id": "c001-collection-05",
+    "Group": 100,
+    "Number": 49,
+    "Title": "Slay: Thunder Lich",
+    "Offer": "I need proof of strength. Hunt in;Dungeon and bring me word of your;triumph.",
+    "Task": "Defeat Thunder Lich and Poison;Bull, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Thunder Lich and Poison Bull."
+  },
+  {
+    "Id": "c001-hunting-10",
     "Group": 100,
     "Number": 52,
     "Title": "Hunt: Poison Bull",
@@ -180,7 +180,7 @@
     "Summary": "Return to Roland after defeating;Poison Bull."
   },
   {
-    "Id": "c001-challenge-04",
+    "Id": "c001-challenge-02",
     "Group": 100,
     "Number": 55,
     "Title": "Trial: Dark Knight",
@@ -190,7 +190,7 @@
     "Summary": "Return to Roland after defeating;Dark Knight."
   },
   {
-    "Id": "c001-hunting-10",
+    "Id": "c001-hunting-11",
     "Group": 100,
     "Number": 58,
     "Title": "Hunt: Gorgon",
@@ -210,7 +210,7 @@
     "Summary": "Return to Roland after defeating;Bahamut."
   },
   {
-    "Id": "c001-hunting-11",
+    "Id": "c001-hunting-12",
     "Group": 100,
     "Number": 64,
     "Title": "Hunt: Bahamut",
@@ -220,19 +220,29 @@
     "Summary": "Return to Roland after defeating;Bahamut."
   },
   {
-    "Id": "c001-collection-05",
+    "Id": "c001-hunting-13",
     "Group": 100,
     "Number": 67,
-    "Title": "Slay: Vepar",
-    "Offer": "I need proof of strength. Hunt in;Atlans and bring me word of your;triumph.",
-    "Task": "Defeat Vepar and Valkyrie, then;return to Roland.",
+    "Title": "Hunt: Vepar",
+    "Offer": "The land needs a hunter. Thin out;the Vepar in Atlans for a fair;reward.",
+    "Task": "Defeat Vepar in Atlans, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Vepar and Valkyrie."
+    "Summary": "Return to Roland after defeating;Vepar."
   },
   {
-    "Id": "c001-hunting-12",
+    "Id": "c001-hunting-14",
     "Group": 100,
     "Number": 70,
+    "Title": "Hunt: Vepar II",
+    "Offer": "The land needs a hunter. Thin out;the Vepar in Atlans for a fair;reward.",
+    "Task": "Defeat Vepar in Atlans, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Vepar."
+  },
+  {
+    "Id": "c001-hunting-15",
+    "Group": 100,
+    "Number": 73,
     "Title": "Hunt: Valkyrie",
     "Offer": "The land needs a hunter. Thin out;the Valkyrie in Atlans for a fair;reward.",
     "Task": "Defeat Valkyrie in Atlans, then;return to Roland.",
@@ -240,17 +250,7 @@
     "Summary": "Return to Roland after defeating;Valkyrie."
   },
   {
-    "Id": "c001-challenge-05",
-    "Group": 100,
-    "Number": 73,
-    "Title": "Trial: Valkyrie",
-    "Offer": "A true trial awaits. Only the bold;take on the Valkyrie in Atlans.",
-    "Task": "Defeat Valkyrie in Atlans, then;return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Valkyrie."
-  },
-  {
-    "Id": "c001-hunting-13",
+    "Id": "c001-hunting-16",
     "Group": 100,
     "Number": 76,
     "Title": "Hunt: Great Bahamut",
@@ -263,14 +263,14 @@
     "Id": "c001-collection-06",
     "Group": 100,
     "Number": 79,
-    "Title": "Slay: Silver Valkyrie",
+    "Title": "Slay: Great Bahamut",
     "Offer": "I need proof of strength. Hunt in;Atlans and bring me word of your;triumph.",
-    "Task": "Defeat Silver Valkyrie and Lizard;King, then return to Roland.",
+    "Task": "Defeat Great Bahamut and Silver;Valkyrie, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Silver Valkyrie and Lizard King."
+    "Summary": "Return to Roland after defeating;Great Bahamut and Silver Valkyrie."
   },
   {
-    "Id": "c001-hunting-14",
+    "Id": "c001-hunting-17",
     "Group": 100,
     "Number": 82,
     "Title": "Hunt: Silver Valkyrie",
@@ -280,7 +280,7 @@
     "Summary": "Return to Roland after defeating;Silver Valkyrie."
   },
   {
-    "Id": "c001-challenge-06",
+    "Id": "c001-challenge-03",
     "Group": 100,
     "Number": 85,
     "Title": "Trial: Lizard King",
@@ -290,7 +290,7 @@
     "Summary": "Return to Roland after defeating;Lizard King."
   },
   {
-    "Id": "c001-hunting-15",
+    "Id": "c001-hunting-18",
     "Group": 100,
     "Number": 88,
     "Title": "Hunt: Hydra",
@@ -310,7 +310,7 @@
     "Summary": "Return to Roland after defeating;Shadow."
   },
   {
-    "Id": "c001-hunting-16",
+    "Id": "c001-hunting-19",
     "Group": 100,
     "Number": 94,
     "Title": "Hunt: Shadow",
@@ -320,17 +320,17 @@
     "Summary": "Return to Roland after defeating;Shadow."
   },
   {
-    "Id": "c001-collection-07",
+    "Id": "c001-hunting-20",
     "Group": 100,
     "Number": 97,
-    "Title": "Slay: Poison Shadow",
-    "Offer": "I need proof of strength. Hunt in;Lost Tower and bring me word of;your triumph.",
-    "Task": "Defeat Poison Shadow and Cursed;Wizard, then return to Roland.",
+    "Title": "Hunt: Poison Shadow",
+    "Offer": "The land needs a hunter. Thin out;the Poison Shadow in Lost Tower;for a fair reward.",
+    "Task": "Defeat Poison Shadow in Lost;Tower, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Poison Shadow and Cursed Wizard."
+    "Summary": "Return to Roland after defeating;Poison Shadow."
   },
   {
-    "Id": "c001-hunting-17",
+    "Id": "c001-hunting-21",
     "Group": 100,
     "Number": 100,
     "Title": "Hunt: Cursed Wizard",
@@ -340,17 +340,17 @@
     "Summary": "Return to Roland after defeating;Cursed Wizard."
   },
   {
-    "Id": "c001-challenge-07",
+    "Id": "c001-hunting-22",
     "Group": 100,
     "Number": 103,
-    "Title": "Trial: Death Cow",
-    "Offer": "A true trial awaits. Only the bold;take on the Death Cow in Lost;Tower.",
+    "Title": "Hunt: Death Cow",
+    "Offer": "The land needs a hunter. Thin out;the Death Cow in Lost Tower for a;fair reward.",
     "Task": "Defeat Death Cow in Lost Tower,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Death Cow."
   },
   {
-    "Id": "c001-hunting-18",
+    "Id": "c001-hunting-23",
     "Group": 100,
     "Number": 106,
     "Title": "Hunt: Devil",
@@ -360,7 +360,7 @@
     "Summary": "Return to Roland after defeating;Devil."
   },
   {
-    "Id": "c001-collection-08",
+    "Id": "c001-collection-07",
     "Group": 100,
     "Number": 109,
     "Title": "Slay: Devil",
@@ -370,7 +370,7 @@
     "Summary": "Return to Roland after defeating;Devil and Death Knight."
   },
   {
-    "Id": "c001-hunting-19",
+    "Id": "c001-hunting-24",
     "Group": 100,
     "Number": 112,
     "Title": "Hunt: Death Knight",
@@ -380,7 +380,7 @@
     "Summary": "Return to Roland after defeating;Death Knight."
   },
   {
-    "Id": "c001-challenge-08",
+    "Id": "c001-challenge-04",
     "Group": 100,
     "Number": 115,
     "Title": "Trial: Death Gorgon",
@@ -390,7 +390,7 @@
     "Summary": "Return to Roland after defeating;Death Gorgon."
   },
   {
-    "Id": "c001-hunting-20",
+    "Id": "c001-hunting-25",
     "Group": 100,
     "Number": 118,
     "Title": "Hunt: Balrog",
@@ -410,7 +410,7 @@
     "Summary": "Return to Roland after defeating;Mutant."
   },
   {
-    "Id": "c001-hunting-21",
+    "Id": "c001-hunting-26",
     "Group": 100,
     "Number": 124,
     "Title": "Hunt: Mutant",
@@ -420,19 +420,29 @@
     "Summary": "Return to Roland after defeating;Mutant."
   },
   {
-    "Id": "c001-collection-09",
+    "Id": "c001-hunting-27",
     "Group": 100,
     "Number": 127,
-    "Title": "Slay: Bloody Wolf",
-    "Offer": "I need proof of strength. Hunt in;Tarkan and bring me word of your;triumph.",
-    "Task": "Defeat Bloody Wolf and Iron Wheel,;then return to Roland.",
+    "Title": "Hunt: Bloody Wolf",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Wolf in Tarkan for a;fair reward.",
+    "Task": "Defeat Bloody Wolf in Tarkan, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Bloody Wolf and Iron Wheel."
+    "Summary": "Return to Roland after defeating;Bloody Wolf."
   },
   {
-    "Id": "c001-hunting-22",
+    "Id": "c001-hunting-28",
     "Group": 100,
     "Number": 130,
+    "Title": "Hunt: Bloody Wolf II",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Wolf in Tarkan for a;fair reward.",
+    "Task": "Defeat Bloody Wolf in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Wolf."
+  },
+  {
+    "Id": "c001-hunting-29",
+    "Group": 100,
+    "Number": 133,
     "Title": "Hunt: Iron Wheel",
     "Offer": "The land needs a hunter. Thin out;the Iron Wheel in Tarkan for a;fair reward.",
     "Task": "Defeat Iron Wheel in Tarkan, then;return to Roland.",
@@ -440,17 +450,7 @@
     "Summary": "Return to Roland after defeating;Iron Wheel."
   },
   {
-    "Id": "c001-challenge-09",
-    "Group": 100,
-    "Number": 133,
-    "Title": "Trial: Iron Wheel",
-    "Offer": "A true trial awaits. Only the bold;take on the Iron Wheel in Tarkan.",
-    "Task": "Defeat Iron Wheel in Tarkan, then;return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Iron Wheel."
-  },
-  {
-    "Id": "c001-hunting-23",
+    "Id": "c001-hunting-30",
     "Group": 100,
     "Number": 136,
     "Title": "Hunt: Tantallos",
@@ -460,17 +460,17 @@
     "Summary": "Return to Roland after defeating;Tantallos."
   },
   {
-    "Id": "c001-collection-10",
+    "Id": "c001-collection-08",
     "Group": 100,
     "Number": 139,
-    "Title": "Slay: Beam Knight",
+    "Title": "Slay: Tantallos",
     "Offer": "I need proof of strength. Hunt in;Tarkan and bring me word of your;triumph.",
-    "Task": "Defeat Beam Knight and Zaikan,;then return to Roland.",
+    "Task": "Defeat Tantallos and Beam Knight,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Beam Knight and Zaikan."
+    "Summary": "Return to Roland after defeating;Tantallos and Beam Knight."
   },
   {
-    "Id": "c001-hunting-24",
+    "Id": "c001-hunting-31",
     "Group": 100,
     "Number": 142,
     "Title": "Hunt: Beam Knight",
@@ -480,7 +480,7 @@
     "Summary": "Return to Roland after defeating;Beam Knight."
   },
   {
-    "Id": "c001-challenge-10",
+    "Id": "c001-challenge-05",
     "Group": 100,
     "Number": 145,
     "Title": "Trial: Zaikan",
@@ -490,7 +490,7 @@
     "Summary": "Return to Roland after defeating;Zaikan."
   },
   {
-    "Id": "c001-hunting-25",
+    "Id": "c001-hunting-32",
     "Group": 100,
     "Number": 148,
     "Title": "Hunt: Death Beam Knight",
@@ -510,7 +510,7 @@
     "Summary": "Return to Roland after defeating;Alquamos."
   },
   {
-    "Id": "c001-hunting-26",
+    "Id": "c001-hunting-33",
     "Group": 100,
     "Number": 154,
     "Title": "Hunt: Alquamos",
@@ -520,17 +520,17 @@
     "Summary": "Return to Roland after defeating;Alquamos."
   },
   {
-    "Id": "c001-collection-11",
+    "Id": "c001-hunting-34",
     "Group": 100,
     "Number": 157,
-    "Title": "Slay: Mega Crust",
-    "Offer": "I need proof of strength. Hunt in;Icarus and bring me word of your;triumph.",
-    "Task": "Defeat Mega Crust and Queen;Rainer, then return to Roland.",
+    "Title": "Hunt: Mega Crust",
+    "Offer": "The land needs a hunter. Thin out;the Mega Crust in Icarus for a;fair reward.",
+    "Task": "Defeat Mega Crust in Icarus, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Mega Crust and Queen Rainer."
+    "Summary": "Return to Roland after defeating;Mega Crust."
   },
   {
-    "Id": "c001-hunting-27",
+    "Id": "c001-hunting-35",
     "Group": 100,
     "Number": 160,
     "Title": "Hunt: Queen Rainer",
@@ -540,17 +540,17 @@
     "Summary": "Return to Roland after defeating;Queen Rainer."
   },
   {
-    "Id": "c001-challenge-11",
+    "Id": "c001-hunting-36",
     "Group": 100,
     "Number": 163,
-    "Title": "Trial: Drakan",
-    "Offer": "A true trial awaits. Only the bold;take on the Drakan in Icarus.",
+    "Title": "Hunt: Drakan",
+    "Offer": "The land needs a hunter. Thin out;the Drakan in Icarus for a fair;reward.",
     "Task": "Defeat Drakan in Icarus, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Drakan."
   },
   {
-    "Id": "c001-hunting-28",
+    "Id": "c001-hunting-37",
     "Group": 100,
     "Number": 166,
     "Title": "Hunt: Alpha Crust",
@@ -560,7 +560,7 @@
     "Summary": "Return to Roland after defeating;Alpha Crust."
   },
   {
-    "Id": "c001-collection-12",
+    "Id": "c001-collection-09",
     "Group": 100,
     "Number": 169,
     "Title": "Slay: Alpha Crust",
@@ -570,7 +570,7 @@
     "Summary": "Return to Roland after defeating;Alpha Crust and Phantom Knight."
   },
   {
-    "Id": "c001-hunting-29",
+    "Id": "c001-hunting-38",
     "Group": 100,
     "Number": 172,
     "Title": "Hunt: Phantom Knight",
@@ -580,7 +580,7 @@
     "Summary": "Return to Roland after defeating;Phantom Knight."
   },
   {
-    "Id": "c001-challenge-12",
+    "Id": "c001-challenge-06",
     "Group": 100,
     "Number": 175,
     "Title": "Trial: Great Drakan",
@@ -590,7 +590,7 @@
     "Summary": "Return to Roland after defeating;Great Drakan."
   },
   {
-    "Id": "c001-hunting-30",
+    "Id": "c001-hunting-39",
     "Group": 100,
     "Number": 178,
     "Title": "Hunt: Dark Phoenix",
@@ -610,7 +610,7 @@
     "Summary": "Return to Roland after defeating;Death Tree."
   },
   {
-    "Id": "c001-hunting-31",
+    "Id": "c001-hunting-40",
     "Group": 100,
     "Number": 184,
     "Title": "Hunt: Forest Orc",
@@ -620,17 +620,17 @@
     "Summary": "Return to Roland after defeating;Forest Orc."
   },
   {
-    "Id": "c001-collection-13",
+    "Id": "c001-hunting-41",
     "Group": 100,
     "Number": 187,
-    "Title": "Slay: Death Rider",
-    "Offer": "I need proof of strength. Hunt in;Aida and bring me word of your;triumph.",
-    "Task": "Defeat Death Rider and Blue Golem,;then return to Roland.",
+    "Title": "Hunt: Death Rider",
+    "Offer": "The land needs a hunter. Thin out;the Death Rider in Aida for a fair;reward.",
+    "Task": "Defeat Death Rider in Aida, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Death Rider and Blue Golem."
+    "Summary": "Return to Roland after defeating;Death Rider."
   },
   {
-    "Id": "c001-hunting-32",
+    "Id": "c001-hunting-42",
     "Group": 100,
     "Number": 190,
     "Title": "Hunt: Blue Golem",
@@ -640,27 +640,27 @@
     "Summary": "Return to Roland after defeating;Blue Golem."
   },
   {
-    "Id": "c001-challenge-13",
+    "Id": "c001-hunting-43",
     "Group": 100,
     "Number": 193,
-    "Title": "Trial: Witch Queen",
-    "Offer": "A true trial awaits. Only the bold;take on the Witch Queen in Aida.",
+    "Title": "Hunt: Witch Queen",
+    "Offer": "The land needs a hunter. Thin out;the Witch Queen in Aida for a fair;reward.",
     "Task": "Defeat Witch Queen in Aida, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Witch Queen."
   },
   {
-    "Id": "c001-hunting-33",
+    "Id": "c001-collection-10",
     "Group": 100,
     "Number": 196,
-    "Title": "Hunt: Hell Maine",
-    "Offer": "The land needs a hunter. Thin out;the Hell Maine in Aida for a fair;reward.",
-    "Task": "Defeat Hell Maine in Aida, then;return to Roland.",
+    "Title": "Slay: Hell Maine",
+    "Offer": "I need proof of strength. Hunt in;Aida and bring me word of your;triumph.",
+    "Task": "Defeat Hell Maine and Bloody Death;Rider, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Hell Maine."
+    "Summary": "Return to Roland after defeating;Hell Maine and Bloody Death Rider."
   },
   {
-    "Id": "c001-collection-14",
+    "Id": "c001-collection-11",
     "Group": 100,
     "Number": 199,
     "Title": "Slay: Bloody Death Rider",
@@ -670,7 +670,7 @@
     "Summary": "Return to Roland after defeating;Bloody Death Rider and Bloody;Witch Queen."
   },
   {
-    "Id": "c001-hunting-34",
+    "Id": "c001-hunting-44",
     "Group": 100,
     "Number": 202,
     "Title": "Hunt: Bloody Witch Queen",
@@ -680,7 +680,7 @@
     "Summary": "Return to Roland after defeating;Bloody Witch Queen."
   },
   {
-    "Id": "c001-challenge-14",
+    "Id": "c001-challenge-07",
     "Group": 100,
     "Number": 205,
     "Title": "Trial: Bloody Orc",
@@ -690,7 +690,7 @@
     "Summary": "Return to Roland after defeating;Bloody Orc."
   },
   {
-    "Id": "c001-hunting-35",
+    "Id": "c001-hunting-45",
     "Group": 100,
     "Number": 208,
     "Title": "Hunt: Bloody Golem",
@@ -710,7 +710,7 @@
     "Summary": "Return to Roland after defeating;Splinter Wolf."
   },
   {
-    "Id": "c001-hunting-36",
+    "Id": "c001-hunting-46",
     "Group": 100,
     "Number": 214,
     "Title": "Hunt: Iron Rider",
@@ -720,49 +720,39 @@
     "Summary": "Return to Roland after defeating;Iron Rider."
   },
   {
-    "Id": "c001-collection-15",
+    "Id": "c001-hunting-47",
     "Group": 100,
     "Number": 217,
-    "Title": "Slay: Satyros",
-    "Offer": "I need proof of strength. Hunt in;Kanturu_I and bring me word of;your triumph.",
-    "Task": "Defeat Satyros and Blade Hunter,;then return to Roland.",
+    "Title": "Hunt: Satyros",
+    "Offer": "The land needs a hunter. Thin out;the Satyros in Kanturu_I for a;fair reward.",
+    "Task": "Defeat Satyros in Kanturu_I, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Satyros and Blade Hunter."
+    "Summary": "Return to Roland after defeating;Satyros."
   },
   {
-    "Id": "c001-hunting-37",
+    "Id": "c001-collection-12",
     "Group": 100,
     "Number": 220,
-    "Title": "Hunt: Kentauros",
-    "Offer": "The land needs a hunter. Thin out;the Kentauros in Kanturu_I for a;fair reward.",
-    "Task": "Defeat Kentauros in Kanturu_I,;then return to Roland.",
+    "Title": "Slay: Blade Hunter",
+    "Offer": "I need proof of strength. Hunt in;Kanturu_I and bring me word of;your triumph.",
+    "Task": "Defeat Blade Hunter and Kentauros,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Kentauros."
+    "Summary": "Return to Roland after defeating;Blade Hunter and Kentauros."
   },
   {
-    "Id": "c001-challenge-15",
+    "Id": "c001-collection-13",
     "Group": 100,
     "Number": 223,
-    "Title": "Trial: Gigantis",
-    "Offer": "A true trial awaits. Only the bold;take on the Gigantis in Kanturu_I.",
-    "Task": "Defeat Gigantis in Kanturu_I, then;return to Roland.",
+    "Title": "Slay: Gigantis",
+    "Offer": "I need proof of strength. Hunt in;Kanturu_I and bring me word of;your triumph.",
+    "Task": "Defeat Gigantis and Berserker,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Gigantis."
+    "Summary": "Return to Roland after defeating;Gigantis and Berserker."
   },
   {
-    "Id": "c001-hunting-38",
+    "Id": "c001-collection-14",
     "Group": 100,
     "Number": 226,
-    "Title": "Hunt: Berserker",
-    "Offer": "The land needs a hunter. Thin out;the Berserker in Kanturu_I for a;fair reward.",
-    "Task": "Defeat Berserker in Kanturu_I,;then return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Berserker."
-  },
-  {
-    "Id": "c001-collection-16",
-    "Group": 100,
-    "Number": 229,
     "Title": "Slay: Genocider",
     "Offer": "I need proof of strength. Hunt in;Kanturu_I and bring me word of;your triumph.",
     "Task": "Defeat Genocider and Berserker;Warrior, then return to Roland.",
@@ -770,7 +760,17 @@
     "Summary": "Return to Roland after defeating;Genocider and Berserker Warrior."
   },
   {
-    "Id": "c001-hunting-39",
+    "Id": "c001-collection-15",
+    "Group": 100,
+    "Number": 229,
+    "Title": "Slay: Berserker Warrior",
+    "Offer": "I need proof of strength. Hunt in;Kanturu_I and bring me word of;your triumph.",
+    "Task": "Defeat Berserker Warrior and;Kentauros Warrior, then return to;Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Berserker Warrior and Kentauros;Warrior."
+  },
+  {
+    "Id": "c001-hunting-48",
     "Group": 100,
     "Number": 232,
     "Title": "Hunt: Kentauros Warrior",
@@ -780,7 +780,7 @@
     "Summary": "Return to Roland after defeating;Kentauros Warrior."
   },
   {
-    "Id": "c001-challenge-16",
+    "Id": "c001-challenge-08",
     "Group": 100,
     "Number": 235,
     "Title": "Trial: Gigantis Warrior",
@@ -790,7 +790,7 @@
     "Summary": "Return to Roland after defeating;Gigantis Warrior."
   },
   {
-    "Id": "c001-hunting-40",
+    "Id": "c001-hunting-49",
     "Group": 100,
     "Number": 238,
     "Title": "Hunt: Genocider Warrior",
@@ -810,7 +810,7 @@
     "Summary": "Return to Roland after defeating;Sapi-Unus."
   },
   {
-    "Id": "c001-hunting-41",
+    "Id": "c001-hunting-50",
     "Group": 100,
     "Number": 244,
     "Title": "Hunt: Sapi-Duo",
@@ -820,49 +820,39 @@
     "Summary": "Return to Roland after defeating;Sapi-Duo."
   },
   {
-    "Id": "c001-collection-17",
+    "Id": "c001-hunting-51",
     "Group": 100,
     "Number": 247,
-    "Title": "Slay: Thunder Napin",
-    "Offer": "I need proof of strength. Hunt in;Swamp Of Calmness and bring me;word of your triumph.",
-    "Task": "Defeat Thunder Napin and Shadow;Pawn, then return to Roland.",
+    "Title": "Hunt: Thunder Napin",
+    "Offer": "The land needs a hunter. Thin out;the Thunder Napin in Swamp Of;Calmness for a fair reward.",
+    "Task": "Defeat Thunder Napin in Swamp Of;Calmness, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Thunder Napin and Shadow Pawn."
+    "Summary": "Return to Roland after defeating;Thunder Napin."
   },
   {
-    "Id": "c001-hunting-42",
+    "Id": "c001-collection-16",
     "Group": 100,
     "Number": 250,
-    "Title": "Hunt: Shadow Knight",
-    "Offer": "The land needs a hunter. Thin out;the Shadow Knight in Swamp Of;Calmness for a fair reward.",
-    "Task": "Defeat Shadow Knight in Swamp Of;Calmness, then return to Roland.",
+    "Title": "Slay: Shadow Pawn",
+    "Offer": "I need proof of strength. Hunt in;Swamp Of Calmness and bring me;word of your triumph.",
+    "Task": "Defeat Shadow Pawn and Shadow;Knight, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Shadow Knight."
+    "Summary": "Return to Roland after defeating;Shadow Pawn and Shadow Knight."
   },
   {
-    "Id": "c001-challenge-17",
+    "Id": "c001-collection-17",
     "Group": 100,
     "Number": 253,
-    "Title": "Trial: Sapi-Tres",
-    "Offer": "A true trial awaits. Only the bold;take on the Sapi-Tres in Swamp Of;Calmness.",
-    "Task": "Defeat Sapi-Tres in Swamp Of;Calmness, then return to Roland.",
+    "Title": "Slay: Sapi-Tres",
+    "Offer": "I need proof of strength. Hunt in;Swamp Of Calmness and bring me;word of your triumph.",
+    "Task": "Defeat Sapi-Tres and Shadow Look,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Sapi-Tres."
-  },
-  {
-    "Id": "c001-hunting-43",
-    "Group": 100,
-    "Number": 256,
-    "Title": "Hunt: Shadow Look",
-    "Offer": "The land needs a hunter. Thin out;the Shadow Look in Swamp Of;Calmness for a fair reward.",
-    "Task": "Defeat Shadow Look in Swamp Of;Calmness, then return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Shadow Look."
+    "Summary": "Return to Roland after defeating;Sapi-Tres and Shadow Look."
   },
   {
     "Id": "c001-collection-18",
     "Group": 100,
-    "Number": 259,
+    "Number": 256,
     "Title": "Slay: Ghost Napin",
     "Offer": "I need proof of strength. Hunt in;Swamp Of Calmness and bring me;word of your triumph.",
     "Task": "Defeat Ghost Napin and Blaze;Napin, then return to Roland.",
@@ -870,7 +860,17 @@
     "Summary": "Return to Roland after defeating;Ghost Napin and Blaze Napin."
   },
   {
-    "Id": "c001-hunting-44",
+    "Id": "c001-collection-19",
+    "Group": 100,
+    "Number": 259,
+    "Title": "Slay: Blaze Napin",
+    "Offer": "I need proof of strength. Hunt in;Swamp Of Calmness and bring me;word of your triumph.",
+    "Task": "Defeat Blaze Napin and Sapi Queen,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blaze Napin and Sapi Queen."
+  },
+  {
+    "Id": "c001-hunting-52",
     "Group": 100,
     "Number": 262,
     "Title": "Hunt: Sapi Queen",
@@ -880,7 +880,7 @@
     "Summary": "Return to Roland after defeating;Sapi Queen."
   },
   {
-    "Id": "c001-challenge-18",
+    "Id": "c001-challenge-09",
     "Group": 100,
     "Number": 265,
     "Title": "Trial: Ice Napin",
@@ -910,7 +910,7 @@
     "Summary": "Return to Roland after defeating;Venomous Chain Scorpion."
   },
   {
-    "Id": "c001-hunting-45",
+    "Id": "c001-hunting-53",
     "Group": 100,
     "Number": 274,
     "Title": "Hunt: Venomous Chain Scorpion",
@@ -920,17 +920,17 @@
     "Summary": "Return to Roland after defeating;Venomous Chain Scorpion."
   },
   {
-    "Id": "c001-collection-19",
+    "Id": "c001-hunting-54",
     "Group": 100,
     "Number": 277,
-    "Title": "Slay: Venomous Chain Scorpion",
-    "Offer": "I need proof of strength. Hunt in;Karutan 1 and bring me word of;your triumph.",
-    "Task": "Defeat Venomous Chain Scorpion and;Bone Scorpion, then return to;Roland.",
+    "Title": "Venomous Chain Scorpion II",
+    "Offer": "The land needs a hunter. Thin out;the Venomous Chain Scorpion in;Karutan 1 for a fair reward.",
+    "Task": "Defeat Venomous Chain Scorpion in;Karutan 1, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Venomous Chain Scorpion and Bone;Scorpion."
+    "Summary": "Return to Roland after defeating;Venomous Chain Scorpion."
   },
   {
-    "Id": "c001-hunting-46",
+    "Id": "c001-hunting-55",
     "Group": 100,
     "Number": 280,
     "Title": "Hunt: Bone Scorpion",
@@ -940,17 +940,17 @@
     "Summary": "Return to Roland after defeating;Bone Scorpion."
   },
   {
-    "Id": "c001-challenge-19",
+    "Id": "c001-hunting-56",
     "Group": 100,
     "Number": 283,
-    "Title": "Trial: Bone Scorpion",
-    "Offer": "A true trial awaits. Only the bold;take on the Bone Scorpion in;Karutan 1.",
+    "Title": "Hunt: Bone Scorpion II",
+    "Offer": "The land needs a hunter. Thin out;the Bone Scorpion in Karutan 1 for;a fair reward.",
     "Task": "Defeat Bone Scorpion in Karutan 1,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Bone Scorpion."
   },
   {
-    "Id": "c001-hunting-47",
+    "Id": "c001-hunting-57",
     "Group": 100,
     "Number": 286,
     "Title": "Hunt: Crypta",
@@ -960,19 +960,9 @@
     "Summary": "Return to Roland after defeating;Crypta."
   },
   {
-    "Id": "c001-collection-20",
+    "Id": "c001-hunting-58",
     "Group": 100,
     "Number": 289,
-    "Title": "Slay: Crypta",
-    "Offer": "I need proof of strength. Hunt in;Karutan 1 and bring me word of;your triumph.",
-    "Task": "Defeat Crypta and Crypos, then;return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Crypta and Crypos."
-  },
-  {
-    "Id": "c001-hunting-48",
-    "Group": 100,
-    "Number": 292,
     "Title": "Hunt: Crypta II",
     "Offer": "The land needs a hunter. Thin out;the Crypta in Karutan 1 for a fair;reward.",
     "Task": "Defeat Crypta in Karutan 1, then;return to Roland.",
@@ -980,7 +970,17 @@
     "Summary": "Return to Roland after defeating;Crypta."
   },
   {
-    "Id": "c001-challenge-20",
+    "Id": "c001-hunting-59",
+    "Group": 100,
+    "Number": 292,
+    "Title": "Hunt: Crypta III",
+    "Offer": "The land needs a hunter. Thin out;the Crypta in Karutan 1 for a fair;reward.",
+    "Task": "Defeat Crypta in Karutan 1, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Crypta."
+  },
+  {
+    "Id": "c001-challenge-10",
     "Group": 100,
     "Number": 295,
     "Title": "Trial: Crypos",
@@ -1010,7 +1010,7 @@
     "Summary": "Return to Roland after defeating;Zombie Fighter."
   },
   {
-    "Id": "c001-hunting-49",
+    "Id": "c001-hunting-60",
     "Group": 100,
     "Number": 304,
     "Title": "Hunt: Resurrected Gladiator",
@@ -1020,49 +1020,39 @@
     "Summary": "Return to Roland after defeating;Resurrected Gladiator."
   },
   {
-    "Id": "c001-collection-21",
+    "Id": "c001-hunting-61",
     "Group": 100,
     "Number": 307,
-    "Title": "Slay: Ash Slaughterer",
-    "Offer": "I need proof of strength. Hunt in;Vulcanus and bring me word of your;triumph.",
-    "Task": "Defeat Ash Slaughterer and Blood;Assassin, then return to Roland.",
+    "Title": "Hunt: Ash Slaughterer",
+    "Offer": "The land needs a hunter. Thin out;the Ash Slaughterer in Vulcanus;for a fair reward.",
+    "Task": "Defeat Ash Slaughterer in;Vulcanus, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Ash Slaughterer and Blood;Assassin."
+    "Summary": "Return to Roland after defeating;Ash Slaughterer."
   },
   {
-    "Id": "c001-hunting-50",
+    "Id": "c001-collection-20",
     "Group": 100,
     "Number": 310,
-    "Title": "Hunt: Cruel Blood Assassin",
-    "Offer": "The land needs a hunter. Thin out;the Cruel Blood Assassin in;Vulcanus for a fair reward.",
-    "Task": "Defeat Cruel Blood Assassin in;Vulcanus, then return to Roland.",
+    "Title": "Slay: Blood Assassin",
+    "Offer": "I need proof of strength. Hunt in;Vulcanus and bring me word of your;triumph.",
+    "Task": "Defeat Blood Assassin and Cruel;Blood Assassin, then return to;Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Cruel Blood Assassin."
+    "Summary": "Return to Roland after defeating;Blood Assassin and Cruel Blood;Assassin."
   },
   {
-    "Id": "c001-challenge-21",
+    "Id": "c001-collection-21",
     "Group": 100,
     "Number": 313,
-    "Title": "Trial: Burning Lava Giant",
-    "Offer": "A true trial awaits. Only the bold;take on the Burning Lava Giant in;Vulcanus.",
-    "Task": "Defeat Burning Lava Giant in;Vulcanus, then return to Roland.",
+    "Title": "Slay: Burning Lava Giant",
+    "Offer": "I need proof of strength. Hunt in;Vulcanus and bring me word of your;triumph.",
+    "Task": "Defeat Burning Lava Giant and;Ruthless Lava Giant, then return;to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Burning Lava Giant."
-  },
-  {
-    "Id": "c001-hunting-51",
-    "Group": 100,
-    "Number": 316,
-    "Title": "Hunt: Ruthless Lava Giant",
-    "Offer": "The land needs a hunter. Thin out;the Ruthless Lava Giant in;Vulcanus for a fair reward.",
-    "Task": "Defeat Ruthless Lava Giant in;Vulcanus, then return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Ruthless Lava Giant."
+    "Summary": "Return to Roland after defeating;Burning Lava Giant and Ruthless;Lava Giant."
   },
   {
     "Id": "c001-collection-22",
     "Group": 100,
-    "Number": 319,
+    "Number": 316,
     "Title": "Slay: Resurrected Gladiator",
     "Offer": "I need proof of strength. Hunt in;Vulcanus and bring me word of your;triumph.",
     "Task": "Defeat Resurrected Gladiator and;Ash Slaughterer, then return to;Roland.",
@@ -1070,17 +1060,27 @@
     "Summary": "Return to Roland after defeating;Resurrected Gladiator and Ash;Slaughterer."
   },
   {
-    "Id": "c001-hunting-52",
+    "Id": "c001-collection-23",
+    "Group": 100,
+    "Number": 319,
+    "Title": "Slay: Ash Slaughterer",
+    "Offer": "I need proof of strength. Hunt in;Vulcanus and bring me word of your;triumph.",
+    "Task": "Defeat Ash Slaughterer and Cruel;Blood Assassin, then return to;Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ash Slaughterer and Cruel Blood;Assassin."
+  },
+  {
+    "Id": "c001-hunting-62",
     "Group": 100,
     "Number": 322,
-    "Title": "Hunt: Cruel Blood Assassin II",
+    "Title": "Hunt: Cruel Blood Assassin",
     "Offer": "The land needs a hunter. Thin out;the Cruel Blood Assassin in;Vulcanus for a fair reward.",
     "Task": "Defeat Cruel Blood Assassin in;Vulcanus, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Cruel Blood Assassin."
   },
   {
-    "Id": "c001-challenge-22",
+    "Id": "c001-challenge-11",
     "Group": 100,
     "Number": 325,
     "Title": "Trial: Ruthless Lava Giant",
@@ -1110,7 +1110,7 @@
     "Summary": "Return to Roland after defeating;Orcus."
   },
   {
-    "Id": "c001-hunting-53",
+    "Id": "c001-hunting-63",
     "Group": 100,
     "Number": 334,
     "Title": "Hunt: Orcus",
@@ -1120,17 +1120,17 @@
     "Summary": "Return to Roland after defeating;Orcus."
   },
   {
-    "Id": "c001-collection-23",
+    "Id": "c001-hunting-64",
     "Group": 100,
     "Number": 337,
-    "Title": "Slay: Orcus",
-    "Offer": "I need proof of strength. Hunt in;Karutan 2 and bring me word of;your triumph.",
-    "Task": "Defeat Orcus and Gollock, then;return to Roland.",
+    "Title": "Hunt: Orcus II",
+    "Offer": "The land needs a hunter. Thin out;the Orcus in Karutan 2 for a fair;reward.",
+    "Task": "Defeat Orcus in Karutan 2, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Orcus and Gollock."
+    "Summary": "Return to Roland after defeating;Orcus."
   },
   {
-    "Id": "c001-hunting-54",
+    "Id": "c001-hunting-65",
     "Group": 100,
     "Number": 340,
     "Title": "Hunt: Gollock",
@@ -1140,17 +1140,17 @@
     "Summary": "Return to Roland after defeating;Gollock."
   },
   {
-    "Id": "c001-challenge-23",
+    "Id": "c001-hunting-66",
     "Group": 100,
     "Number": 343,
-    "Title": "Trial: Gollock",
-    "Offer": "A true trial awaits. Only the bold;take on the Gollock in Karutan 2.",
+    "Title": "Hunt: Gollock II",
+    "Offer": "The land needs a hunter. Thin out;the Gollock in Karutan 2 for a;fair reward.",
     "Task": "Defeat Gollock in Karutan 2, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Gollock."
   },
   {
-    "Id": "c001-hunting-55",
+    "Id": "c001-hunting-67",
     "Group": 100,
     "Number": 346,
     "Title": "Hunt: Condra",
@@ -1160,19 +1160,9 @@
     "Summary": "Return to Roland after defeating;Condra."
   },
   {
-    "Id": "c001-collection-24",
+    "Id": "c001-hunting-68",
     "Group": 100,
     "Number": 349,
-    "Title": "Slay: Condra",
-    "Offer": "I need proof of strength. Hunt in;Karutan 2 and bring me word of;your triumph.",
-    "Task": "Defeat Condra and Narcondra, then;return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Condra and Narcondra."
-  },
-  {
-    "Id": "c001-hunting-56",
-    "Group": 100,
-    "Number": 352,
     "Title": "Hunt: Condra II",
     "Offer": "The land needs a hunter. Thin out;the Condra in Karutan 2 for a fair;reward.",
     "Task": "Defeat Condra in Karutan 2, then;return to Roland.",
@@ -1180,7 +1170,17 @@
     "Summary": "Return to Roland after defeating;Condra."
   },
   {
-    "Id": "c001-challenge-24",
+    "Id": "c001-hunting-69",
+    "Group": 100,
+    "Number": 352,
+    "Title": "Hunt: Condra III",
+    "Offer": "The land needs a hunter. Thin out;the Condra in Karutan 2 for a fair;reward.",
+    "Task": "Defeat Condra in Karutan 2, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Condra."
+  },
+  {
+    "Id": "c001-challenge-12",
     "Group": 100,
     "Number": 355,
     "Title": "Trial: Narcondra",
@@ -1210,7 +1210,7 @@
     "Summary": "Return to Roland after defeating;Persona."
   },
   {
-    "Id": "c001-hunting-57",
+    "Id": "c001-hunting-70",
     "Group": 100,
     "Number": 364,
     "Title": "Hunt: Persona",
@@ -1220,19 +1220,9 @@
     "Summary": "Return to Roland after defeating;Persona."
   },
   {
-    "Id": "c001-collection-25",
+    "Id": "c001-hunting-71",
     "Group": 100,
     "Number": 367,
-    "Title": "Slay: Persona",
-    "Offer": "I need proof of strength. Hunt in;Kanturu_III and bring me word of;your triumph.",
-    "Task": "Defeat Persona and Twin Tale, then;return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Persona and Twin Tale."
-  },
-  {
-    "Id": "c001-hunting-58",
-    "Group": 100,
-    "Number": 370,
     "Title": "Hunt: Persona II",
     "Offer": "The land needs a hunter. Thin out;the Persona in Kanturu_III for a;fair reward.",
     "Task": "Defeat Persona in Kanturu_III,;then return to Roland.",
@@ -1240,19 +1230,19 @@
     "Summary": "Return to Roland after defeating;Persona."
   },
   {
-    "Id": "c001-challenge-25",
+    "Id": "c001-hunting-72",
     "Group": 100,
-    "Number": 373,
-    "Title": "Trial: Twin Tale",
-    "Offer": "A true trial awaits. Only the bold;take on the Twin Tale in;Kanturu_III.",
-    "Task": "Defeat Twin Tale in Kanturu_III,;then return to Roland.",
+    "Number": 370,
+    "Title": "Hunt: Persona III",
+    "Offer": "The land needs a hunter. Thin out;the Persona in Kanturu_III for a;fair reward.",
+    "Task": "Defeat Persona in Kanturu_III,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Twin Tale."
+    "Summary": "Return to Roland after defeating;Persona."
   },
   {
-    "Id": "c001-hunting-59",
+    "Id": "c001-hunting-73",
     "Group": 100,
-    "Number": 376,
+    "Number": 373,
     "Title": "Hunt: Twin Tale",
     "Offer": "The land needs a hunter. Thin out;the Twin Tale in Kanturu_III for a;fair reward.",
     "Task": "Defeat Twin Tale in Kanturu_III,;then return to Roland.",
@@ -1260,17 +1250,27 @@
     "Summary": "Return to Roland after defeating;Twin Tale."
   },
   {
-    "Id": "c001-collection-26",
+    "Id": "c001-hunting-74",
     "Group": 100,
-    "Number": 379,
-    "Title": "Slay: Twin Tale",
-    "Offer": "I need proof of strength. Hunt in;Kanturu_III and bring me word of;your triumph.",
-    "Task": "Defeat Twin Tale and Dreadfear,;then return to Roland.",
+    "Number": 376,
+    "Title": "Hunt: Twin Tale II",
+    "Offer": "The land needs a hunter. Thin out;the Twin Tale in Kanturu_III for a;fair reward.",
+    "Task": "Defeat Twin Tale in Kanturu_III,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Twin Tale and Dreadfear."
+    "Summary": "Return to Roland after defeating;Twin Tale."
   },
   {
-    "Id": "c001-hunting-60",
+    "Id": "c001-hunting-75",
+    "Group": 100,
+    "Number": 379,
+    "Title": "Hunt: Twin Tale III",
+    "Offer": "The land needs a hunter. Thin out;the Twin Tale in Kanturu_III for a;fair reward.",
+    "Task": "Defeat Twin Tale in Kanturu_III,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Twin Tale."
+  },
+  {
+    "Id": "c001-hunting-76",
     "Group": 100,
     "Number": 382,
     "Title": "Hunt: Dreadfear",
@@ -1280,7 +1280,7 @@
     "Summary": "Return to Roland after defeating;Dreadfear."
   },
   {
-    "Id": "c001-challenge-26",
+    "Id": "c001-challenge-13",
     "Group": 100,
     "Number": 385,
     "Title": "Trial: Dreadfear",
@@ -1310,29 +1310,19 @@
     "Summary": "Return to Roland after defeating;Ice Walker."
   },
   {
-    "Id": "c001-hunting-61",
+    "Id": "c001-hunting-77",
     "Group": 100,
     "Number": 394,
-    "Title": "Hunt: Ice Walker",
-    "Offer": "The land needs a hunter. Thin out;the Ice Walker in LaCleon for a;fair reward.",
-    "Task": "Defeat Ice Walker in LaCleon, then;return to Roland.",
+    "Title": "Hunt: Giant Mammoth",
+    "Offer": "The land needs a hunter. Thin out;the Giant Mammoth in LaCleon for a;fair reward.",
+    "Task": "Defeat Giant Mammoth in LaCleon,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Ice Walker."
+    "Summary": "Return to Roland after defeating;Giant Mammoth."
   },
   {
-    "Id": "c001-collection-27",
+    "Id": "c001-hunting-78",
     "Group": 100,
     "Number": 397,
-    "Title": "Slay: Giant Mammoth",
-    "Offer": "I need proof of strength. Hunt in;LaCleon and bring me word of your;triumph.",
-    "Task": "Defeat Giant Mammoth and Ice;Giant, then return to Roland.",
-    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;Giant Mammoth and Ice Giant."
-  },
-  {
-    "Id": "c001-hunting-62",
-    "Group": 100,
-    "Number": 400,
     "Title": "Hunt: Ice Giant",
     "Offer": "The land needs a hunter. Thin out;the Ice Giant in LaCleon for a;fair reward.",
     "Task": "Defeat Ice Giant in LaCleon, then;return to Roland.",
@@ -1340,19 +1330,19 @@
     "Summary": "Return to Roland after defeating;Ice Giant."
   },
   {
-    "Id": "c001-challenge-27",
+    "Id": "c001-hunting-79",
     "Group": 100,
-    "Number": 403,
-    "Title": "Trial: Coolutin",
-    "Offer": "A true trial awaits. Only the bold;take on the Coolutin in LaCleon.",
+    "Number": 400,
+    "Title": "Hunt: Coolutin",
+    "Offer": "The land needs a hunter. Thin out;the Coolutin in LaCleon for a fair;reward.",
     "Task": "Defeat Coolutin in LaCleon, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
     "Summary": "Return to Roland after defeating;Coolutin."
   },
   {
-    "Id": "c001-hunting-63",
+    "Id": "c001-hunting-80",
     "Group": 100,
-    "Number": 406,
+    "Number": 403,
     "Title": "Hunt: Iron Knight",
     "Offer": "The land needs a hunter. Thin out;the Iron Knight in LaCleon for a;fair reward.",
     "Task": "Defeat Iron Knight in LaCleon,;then return to Roland.",
@@ -1360,7 +1350,17 @@
     "Summary": "Return to Roland after defeating;Iron Knight."
   },
   {
-    "Id": "c001-collection-28",
+    "Id": "c001-hunting-81",
+    "Group": 100,
+    "Number": 406,
+    "Title": "Hunt: Dark Giant",
+    "Offer": "The land needs a hunter. Thin out;the Dark Giant in LaCleon for a;fair reward.",
+    "Task": "Defeat Dark Giant in LaCleon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Giant."
+  },
+  {
+    "Id": "c001-collection-24",
     "Group": 100,
     "Number": 409,
     "Title": "Slay: Dark Giant",
@@ -1370,7 +1370,7 @@
     "Summary": "Return to Roland after defeating;Dark Giant and Dark Mammoth."
   },
   {
-    "Id": "c001-hunting-64",
+    "Id": "c001-hunting-82",
     "Group": 100,
     "Number": 412,
     "Title": "Hunt: Dark Mammoth",
