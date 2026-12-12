@@ -4,250 +4,250 @@
     "Group": 100,
     "Number": 1,
     "Title": "The First Omen",
-    "Offer": "A shadow wakes in the wilds. Cull;36x Chain Scorpion in Noria so I;can read its trail.",
-    "Task": "Defeat 36x Chain Scorpion in;Noria, then return to Roland.",
+    "Offer": "A shadow wakes in the wilds. Cull;36x Spider in Lorencia so I can;read its trail.",
+    "Task": "Defeat 36x Spider in Lorencia,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;36x Chain Scorpion."
+    "Summary": "Return to Roland after defeating;36x Spider."
   },
   {
     "Id": "c001-story-02",
     "Group": 100,
     "Number": 4,
     "Title": "Ash on the Wind",
-    "Offer": "The shadow leaves ash behind.;Strike down 39x Polluted Butterfly;in Elvenland and bring me the;omens.",
-    "Task": "Defeat 39x Polluted Butterfly in;Elvenland, then return to Roland.",
+    "Offer": "The shadow leaves ash behind.;Strike down 39x Goblin in Noria;and bring me the omens.",
+    "Task": "Defeat 39x Goblin in Noria, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;39x Polluted Butterfly."
+    "Summary": "Return to Roland after defeating;39x Goblin."
   },
   {
     "Id": "c001-story-03",
     "Group": 100,
     "Number": 7,
     "Title": "A Name in Whispers",
-    "Offer": "Rumor names him the Ashen Warlock.;Slay 42x Hideous Rabbit in;Elvenland, his scouts.",
-    "Task": "Defeat 42x Hideous Rabbit in;Elvenland, then return to Roland.",
+    "Offer": "Rumor names him the Ashen Warlock.;Slay 42x Strange Rabbit in;Elvenland, his scouts.",
+    "Task": "Defeat 42x Strange Rabbit in;Elvenland, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;42x Hideous Rabbit."
+    "Summary": "Return to Roland after defeating;42x Strange Rabbit."
   },
   {
     "Id": "c001-story-04",
     "Group": 100,
     "Number": 10,
     "Title": "Broken Wards",
-    "Offer": "His magic cracked our wards.;Defeat 44x Cyclops in Dungeon;before the cracks spread.",
-    "Task": "Defeat 44x Cyclops in Dungeon,;then return to Roland.",
+    "Offer": "His magic cracked our wards.;Defeat 44x Skeleton Warrior in;Dungeon before the cracks spread.",
+    "Task": "Defeat 44x Skeleton Warrior in;Dungeon, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;44x Cyclops."
+    "Summary": "Return to Roland after defeating;44x Skeleton Warrior."
   },
   {
     "Id": "c001-story-05",
     "Group": 100,
     "Number": 13,
     "Title": "The First Herald",
-    "Offer": "A herald carries his banner. Hunt;11x Bahamut in Atlans; the herald;lurks among them.",
-    "Task": "Defeat 11x Bahamut in Atlans, then;return to Roland.",
+    "Offer": "A herald carries his banner. Hunt;11x Gorgon in Dungeon; the herald;lurks among them.",
+    "Task": "Defeat 11x Gorgon in Dungeon, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;11x Bahamut."
+    "Summary": "Return to Roland after defeating;11x Gorgon."
   },
   {
     "Id": "c001-story-06",
     "Group": 100,
     "Number": 16,
     "Title": "Sundered Roads",
-    "Offer": "The trade roads lie in ruin. Clear;49x Valkyrie from Atlans so;caravans may pass.",
-    "Task": "Defeat 49x Valkyrie in Atlans,;then return to Roland.",
+    "Offer": "The trade roads lie in ruin. Clear;49x Worm from Devias so caravans;may pass.",
+    "Task": "Defeat 49x Worm in Devias, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;49x Valkyrie."
+    "Summary": "Return to Roland after defeating;49x Worm."
   },
   {
     "Id": "c001-story-07",
     "Group": 100,
     "Number": 19,
     "Title": "Whispers Below",
-    "Offer": "Whispers rise from the deep. Put;down 52x Gorgon in Dungeon and;silence them.",
-    "Task": "Defeat 52x Gorgon in Dungeon, then;return to Roland.",
+    "Offer": "Whispers rise from the deep. Put;down 52x Bahamut in Atlans and;silence them.",
+    "Task": "Defeat 52x Bahamut in Atlans, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;52x Gorgon."
+    "Summary": "Return to Roland after defeating;52x Bahamut."
   },
   {
     "Id": "c001-story-08",
     "Group": 100,
     "Number": 22,
     "Title": "Embers in the Wastes",
-    "Offer": "Embers burn where he walked.;Extinguish 54x Silver Valkyrie in;Atlans.",
-    "Task": "Defeat 54x Silver Valkyrie in;Atlans, then return to Roland.",
+    "Offer": "Embers burn where he walked.;Extinguish 54x Shadow in Lost;Tower.",
+    "Task": "Defeat 54x Shadow in Lost Tower,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;54x Silver Valkyrie."
+    "Summary": "Return to Roland after defeating;54x Shadow."
   },
   {
     "Id": "c001-story-09",
     "Group": 100,
     "Number": 25,
     "Title": "The Hollow Seal",
-    "Offer": "He seeks an old seal. Cut down 57x;Axe Warrior in Land_of_Trials;guarding the path to it.",
-    "Task": "Defeat 57x Axe Warrior in;Land_of_Trials, then return to;Roland.",
+    "Offer": "He seeks an old seal. Cut down 57x;Death Tree in Aida guarding the;path to it.",
+    "Task": "Defeat 57x Death Tree in Aida,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;57x Axe Warrior."
+    "Summary": "Return to Roland after defeating;57x Death Tree."
   },
   {
     "Id": "c001-story-10",
     "Group": 100,
     "Number": 28,
     "Title": "The Second Herald",
-    "Offer": "A second herald answers his call.;Fell 14x Beam Knight in Tarkan and;learn his plans.",
-    "Task": "Defeat 14x Beam Knight in Tarkan,;then return to Roland.",
+    "Offer": "A second herald answers his call.;Fell 14x Bloody Golem in Aida and;learn his plans.",
+    "Task": "Defeat 14x Bloody Golem in Aida,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;14x Beam Knight."
+    "Summary": "Return to Roland after defeating;14x Bloody Golem."
   },
   {
     "Id": "c001-story-11",
     "Group": 100,
     "Number": 31,
     "Title": "The Rising Horde",
-    "Offer": "His horde is growing. Thin out 62x;Blade Hunter in Kanturu_I before;it marches.",
-    "Task": "Defeat 62x Blade Hunter in;Kanturu_I, then return to Roland.",
+    "Offer": "His horde is growing. Thin out 62x;Alquamos in Icarus before it;marches.",
+    "Task": "Defeat 62x Alquamos in Icarus,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;62x Blade Hunter."
+    "Summary": "Return to Roland after defeating;62x Alquamos."
   },
   {
     "Id": "c001-story-12",
     "Group": 100,
     "Number": 34,
     "Title": "Scorched Gates",
-    "Offer": "The gates of Vulcanus burn. Drive;back 64x Resurrected Gladiator and;let the guard return.",
-    "Task": "Defeat 64x Resurrected Gladiator;in Vulcanus, then return to;Roland.",
+    "Offer": "The gates of Land_of_Trials burn.;Drive back 64x Axe Warrior and let;the guard return.",
+    "Task": "Defeat 64x Axe Warrior in;Land_of_Trials, then return to;Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;64x Resurrected Gladiator."
+    "Summary": "Return to Roland after defeating;64x Axe Warrior."
   },
   {
     "Id": "c001-story-13",
     "Group": 100,
     "Number": 37,
     "Title": "The Cinder Pact",
-    "Offer": "Beasts swore a pact with him.;Break it by slaying 67x Gigantis;in Kanturu_I.",
-    "Task": "Defeat 67x Gigantis in Kanturu_I,;then return to Roland.",
+    "Offer": "Beasts swore a pact with him.;Break it by slaying 67x Splinter;Wolf in Kanturu_I.",
+    "Task": "Defeat 67x Splinter Wolf in;Kanturu_I, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;67x Gigantis."
+    "Summary": "Return to Roland after defeating;67x Splinter Wolf."
   },
   {
     "Id": "c001-story-14",
     "Group": 100,
     "Number": 40,
     "Title": "The Warlock\u0027s Hounds",
-    "Offer": "His hounds hunt the living.;Destroy 69x Fire Golem in;Land_of_Trials and ease the fear.",
-    "Task": "Defeat 69x Fire Golem in;Land_of_Trials, then return to;Roland.",
+    "Offer": "His hounds hunt the living.;Destroy 69x Kentauros Warrior in;Kanturu_I and ease the fear.",
+    "Task": "Defeat 69x Kentauros Warrior in;Kanturu_I, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;69x Fire Golem."
+    "Summary": "Return to Roland after defeating;69x Kentauros Warrior."
   },
   {
     "Id": "c001-story-15",
     "Group": 100,
     "Number": 43,
     "Title": "The Third Herald",
-    "Offer": "The last herald holds a black;flame. Defeat 18x Dark Phoenix in;Icarus and douse it.",
-    "Task": "Defeat 18x Dark Phoenix in Icarus,;then return to Roland.",
+    "Offer": "The last herald holds a black;flame. Defeat 18x Zombie Fighter;in Vulcanus and douse it.",
+    "Task": "Defeat 18x Zombie Fighter in;Vulcanus, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;18x Dark Phoenix."
+    "Summary": "Return to Roland after defeating;18x Zombie Fighter."
   },
   {
     "Id": "c001-story-16",
     "Group": 100,
     "Number": 46,
     "Title": "The Final March",
-    "Offer": "He gathers strength for his last;march. Cut down 74x Crypta in;Karutan 1.",
-    "Task": "Defeat 74x Crypta in Karutan 1,;then return to Roland.",
+    "Offer": "He gathers strength for his last;march. Cut down 74x Ruthless Lava;Giant in Vulcanus.",
+    "Task": "Defeat 74x Ruthless Lava Giant in;Vulcanus, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;74x Crypta."
+    "Summary": "Return to Roland after defeating;74x Ruthless Lava Giant."
   },
   {
     "Id": "c001-story-17",
     "Group": 100,
     "Number": 49,
     "Title": "The Burning Road",
-    "Offer": "A road of fire leads to his;throne. Slay 77x Bloody Golem in;Aida to open the way.",
-    "Task": "Defeat 77x Bloody Golem in Aida,;then return to Roland.",
+    "Offer": "A road of fire leads to his;throne. Slay 77x Sapi-Unus in;Swamp Of Calmness to open the way.",
+    "Task": "Defeat 77x Sapi-Unus in Swamp Of;Calmness, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;77x Bloody Golem."
+    "Summary": "Return to Roland after defeating;77x Sapi-Unus."
   },
   {
     "Id": "c001-story-18",
     "Group": 100,
     "Number": 52,
     "Title": "Eve of Ashes",
-    "Offer": "Dusk before the end. Defeat 79x;Resurrected Gladiator in Vulcanus;;I need the road to his lair clear.",
-    "Task": "Defeat 79x Resurrected Gladiator;in Vulcanus, then return to;Roland.",
+    "Offer": "Dusk before the end. Defeat 79x;Venomous Chain Scorpion in Karutan;1; clear his road.",
+    "Task": "Defeat 79x Venomous Chain Scorpion;in Karutan 1, then return to;Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;79x Resurrected Gladiator."
+    "Summary": "Return to Roland after defeating;79x Venomous Chain Scorpion."
   },
   {
     "Id": "c001-story-19",
     "Group": 100,
     "Number": 55,
     "Title": "The Black Flame",
-    "Offer": "His flame must be starved. Destroy;82x Erohim in Land_of_Trials that;feed it.",
-    "Task": "Defeat 82x Erohim in;Land_of_Trials, then return to;Roland.",
+    "Offer": "His flame must be starved. Destroy;82x Ice Walker in LaCleon that;feed it.",
+    "Task": "Defeat 82x Ice Walker in LaCleon,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;82x Erohim."
+    "Summary": "Return to Roland after defeating;82x Ice Walker."
   },
   {
     "Id": "c001-story-20",
     "Group": 100,
     "Number": 58,
     "Title": "Fall of the Warlock",
-    "Offer": "At last his lair. Strike down 21x;Erohim in Land_of_Trials, his;guard, and end his reign.",
-    "Task": "Defeat 21x Erohim in;Land_of_Trials, then return to;Roland.",
+    "Offer": "At last his lair. Strike down 21x;Dark Iron Knight in LaCleon, his;guard, and end his reign.",
+    "Task": "Defeat 21x Dark Iron Knight in;LaCleon, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;21x Erohim."
+    "Summary": "Return to Roland after defeating;21x Dark Iron Knight."
   },
   {
     "Id": "c001-hunting-01",
     "Group": 101,
     "Number": 1,
-    "Title": "Hunt 1: Bull Fighter",
-    "Offer": "The land needs a hunter. Thin out;36x Bull Fighter in Lorencia for a;fair reward.",
-    "Task": "Defeat 36x Bull Fighter in;Lorencia, then return to Roland.",
+    "Title": "Hunt 1: Spider",
+    "Offer": "The land needs a hunter. Thin out;36x Spider in Lorencia for a fair;reward.",
+    "Task": "Defeat 36x Spider in Lorencia,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;36x Bull Fighter."
+    "Summary": "Return to Roland after defeating;36x Spider."
   },
   {
     "Id": "c001-hunting-02",
     "Group": 101,
     "Number": 4,
-    "Title": "Hunt 2: Giant",
-    "Offer": "The land needs a hunter. Thin out;40x Giant in Lorencia for a fair;reward.",
-    "Task": "Defeat 40x Giant in Lorencia, then;return to Roland.",
+    "Title": "Hunt 2: Strange Rabbit",
+    "Offer": "The land needs a hunter. Thin out;40x Strange Rabbit in Elvenland;for a fair reward.",
+    "Task": "Defeat 40x Strange Rabbit in;Elvenland, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;40x Giant."
+    "Summary": "Return to Roland after defeating;40x Strange Rabbit."
   },
   {
     "Id": "c001-hunting-03",
     "Group": 101,
     "Number": 7,
-    "Title": "Hunt 3: Cyclops",
-    "Offer": "The land needs a hunter. Thin out;44x Cyclops in Dungeon for a fair;reward.",
-    "Task": "Defeat 44x Cyclops in Dungeon,;then return to Roland.",
+    "Title": "Hunt 3: Skeleton Warrior",
+    "Offer": "The land needs a hunter. Thin out;44x Skeleton Warrior in Dungeon;for a fair reward.",
+    "Task": "Defeat 44x Skeleton Warrior in;Dungeon, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;44x Cyclops."
+    "Summary": "Return to Roland after defeating;44x Skeleton Warrior."
   },
   {
     "Id": "c001-hunting-04",
     "Group": 101,
     "Number": 10,
-    "Title": "Hunt 4: Thunder Lich",
-    "Offer": "The land needs a hunter. Thin out;48x Thunder Lich in Dungeon for a;fair reward.",
-    "Task": "Defeat 48x Thunder Lich in;Dungeon, then return to Roland.",
+    "Title": "Hunt 4: Worm",
+    "Offer": "The land needs a hunter. Thin out;48x Worm in Devias for a fair;reward.",
+    "Task": "Defeat 48x Worm in Devias, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;48x Thunder Lich."
+    "Summary": "Return to Roland after defeating;48x Worm."
   },
   {
     "Id": "c001-hunting-05",
     "Group": 101,
     "Number": 13,
-    "Title": "Hunt 5: Gorgon",
-    "Offer": "The land needs a hunter. Thin out;51x Gorgon in Dungeon for a fair;reward.",
-    "Task": "Defeat 51x Gorgon in Dungeon, then;return to Roland.",
+    "Title": "Hunt 5: Bahamut",
+    "Offer": "The land needs a hunter. Thin out;51x Bahamut in Atlans for a fair;reward.",
+    "Task": "Defeat 51x Bahamut in Atlans, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;51x Gorgon."
+    "Summary": "Return to Roland after defeating;51x Bahamut."
   },
   {
     "Id": "c001-hunting-06",
@@ -263,231 +263,231 @@
     "Id": "c001-hunting-07",
     "Group": 101,
     "Number": 19,
-    "Title": "Hunt 7: Splinter Wolf",
-    "Offer": "The land needs a hunter. Thin out;59x Splinter Wolf in Kanturu_I for;a fair reward.",
-    "Task": "Defeat 59x Splinter Wolf in;Kanturu_I, then return to Roland.",
+    "Title": "Hunt 7: Mutant",
+    "Offer": "The land needs a hunter. Thin out;59x Mutant in Tarkan for a fair;reward.",
+    "Task": "Defeat 59x Mutant in Tarkan, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;59x Splinter Wolf."
+    "Summary": "Return to Roland after defeating;59x Mutant."
   },
   {
     "Id": "c001-hunting-08",
     "Group": 101,
     "Number": 22,
-    "Title": "Hunt 8: Zaikan",
-    "Offer": "The land needs a hunter. Thin out;62x Zaikan in Tarkan for a fair;reward.",
-    "Task": "Defeat 62x Zaikan in Tarkan, then;return to Roland.",
+    "Title": "Hunt 8: Alquamos",
+    "Offer": "The land needs a hunter. Thin out;62x Alquamos in Icarus for a fair;reward.",
+    "Task": "Defeat 62x Alquamos in Icarus,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;62x Zaikan."
+    "Summary": "Return to Roland after defeating;62x Alquamos."
   },
   {
     "Id": "c001-hunting-09",
     "Group": 101,
     "Number": 25,
-    "Title": "Hunt 9: Sapi-Duo",
-    "Offer": "The land needs a hunter. Thin out;66x Sapi-Duo in Swamp Of Calmness;for a fair reward.",
-    "Task": "Defeat 66x Sapi-Duo in Swamp Of;Calmness, then return to Roland.",
+    "Title": "Hunt 9: Axe Warrior",
+    "Offer": "The land needs a hunter. Thin out;66x Axe Warrior in Land_of_Trials;for a fair reward.",
+    "Task": "Defeat 66x Axe Warrior in;Land_of_Trials, then return to;Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;66x Sapi-Duo."
+    "Summary": "Return to Roland after defeating;66x Axe Warrior."
   },
   {
     "Id": "c001-hunting-10",
     "Group": 101,
     "Number": 28,
-    "Title": "Hunt 10: Fire Golem",
-    "Offer": "The land needs a hunter. Thin out;70x Fire Golem in Land_of_Trials;for a fair reward.",
-    "Task": "Defeat 70x Fire Golem in;Land_of_Trials, then return to;Roland.",
+    "Title": "Hunt 10: Splinter Wolf",
+    "Offer": "The land needs a hunter. Thin out;70x Splinter Wolf in Kanturu_I for;a fair reward.",
+    "Task": "Defeat 70x Splinter Wolf in;Kanturu_I, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;70x Fire Golem."
+    "Summary": "Return to Roland after defeating;70x Splinter Wolf."
   },
   {
     "Id": "c001-hunting-11",
     "Group": 101,
     "Number": 31,
-    "Title": "Hunt 11: Dark Phoenix",
-    "Offer": "The land needs a hunter. Thin out;73x Dark Phoenix in Icarus for a;fair reward.",
-    "Task": "Defeat 73x Dark Phoenix in Icarus,;then return to Roland.",
+    "Title": "Hunt 11: Zombie Fighter",
+    "Offer": "The land needs a hunter. Thin out;73x Zombie Fighter in Vulcanus for;a fair reward.",
+    "Task": "Defeat 73x Zombie Fighter in;Vulcanus, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;73x Dark Phoenix."
+    "Summary": "Return to Roland after defeating;73x Zombie Fighter."
   },
   {
     "Id": "c001-hunting-12",
     "Group": 101,
     "Number": 34,
-    "Title": "Hunt 12: Bloody Golem",
-    "Offer": "The land needs a hunter. Thin out;77x Bloody Golem in Aida for a;fair reward.",
-    "Task": "Defeat 77x Bloody Golem in Aida,;then return to Roland.",
+    "Title": "Hunt 12: Sapi-Unus",
+    "Offer": "The land needs a hunter. Thin out;77x Sapi-Unus in Swamp Of Calmness;for a fair reward.",
+    "Task": "Defeat 77x Sapi-Unus in Swamp Of;Calmness, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;77x Bloody Golem."
+    "Summary": "Return to Roland after defeating;77x Sapi-Unus."
   },
   {
     "Id": "c001-hunting-13",
     "Group": 101,
     "Number": 37,
-    "Title": "Hunt 13: Cruel Blood Assassin",
-    "Offer": "The land needs a hunter. Thin out;81x Cruel Blood Assassin in;Vulcanus for a fair reward.",
-    "Task": "Defeat 81x Cruel Blood Assassin in;Vulcanus, then return to Roland.",
+    "Title": "Hunt 13: Ice Walker",
+    "Offer": "The land needs a hunter. Thin out;81x Ice Walker in LaCleon for a;fair reward.",
+    "Task": "Defeat 81x Ice Walker in LaCleon,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;81x Cruel Blood Assassin."
+    "Summary": "Return to Roland after defeating;81x Ice Walker."
   },
   {
     "Id": "c001-hunting-14",
     "Group": 101,
     "Number": 40,
-    "Title": "Hunt 14: Shadow Master",
-    "Offer": "The land needs a hunter. Thin out;84x Shadow Master in Swamp Of;Calmness for a fair reward.",
-    "Task": "Defeat 84x Shadow Master in Swamp;Of Calmness, then return to;Roland.",
+    "Title": "Hunt 14: Orcus",
+    "Offer": "The land needs a hunter. Thin out;84x Orcus in Karutan 2 for a fair;reward.",
+    "Task": "Defeat 84x Orcus in Karutan 2,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;84x Shadow Master."
+    "Summary": "Return to Roland after defeating;84x Orcus."
   },
   {
     "Id": "c001-collection-01",
     "Group": 102,
     "Number": 1,
     "Title": "Gatherer 1",
-    "Offer": "I need proof of strength. Hunt in;Lorencia / Elvenland and bring me;word of your triumph.",
-    "Task": "Defeat 18x Elite Bull Fighter and;18x Hideous Rabbit, then return to;Roland.",
+    "Offer": "I need proof of strength. Hunt in;Noria / Elvenland and bring me;word of your triumph.",
+    "Task": "Defeat 18x Goblin and 18x Strange;Rabbit, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;18x Elite Bull Fighter and 18x;Hideous Rabbit."
+    "Summary": "Return to Roland after defeating;18x Goblin and 18x Strange Rabbit."
   },
   {
     "Id": "c001-collection-02",
     "Group": 102,
     "Number": 4,
     "Title": "Gatherer 2",
-    "Offer": "I need proof of strength. Hunt in;Dungeon and bring me word of your;triumph.",
-    "Task": "Defeat 21x Ghost and 22x Thunder;Lich, then return to Roland.",
+    "Offer": "I need proof of strength. Hunt in;Dungeon / Devias and bring me word;of your triumph.",
+    "Task": "Defeat 21x Skeleton Warrior and;22x Worm, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;21x Ghost and 22x Thunder Lich."
+    "Summary": "Return to Roland after defeating;21x Skeleton Warrior and 22x Worm."
   },
   {
     "Id": "c001-collection-03",
     "Group": 102,
     "Number": 7,
     "Title": "Gatherer 3",
-    "Offer": "I need proof of strength. Hunt in;Devias / Atlans and bring me word;of your triumph.",
-    "Task": "Defeat 25x Ice Queen and 25x;Silver Valkyrie, then return to;Roland.",
+    "Offer": "I need proof of strength. Hunt in;Atlans / Lost Tower and bring me;word of your triumph.",
+    "Task": "Defeat 25x Bahamut and 25x Shadow,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;25x Ice Queen and 25x Silver;Valkyrie."
+    "Summary": "Return to Roland after defeating;25x Bahamut and 25x Shadow."
   },
   {
     "Id": "c001-collection-04",
     "Group": 102,
     "Number": 10,
     "Title": "Gatherer 4",
-    "Offer": "I need proof of strength. Hunt in;Icarus / Land_of_Trials and bring;me word of your triumph.",
-    "Task": "Defeat 28x Mega Crust and 29x;Poison Golem, then return to;Roland.",
+    "Offer": "I need proof of strength. Hunt in;Aida / Tarkan and bring me word of;your triumph.",
+    "Task": "Defeat 28x Death Tree and 29x;Mutant, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;28x Mega Crust and 29x Poison;Golem."
+    "Summary": "Return to Roland after defeating;28x Death Tree and 29x Mutant."
   },
   {
     "Id": "c001-collection-05",
     "Group": 102,
     "Number": 13,
     "Title": "Gatherer 5",
-    "Offer": "I need proof of strength. Hunt in;Tarkan / Kanturu_I and bring me;word of your triumph.",
-    "Task": "Defeat 32x Death Beam Knight and;32x Gigantis, then return to;Roland.",
+    "Offer": "I need proof of strength. Hunt in;Icarus / Kanturu_I and bring me;word of your triumph.",
+    "Task": "Defeat 32x Alquamos and 32x;Splinter Wolf, then return to;Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;32x Death Beam Knight and 32x;Gigantis."
+    "Summary": "Return to Roland after defeating;32x Alquamos and 32x Splinter;Wolf."
   },
   {
     "Id": "c001-collection-06",
     "Group": 102,
     "Number": 16,
     "Title": "Gatherer 6",
-    "Offer": "I need proof of strength. Hunt in;LaCleon / Icarus and bring me word;of your triumph.",
-    "Task": "Defeat 35x Ice Walker and 36x Dark;Phoenix, then return to Roland.",
+    "Offer": "I need proof of strength. Hunt in;Kanturu_I / Vulcanus and bring me;word of your triumph.",
+    "Task": "Defeat 35x Splinter Wolf and 36x;Zombie Fighter, then return to;Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;35x Ice Walker and 36x Dark;Phoenix."
+    "Summary": "Return to Roland after defeating;35x Splinter Wolf and 36x Zombie;Fighter."
   },
   {
     "Id": "c001-collection-07",
     "Group": 102,
     "Number": 19,
     "Title": "Gatherer 7",
-    "Offer": "I need proof of strength. Hunt in;Aida / Vulcanus and bring me word;of your triumph.",
-    "Task": "Defeat 39x Bloody Death Rider and;39x Resurrected Gladiator, then;return to Roland.",
+    "Offer": "I need proof of strength. Hunt in;Swamp Of Calmness / Karutan 1 and;bring me word of your triumph.",
+    "Task": "Defeat 39x Sapi-Unus and 39x;Venomous Chain Scorpion, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;39x Bloody Death Rider and 39x;Resurrected Gladiator."
+    "Summary": "Return to Roland after defeating;39x Sapi-Unus and 39x Venomous;Chain Scorpion."
   },
   {
     "Id": "c001-collection-08",
     "Group": 102,
     "Number": 22,
     "Title": "Gatherer 8",
-    "Offer": "I need proof of strength. Hunt in;Kanturu_I / LaCleon and bring me;word of your triumph.",
-    "Task": "Defeat 42x Genocider Warrior and;42x Dark Iron Knight, then return;to Roland.",
+    "Offer": "I need proof of strength. Hunt in;LaCleon / Kanturu_III and bring me;word of your triumph.",
+    "Task": "Defeat 42x Ice Walker and 42x Twin;Tale, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;42x Genocider Warrior and 42x Dark;Iron Knight."
+    "Summary": "Return to Roland after defeating;42x Ice Walker and 42x Twin Tale."
   },
   {
     "Id": "c001-challenge-01",
     "Group": 103,
     "Number": 1,
-    "Title": "Trial 1: Agon",
-    "Offer": "A true trial awaits. Only the bold;take on 54x Agon in Noria.",
-    "Task": "Defeat 54x Agon in Noria, then;return to Roland.",
+    "Title": "Trial 1: Stone Golem",
+    "Offer": "A true trial awaits. Only the bold;take on 54x Stone Golem in Noria.",
+    "Task": "Defeat 54x Stone Golem in Noria,;then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;54x Agon."
+    "Summary": "Return to Roland after defeating;54x Stone Golem."
   },
   {
     "Id": "c001-challenge-02",
     "Group": 103,
     "Number": 4,
-    "Title": "Trial 2: Bahamut",
-    "Offer": "A true trial awaits. Only the bold;take on 66x Bahamut in Atlans.",
-    "Task": "Defeat 66x Bahamut in Atlans, then;return to Roland.",
+    "Title": "Trial 2: Gorgon",
+    "Offer": "A true trial awaits. Only the bold;take on 66x Gorgon in Dungeon.",
+    "Task": "Defeat 66x Gorgon in Dungeon, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;66x Bahamut."
+    "Summary": "Return to Roland after defeating;66x Gorgon."
   },
   {
     "Id": "c001-challenge-03",
     "Group": 103,
     "Number": 7,
-    "Title": "Trial 3: Mutant",
-    "Offer": "A true trial awaits. Only the bold;take on 79x Mutant in Tarkan.",
-    "Task": "Defeat 79x Mutant in Tarkan, then;return to Roland.",
+    "Title": "Trial 3: Hydra",
+    "Offer": "A true trial awaits. Only the bold;take on 79x Hydra in Atlans.",
+    "Task": "Defeat 79x Hydra in Atlans, then;return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;79x Mutant."
+    "Summary": "Return to Roland after defeating;79x Hydra."
   },
   {
     "Id": "c001-challenge-04",
     "Group": 103,
     "Number": 10,
-    "Title": "Trial 4: Blade Hunter",
-    "Offer": "A true trial awaits. Only the bold;take on 90x Blade Hunter in;Kanturu_I.",
-    "Task": "Defeat 90x Blade Hunter in;Kanturu_I, then return to Roland.",
+    "Title": "Trial 4: Death Beam Knight",
+    "Offer": "A true trial awaits. Only the bold;take on 90x Death Beam Knight in;Tarkan.",
+    "Task": "Defeat 90x Death Beam Knight in;Tarkan, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;90x Blade Hunter."
+    "Summary": "Return to Roland after defeating;90x Death Beam Knight."
   },
   {
     "Id": "c001-challenge-05",
     "Group": 103,
     "Number": 13,
-    "Title": "Trial 5: Shadow Knight",
-    "Offer": "A true trial awaits. Only the bold;take on 102x Shadow Knight in;Swamp Of Calmness.",
-    "Task": "Defeat 102x Shadow Knight in Swamp;Of Calmness, then return to;Roland.",
+    "Title": "Trial 5: Berserker Warrior",
+    "Offer": "A true trial awaits. Only the bold;take on 102x Berserker Warrior in;Kanturu_I.",
+    "Task": "Defeat 102x Berserker Warrior in;Kanturu_I, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;102x Shadow Knight."
+    "Summary": "Return to Roland after defeating;102x Berserker Warrior."
   },
   {
     "Id": "c001-challenge-06",
     "Group": 103,
     "Number": 16,
-    "Title": "Trial 6: Bloody Orc",
-    "Offer": "A true trial awaits. Only the bold;take on 114x Bloody Orc in Aida.",
-    "Task": "Defeat 114x Bloody Orc in Aida,;then return to Roland.",
+    "Title": "Trial 6: Ruthless Lava Giant",
+    "Offer": "A true trial awaits. Only the bold;take on 114x Ruthless Lava Giant;in Vulcanus.",
+    "Task": "Defeat 114x Ruthless Lava Giant in;Vulcanus, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;114x Bloody Orc."
+    "Summary": "Return to Roland after defeating;114x Ruthless Lava Giant."
   },
   {
     "Id": "c001-challenge-07",
     "Group": 103,
     "Number": 19,
-    "Title": "Trial 7: Erohim",
-    "Offer": "A true trial awaits. Only the bold;take on 127x Erohim in;Land_of_Trials.",
-    "Task": "Defeat 127x Erohim in;Land_of_Trials, then return to;Roland.",
+    "Title": "Trial 7: Dark Iron Knight",
+    "Offer": "A true trial awaits. Only the bold;take on 127x Dark Iron Knight in;LaCleon.",
+    "Task": "Defeat 127x Dark Iron Knight in;LaCleon, then return to Roland.",
     "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
-    "Summary": "Return to Roland after defeating;127x Erohim."
+    "Summary": "Return to Roland after defeating;127x Dark Iron Knight."
   },
   {
     "Id": "c001-gold-01",
