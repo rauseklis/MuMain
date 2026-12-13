@@ -529,7 +529,7 @@ bool CNewUISystem::LoadMainSceneInterface()
         return false;
 
     m_pNewQuestProgress = new CNewUIQuestProgress;
-    if (m_pNewQuestProgress->Create(m_pNewUIMng, PanelColumnX(1), 0) == false)
+    if (m_pNewQuestProgress->Create(m_pNewUIMng, m_pNewUI3DRenderMng, PanelColumnX(1), 0) == false)
         return false;
 
     m_pNewQuestProgressByEtc = new CNewUIQuestProgressByEtc;

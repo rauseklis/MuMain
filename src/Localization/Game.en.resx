@@ -13202,4 +13202,70 @@
   <data name="Full set options" xml:space="preserve">
     <value>Full set options</value>
   </data>
+  <data name="QuestBoardChapter" xml:space="preserve">
+    <value>The Ashen Warlock - Chapter I</value>
+  </data>
+  <data name="QuestBoardGreetingFirst" xml:space="preserve">
+    <value>The shadow grows, hero.</value>
+  </data>
+  <data name="QuestBoardGreetingSecond" xml:space="preserve">
+    <value>Steel yourself. Choose your hunt.</value>
+  </data>
+  <data name="QuestBoardPage" xml:space="preserve">
+    <value>Page %d of %d</value>
+  </data>
+  <data name="QuestBoardFarewell" xml:space="preserve">
+    <value>Farewell</value>
+  </data>
+  <data name="QuestBoardNothing" xml:space="preserve">
+    <value>No quest awaits you.</value>
+  </data>
+  <data name="QuestBoardStage" xml:space="preserve">
+    <value>Stage %d</value>
+  </data>
+  <data name="QuestBoardDone" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="QuestBoardCount" xml:space="preserve">
+    <value>%d / %d</value>
+  </data>
+  <data name="QuestDetailStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="QuestStatusAvailable" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="QuestStatusOngoing" xml:space="preserve">
+    <value>Ongoing</value>
+  </data>
+  <data name="QuestStatusComplete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="QuestDetailObjective" xml:space="preserve">
+    <value>Objective</value>
+  </data>
+  <data name="QuestDetailRewards" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
+  <data name="QuestRewardZen" xml:space="preserve">
+    <value>Zen</value>
+  </data>
+  <data name="QuestRewardExperience" xml:space="preserve">
+    <value>Experience</value>
+  </data>
+  <data name="QuestRewardStatPoints" xml:space="preserve">
+    <value>Stat points</value>
+  </data>
+  <data name="QuestDetailAccept" xml:space="preserve">
+    <value>Accept quest</value>
+  </data>
+  <data name="QuestDetailClaim" xml:space="preserve">
+    <value>Claim reward</value>
+  </data>
+  <data name="QuestDetailReturn" xml:space="preserve">
+    <value>Return when the hunt is done.</value>
+  </data>
+  <data name="QuestDetailBack" xml:space="preserve">
+    <value>Back</value>
+  </data>
 </root>

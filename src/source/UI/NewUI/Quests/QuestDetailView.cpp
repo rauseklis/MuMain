@@ -1,0 +1,288 @@
+#include "stdafx.h"
+#include "UI/NewUI/Quests/QuestDetailView.h"
+
+#include "Engine/Object/ZzzInfomation.h"
+#include "Engine/Object/ZzzInventory.h"
+#include "GameLogic/Quests/QuestMng.h"
+#include "I18N/All.h"
+#include "UI/NewUI/NewUISystem.h"
+#include "UI/NewUI/Quests/QuestArt.h"
+
+using namespace SEASON3B;
+using namespace UI::Quests;
+using Board::Rect;
+
+namespace
+{
+    constexpr int TitleY = 46;
+    constexpr int DividerY = 56;
+    constexpr int StatusBoxY = 78;
+    constexpr int StoryY = 104;
+    constexpr int StoryLineHeight = 11;
+    constexpr int StoryLines = 4;
+    constexpr int StoryLineLength = 64;
+    constexpr int StoryPixelWidth = 152;
+    constexpr int TableTextLeft = 20;
+    constexpr int TableTextWidth = 150;
+    constexpr int TableTitleY = 6;
+    constexpr int BarHeight = 12;
+    constexpr int BarInset = 4;
+    constexpr int ReturnY = 357;
+    constexpr int ItemSlotSize = 22;
+    constexpr unsigned int BarFill = 0xFF78C832;
+    constexpr unsigned int SlotFill = 0xC0000000;
+
+    DWORD CurrentValue(const SQuestRequest& request)
+    {
+#ifdef ASG_ADD_TIME_LIMIT_QUEST
+        return request.m_dwCurValue;
+#else
+        return request.m_wCurValue;
+#endif
+    }
+
+    // The requests of a quest which this screen knows: the monsters to kill.
+    int ObjectiveCount(const SQuestRequestReward& details)
+    {
+        int count = 0;
+        for (int i = 0; i < details.m_byRequestCount && count < Detail::MaximumObjectives; ++i)
+        {
+            count += details.m_aRequest[i].m_dwType == QUEST_REQUEST_MONSTER ? 1 : 0;
+        }
+
+        return count;
+    }
+
+    bool AreObjectivesMet(const SQuestRequestReward* details)
+    {
+        if (details == nullptr)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < details->m_byRequestCount; ++i)
+        {
+            const SQuestRequest& request = details->m_aRequest[i];
+            if (request.m_dwType == QUEST_REQUEST_MONSTER && CurrentValue(request) < request.m_dwValue)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    void RenderStory(const DetailView::State& state)
+    {
+        const wchar_t* words = g_QuestMng.GetNPCWords(Board::StartOf(state.quest));
+        if (words == nullptr)
+        {
+            return;
+        }
+
+        wchar_t lines[StoryLines][StoryLineLength] = {};
+        g_pRenderText->SetFont(g_hFont);
+        ::DivideStringByPixel(&lines[0][0], StoryLines, StoryLineLength, words, StoryPixelWidth);
+        Art::PlainText();
+        for (int i = 0; i < StoryLines; ++i)
+        {
+            Art::Centered(state.window, StoryY + i * StoryLineHeight, lines[i]);
+        }
+    }
+
+    void RenderStatus(const POINT& window, Detail::Status status)
+    {
+        const wchar_t* label = I18N::Game::QuestDetailStatus;
+        switch (status)
+        {
+        case Detail::Status::Available:
+            Art::ValueBox(window, StatusBoxY, label, I18N::Game::QuestStatusAvailable, Art::PlainText);
+            break;
+        case Detail::Status::Ongoing:
+            Art::ValueBox(window, StatusBoxY, label, I18N::Game::QuestStatusOngoing, Art::GoldText);
+            break;
+        case Detail::Status::Complete:
+            Art::ValueBox(window, StatusBoxY, label, I18N::Game::QuestStatusComplete, Art::GoodText);
+            break;
+        }
+    }
+
+    void RenderHeader(const DetailView::State& state, Detail::Status status)
+    {
+        const wchar_t* title = g_QuestMng.GetSubject(Board::StartOf(state.quest));
+        g_pRenderText->SetFont(g_hFontBold);
+        Art::GoldText();
+        Art::Centered(state.window, TitleY, title != nullptr ? title : L"");
+        Art::Divider(state.window, DividerY);
+        RenderStatus(state.window, status);
+    }
+
+    void RenderTableTitle(const POINT& window, const Rect& table, const wchar_t* title)
+    {
+        Art::Table(window, table);
+        g_pRenderText->SetFont(g_hFontBold);
+        Art::GoldText();
+        g_pRenderText->RenderText(window.x + TableTextLeft, window.y + table.y + TableTitleY, title, TableTextWidth, 0,
+            RT3_SORT_LEFT);
+    }
+
+    // The name and the count, with a bar below them in the black field of the stat box.
+    void RenderObjective(const POINT& window, int y, const SQuestRequest& request)
+    {
+        const DWORD current = std::min<DWORD>(CurrentValue(request), request.m_dwValue);
+        const bool met = current >= request.m_dwValue;
+
+        g_pRenderText->SetFont(g_hFont);
+        Art::PlainText();
+        g_pRenderText->RenderText(window.x + TableTextLeft, window.y + y, ::getMonsterName(request.m_wIndex), 0, 0, RT3_SORT_LEFT);
+
+        wchar_t count[32];
+        ::mu_swprintf(count, L"%lu / %lu", current, request.m_dwValue);
+        g_pRenderText->SetFont(g_hFontBold);
+        met ? Art::GoodText() : Art::PlainText();
+        g_pRenderText->RenderText(window.x + TableTextLeft, window.y + y, count, TableTextWidth, 0, RT3_SORT_RIGHT);
+
+        const Rect field = { TableTextLeft, y + 12, TableTextWidth, BarHeight };
+        Art::BlackField(window, field);
+        if (current > 0 && request.m_dwValue > 0)
+        {
+            const float width = static_cast<float>(field.width - 2 * BarInset) * current / request.m_dwValue;
+            ::RenderColorQuadARGB(static_cast<float>(window.x + field.x + BarInset),
+                static_cast<float>(window.y + field.y + BarInset), width, static_cast<float>(field.height - 2 * BarInset), BarFill);
+            ::EnableAlphaTest();
+        }
+    }
+
+    void RenderObjectives(const DetailView::State& state, const SQuestRequestReward& details, int objectives)
+    {
+        const Rect table = Detail::ObjectivesRect(objectives);
+        RenderTableTitle(state.window, table, I18N::Game::QuestDetailObjective);
+
+        int shown = 0;
+        for (int i = 0; i < details.m_byRequestCount && shown < objectives; ++i)
+        {
+            if (details.m_aRequest[i].m_dwType == QUEST_REQUEST_MONSTER)
+            {
+                RenderObjective(state.window, table.y + Detail::TableHeaderHeight + shown * Detail::ObjectiveHeight,
+                    details.m_aRequest[i]);
+                ++shown;
+            }
+        }
+    }
+
+    const wchar_t* ValueRewardName(DWORD type)
+    {
+        switch (type)
+        {
+        case QUEST_REWARD_ZEN:
+            return I18N::Game::QuestRewardZen;
+        case QUEST_REWARD_EXP:
+            return I18N::Game::QuestRewardExperience;
+        case QUEST_REWARD_LEVELUP_POINTS:
+            return I18N::Game::QuestRewardStatPoints;
+        default:
+            return nullptr;
+        }
+    }
+
+    void RenderValueReward(const POINT& window, int y, const wchar_t* name, DWORD value)
+    {
+        g_pRenderText->SetFont(g_hFont);
+        Art::PlainText();
+        g_pRenderText->RenderText(window.x + TableTextLeft, window.y + y, name, 0, 0, RT3_SORT_LEFT);
+        g_pRenderText->SetFont(g_hFontBold);
+        Art::BrightText();
+        g_pRenderText->RenderText(window.x + TableTextLeft, window.y + y, Detail::Grouped(value).c_str(), TableTextWidth, 0,
+            RT3_SORT_RIGHT);
+        Art::Image(window, CNewUIOptionWindow::IMAGE_OPTION_LINE, { TableTextLeft, y + 12, TableTextWidth, 1 }, 0.f, 0.f, 154.f, 2.f);
+    }
+
+    DetailView::ItemSlot RenderItemReward(const POINT& window, int y, const ITEM* item)
+    {
+        const Rect slot = { TableTextLeft, y + 1, ItemSlotSize, ItemSlotSize };
+        ::RenderColorQuadARGB(static_cast<float>(window.x + slot.x), static_cast<float>(window.y + slot.y),
+            static_cast<float>(slot.width), static_cast<float>(slot.height), SlotFill);
+        ::EnableAlphaTest();
+
+        wchar_t name[128] = {};
+        ::GetItemName(item->Type, item->Level, name);
+        g_pRenderText->SetFont(g_hFontBold);
+        Art::BrightText();
+        g_pRenderText->RenderText(window.x + slot.x + slot.width + 5, window.y + y + 7, name, 0, 0, RT3_SORT_LEFT);
+        return { item, slot };
+    }
+
+    DetailView::ItemSlot RenderRewards(const DetailView::State& state, const SQuestRequestReward& details, int objectives)
+    {
+        int values = 0;
+        const ITEM* item = nullptr;
+        for (int i = 0; i < details.m_byGeneralRewardCount; ++i)
+        {
+            values += ValueRewardName(details.m_aReward[i].m_dwType) != nullptr ? 1 : 0;
+            if (item == nullptr && details.m_aReward[i].m_dwType == QUEST_REWARD_ITEM)
+            {
+                item = details.m_aReward[i].m_pItem;
+            }
+        }
+
+        const Rect table = Detail::RewardsRect(objectives, values, item != nullptr);
+        RenderTableTitle(state.window, table, I18N::Game::QuestDetailRewards);
+
+        int y = table.y + Detail::TableHeaderHeight;
+        for (int i = 0; i < details.m_byGeneralRewardCount; ++i)
+        {
+            if (const wchar_t* name = ValueRewardName(details.m_aReward[i].m_dwType))
+            {
+                RenderValueReward(state.window, y, name, details.m_aReward[i].m_dwValue);
+                y += Detail::RewardHeight;
+            }
+        }
+
+        return item != nullptr ? RenderItemReward(state.window, y, item) : DetailView::ItemSlot{ nullptr, {} };
+    }
+
+    void RenderButtons(const DetailView::State& state, Detail::Status status)
+    {
+        switch (status)
+        {
+        case Detail::Status::Available:
+            Art::BigButton(state.window, Detail::ActionRect(), I18N::Game::QuestDetailAccept, Art::GoldText);
+            break;
+        case Detail::Status::Complete:
+            Art::BigButton(state.window, Detail::ActionRect(), I18N::Game::QuestDetailClaim, Art::GoodText);
+            break;
+        case Detail::Status::Ongoing:
+            g_pRenderText->SetFont(g_hFont);
+            Art::QuietText();
+            Art::Centered(state.window, ReturnY, I18N::Game::QuestDetailReturn);
+            break;
+        }
+
+        Art::MediumButton(state.window, Detail::BackRect(), I18N::Game::QuestDetailBack);
+    }
+}
+
+Detail::Status UI::Quests::DetailView::StatusOf(DWORD quest)
+{
+    return Detail::StatusOf(quest, AreObjectivesMet(g_QuestMng.GetRequestReward(quest)));
+}
+
+UI::Quests::DetailView::ItemSlot UI::Quests::DetailView::Render(const State& state)
+{
+    g_pRenderText->SetBgColor(0);
+    const Detail::Status status = StatusOf(state.quest);
+    RenderHeader(state, status);
+    RenderStory(state);
+
+    // The requirements and rewards may still be on their way.
+    ItemSlot slot = { nullptr, {} };
+    if (const SQuestRequestReward* details = g_QuestMng.GetRequestReward(state.quest))
+    {
+        const int objectives = ObjectiveCount(*details);
+        RenderObjectives(state, *details, objectives);
+        slot = RenderRewards(state, *details, objectives);
+    }
+
+    RenderButtons(state, status);
+    return slot;
+}

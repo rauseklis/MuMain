@@ -173,3 +173,13 @@ mu_add_test(
     NAME exp_hunt_bar_layout_tests
     SOURCES test_exp_hunt_bar_layout.cpp
 )
+
+mu_add_test(
+    NAME quest_board_tests
+    SOURCES test_quest_board.cpp
+)
+
+mu_add_test(
+    NAME quest_detail_tests
+    SOURCES test_quest_detail.cpp
+)

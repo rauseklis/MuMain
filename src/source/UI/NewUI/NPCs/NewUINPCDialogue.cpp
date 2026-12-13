@@ -9,6 +9,7 @@
 #include "Core/Platform/CrtDbg.h"
 #include "Audio/DSPlaySound.h"
 #include "UI/NewUI/NewUISystem.h"
+#include "UI/NewUI/Quests/QuestBoardView.h"
 
 using namespace SEASON3B;
 
@@ -84,8 +85,59 @@ void CNewUINPCDialogue::SetPos(int x, int y)
     m_btnClose.SetPos(x + 13, y + 392);
 }
 
+bool CNewUINPCDialogue::IsQuestBoard() const
+{
+    return m_bQuestListMode && g_QuestMng.GetNPCIndex() == UI::Quests::Board::QuestMasterNpc;
+}
+
+// Returns whether the click was used by the quest board of the Quest Master.
+bool CNewUINPCDialogue::UpdateQuestBoard()
+{
+    namespace Board = UI::Quests::Board;
+    if (!SEASON3B::IsRelease(VK_LBUTTON))
+        return false;
+
+    const auto target = Board::HitTest(m_nBoardPage, m_nQuestCount, MouseX - m_Pos.x, MouseY - m_Pos.y);
+    if (target == Board::Target::None)
+        return false;
+
+    ::PlayBuffer(SOUND_CLICK01);
+    switch (target)
+    {
+    case Board::Target::PreviousPage:
+        --m_nBoardPage;
+        break;
+    case Board::Target::NextPage:
+        ++m_nBoardPage;
+        break;
+    case Board::Target::Farewell:
+        g_pNewUISystem->Hide(SEASON3B::INTERFACE_NPC_DIALOGUE);
+        break;
+    case Board::Target::NextQuest:
+        if (m_bCanClick)
+        {
+            m_nSelSelText = 1;
+            m_bCanClick = false;
+            ProcessSelTextResult();
+        }
+        break;
+    default:
+        break;
+    }
+
+    return true;
+}
+
 bool CNewUINPCDialogue::UpdateMouseEvent()
 {
+    if (IsQuestBoard())
+    {
+        if (g_pNewUISystem->HandleFrameCornerClose(m_Pos, SEASON3B::INTERFACE_NPC_DIALOGUE) || UpdateQuestBoard())
+            return false;
+
+        return !CheckMouseIn(m_Pos.x, m_Pos.y, ND_WIDTH, ND_HEIGHT);
+    }
+
     if (ProcessBtns())
         return false;
 
@@ -229,6 +281,14 @@ bool CNewUINPCDialogue::Render()
     ::EnableAlphaTest();
 
     RenderBackImage();
+    if (IsQuestBoard())
+    {
+        RenderTitle();
+        UI::Quests::BoardView::Render({ m_nBoardPage, m_nQuestCount, m_adwQuestIndex, m_Pos });
+        ::DisableAlphaBlend();
+        return true;
+    }
+
     RenderSelTextBlock();
     RenderText();
     RenderContributePoint();
@@ -258,7 +318,8 @@ void CNewUINPCDialogue::RenderBackImage()
     RenderImage(IMAGE_ND_RIGHT, m_Pos.x + ND_WIDTH - 21, m_Pos.y + 64, 21.f, 320.f);
     RenderImage(IMAGE_ND_BOTTOM, m_Pos.x, m_Pos.y + ND_HEIGHT - 45, float(ND_WIDTH), 45.f);
 
-    RenderImage(IMAGE_ND_LINE, m_Pos.x + 1, m_Pos.y + 181, 188.f, 21.f);
+    if (!IsQuestBoard())
+        RenderImage(IMAGE_ND_LINE, m_Pos.x + 1, m_Pos.y + 181, 188.f, 21.f);
 }
 
 void CNewUINPCDialogue::RenderSelTextBlock()
@@ -285,13 +346,18 @@ void CNewUINPCDialogue::RenderSelTextBlock()
         ND_TEXT_GAP * m_anSelTextLine[m_nSelSelText - 1], SelectionColor);
 }
 
-void CNewUINPCDialogue::RenderText()
+void CNewUINPCDialogue::RenderTitle()
 {
     g_pRenderText->SetFont(g_hFontBold);
     g_pRenderText->SetBgColor(0);
 
     g_pRenderText->SetTextColor(150, 255, 240, 255);
     g_pRenderText->RenderText(m_Pos.x, m_Pos.y + 12, g_QuestMng.GetNPCName(), ND_WIDTH, 0, RT3_SORT_CENTER);
+}
+
+void CNewUINPCDialogue::RenderText()
+{
+    RenderTitle();
 
     g_pRenderText->SetFont(g_hFont);
     g_pRenderText->SetTextColor(255, 230, 210, 255);
@@ -373,6 +439,15 @@ void CNewUINPCDialogue::ProcessOpening()
 {
     m_bQuestListMode = false;
     SetContents(0);
+    if (g_QuestMng.GetNPCIndex() == UI::Quests::Board::QuestMasterNpc)
+    {
+        // The Quest Master has no menu: his quest list opens right away.
+        m_bQuestListMode = true;
+        m_nQuestCount = -1;
+        m_nBoardPage = 0;
+        SocketClient->ToGameServer()->SendAvailableQuestsRequest();
+    }
+
     ::PlayBuffer(SOUND_INTERFACE01);
 }
 
@@ -513,12 +588,12 @@ void CNewUINPCDialogue::SetQuestListText(DWORD* adwSrcQuestIndex, int nIndexCoun
     {
         if (m_nSelTextCount - 1 == i)
         {
-            ::mu_swprintf(szSelText, L"%d. ", i + 1);
+            ::mu_swprintf(szSelText, L"%d. [Q]", i + 1);
             pszSelText = g_QuestMng.GetWords(1007);
         }
         else
         {
-            ::mu_swprintf(szSelText, L"%d. [Q]", i + 1);
+            ::mu_swprintf(szSelText, L"%d. ", i + 1);
             pszSelText = g_QuestMng.GetSubject(m_adwQuestIndex[i]);
         }
 
@@ -556,7 +631,9 @@ void CNewUINPCDialogue::ProcessSelTextResult()
         else
         {
             const DWORD dwSelectedQuest = m_adwQuestIndex[m_nSelSelText - 1];
-            const auto questNumber = static_cast<uint16_t>(LOWORD(dwSelectedQuest));
+            // The quest master's list numbers also carry the state of a quest.
+            const DWORD dwQuest = IsQuestBoard() ? UI::Quests::Board::StartOf(dwSelectedQuest) : dwSelectedQuest;
+            const auto questNumber = static_cast<uint16_t>(LOWORD(dwQuest));
             const auto questGroup = static_cast<uint16_t>(HIWORD(dwSelectedQuest));
             SocketClient->ToGameServer()->SendQuestSelectRequest(questNumber, questGroup, (BYTE)m_nSelSelText);
         }
@@ -611,6 +688,8 @@ void CNewUINPCDialogue::ProcessSelTextResult()
 void CNewUINPCDialogue::ProcessQuestListReceive(DWORD* adwSrcQuestIndex, int nIndexCount)
 {
     m_bQuestListMode = true;
+    m_nQuestCount = std::clamp(nIndexCount, 0, ND_QUEST_INDEX_MAX_COUNT);
+    m_nBoardPage = 0;
     SetCurNPCWords(nIndexCount);
     SetQuestListText(adwSrcQuestIndex, nIndexCount);
     m_bCanClick = true;

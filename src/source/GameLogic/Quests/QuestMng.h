@@ -120,6 +120,8 @@ public:
     const wchar_t* GetPlayerWords(DWORD dwQuestIndex);
     const wchar_t* GetAnswer(DWORD dwQuestIndex, int nAnswer);
     const wchar_t* GetSubject(DWORD dwQuestIndex);
+    // How many quests a quest group has.
+    int GetQuestCount(WORD group) const;
     const wchar_t* GetSummary(DWORD dwQuestIndex);
     bool IsRequestRewardQS(DWORD dwQuestIndex);
     bool GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, DWORD dwQuestIndex);

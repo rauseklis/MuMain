@@ -419,6 +419,15 @@ const wchar_t* CQuestMng::GetSubject(DWORD dwQuestIndex)
     return GetWords(iter->second.m_nSubject);
 }
 
+int CQuestMng::GetQuestCount(WORD group) const
+{
+    // Every quest has one record for its running state, which has the number after the offered one.
+    return static_cast<int>(std::count_if(m_mapQuestProgress.begin(), m_mapQuestProgress.end(), [group](const auto& entry)
+    {
+        return HIWORD(entry.first) == group && LOWORD(entry.first) % 3 == 1;
+    }));
+}
+
 const wchar_t* CQuestMng::GetSummary(DWORD dwQuestIndex)
 {
     QuestProgressMap::const_iterator iter = m_mapQuestProgress.find(dwQuestIndex);

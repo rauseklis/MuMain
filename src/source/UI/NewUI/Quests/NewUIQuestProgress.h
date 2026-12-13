@@ -4,6 +4,7 @@
 #pragma once
 
 #include "UI/NewUI/NewUIBase.h"
+#include "UI/NewUI/Quests/QuestBoard.h"
 #include "UI/NewUI/Dialogs/NewUIMessageBox.h"
 #include "UI/NewUI/Inventory/NewUIMyInventory.h"
 #include "UI/NewUI/Quests/NewUIMyQuestInfoWindow.h"
@@ -16,7 +17,7 @@
 
 namespace SEASON3B
 {
-    class CNewUIQuestProgress : public CNewUIObj
+    class CNewUIQuestProgress : public CNewUIObj, public INewUI3DRenderObj
     {
     public:
         enum IMAGE_LIST
@@ -72,10 +73,19 @@ namespace SEASON3B
 
         bool	m_bCanClick;
 
+        // The screen of the Quest Master's quests, with its item reward drawn as a model.
+        CNewUI3DRenderMng*	m_pNewUI3DRenderMng = nullptr;
+        const ITEM*	m_pRewardItem = nullptr;
+        UI::Quests::Board::Rect	m_rewardSlot = {};
+
+        bool IsQuestMasterQuest() const;
+        void UpdateQuestDetail();
+
     public:
         CNewUIQuestProgress();
         virtual ~CNewUIQuestProgress();
-        bool Create(CNewUIManager* pNewUIMng, int x, int y);
+        bool Create(CNewUIManager* pNewUIMng, CNewUI3DRenderMng* pNewUI3DRenderMng, int x, int y);
+        void Render3D();
         void Release();
         void SetPos(int x, int y);
         bool UpdateMouseEvent();
