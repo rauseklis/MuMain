@@ -180,6 +180,8 @@ namespace
             return I18N::Game::QuestRewardExperience;
         case QUEST_REWARD_LEVELUP_POINTS:
             return I18N::Game::QuestRewardStatPoints;
+        case QUEST_REWARD_LEVELS:
+            return I18N::Game::QuestRewardLevels;
         default:
             return nullptr;
         }
@@ -212,20 +214,21 @@ namespace
         return { item, slot };
     }
 
-    DetailView::ItemSlot RenderRewards(const DetailView::State& state, const SQuestRequestReward& details, int objectives)
+    DetailView::ItemSlots RenderRewards(const DetailView::State& state, const SQuestRequestReward& details, int objectives)
     {
         int values = 0;
-        const ITEM* item = nullptr;
+        int items = 0;
+        const ITEM* rewardItems[Detail::MaximumItemRewards] = {};
         for (int i = 0; i < details.m_byGeneralRewardCount; ++i)
         {
             values += ValueRewardName(details.m_aReward[i].m_dwType) != nullptr ? 1 : 0;
-            if (item == nullptr && details.m_aReward[i].m_dwType == QUEST_REWARD_ITEM)
+            if (items < Detail::MaximumItemRewards && details.m_aReward[i].m_dwType == QUEST_REWARD_ITEM)
             {
-                item = details.m_aReward[i].m_pItem;
+                rewardItems[items++] = details.m_aReward[i].m_pItem;
             }
         }
 
-        const Rect table = Detail::RewardsRect(objectives, values, item != nullptr);
+        const Rect table = Detail::RewardsRect(objectives, values, items);
         RenderTableTitle(state.window, table, I18N::Game::QuestDetailRewards);
 
         int y = table.y + Detail::TableHeaderHeight;
@@ -238,7 +241,17 @@ namespace
             }
         }
 
-        return item != nullptr ? RenderItemReward(state.window, y, item) : DetailView::ItemSlot{ nullptr, {} };
+        DetailView::ItemSlots slots = {};
+        for (int i = 0; i < items; ++i)
+        {
+            if (rewardItems[i] != nullptr)
+            {
+                slots[i] = RenderItemReward(state.window, y, rewardItems[i]);
+                y += Detail::ItemRewardHeight;
+            }
+        }
+
+        return slots;
     }
 
     void RenderButtons(const DetailView::State& state, Detail::Status status)
@@ -267,7 +280,7 @@ Detail::Status UI::Quests::DetailView::StatusOf(DWORD quest)
     return Detail::StatusOf(quest, AreObjectivesMet(g_QuestMng.GetRequestReward(quest)));
 }
 
-UI::Quests::DetailView::ItemSlot UI::Quests::DetailView::Render(const State& state)
+UI::Quests::DetailView::ItemSlots UI::Quests::DetailView::Render(const State& state)
 {
     g_pRenderText->SetBgColor(0);
     const Detail::Status status = StatusOf(state.quest);
@@ -275,14 +288,14 @@ UI::Quests::DetailView::ItemSlot UI::Quests::DetailView::Render(const State& sta
     RenderStory(state);
 
     // The requirements and rewards may still be on their way.
-    ItemSlot slot = { nullptr, {} };
+    ItemSlots slots = {};
     if (const SQuestRequestReward* details = g_QuestMng.GetRequestReward(state.quest))
     {
         const int objectives = ObjectiveCount(*details);
         RenderObjectives(state, *details, objectives);
-        slot = RenderRewards(state, *details, objectives);
+        slots = RenderRewards(state, *details, objectives);
     }
 
     RenderButtons(state, status);
-    return slot;
+    return slots;
 }

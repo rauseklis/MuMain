@@ -5,6 +5,7 @@
 
 #include "UI/NewUI/NewUIBase.h"
 #include "UI/NewUI/Quests/QuestBoard.h"
+#include "UI/NewUI/Quests/QuestDetailView.h"
 #include "UI/NewUI/Dialogs/NewUIMessageBox.h"
 #include "UI/NewUI/Inventory/NewUIMyInventory.h"
 #include "UI/NewUI/Quests/NewUIMyQuestInfoWindow.h"
@@ -73,10 +74,9 @@ namespace SEASON3B
 
         bool	m_bCanClick;
 
-        // The screen of the Quest Master's quests, with its item reward drawn as a model.
+        // The screen of the Quest Master's quests, with its item rewards drawn as models.
         CNewUI3DRenderMng*	m_pNewUI3DRenderMng = nullptr;
-        const ITEM*	m_pRewardItem = nullptr;
-        UI::Quests::Board::Rect	m_rewardSlot = {};
+        UI::Quests::DetailView::ItemSlots	m_rewardItems = {};
 
         bool IsQuestMasterQuest() const;
         void UpdateQuestDetail();

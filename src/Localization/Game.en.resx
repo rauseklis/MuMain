@@ -13203,7 +13203,7 @@
     <value>Full set options</value>
   </data>
   <data name="QuestBoardChapter" xml:space="preserve">
-    <value>The Ashen Warlock - Chapter I</value>
+    <value>The Ashen Warlock</value>
   </data>
   <data name="QuestBoardGreetingFirst" xml:space="preserve">
     <value>The shadow grows, hero.</value>
@@ -13219,9 +13219,6 @@
   </data>
   <data name="QuestBoardNothing" xml:space="preserve">
     <value>No quest awaits you.</value>
-  </data>
-  <data name="QuestBoardStage" xml:space="preserve">
-    <value>Stage %d</value>
   </data>
   <data name="QuestBoardDone" xml:space="preserve">
     <value>Progress</value>
@@ -13255,6 +13252,9 @@
   </data>
   <data name="QuestRewardStatPoints" xml:space="preserve">
     <value>Stat points</value>
+  </data>
+  <data name="QuestRewardLevels" xml:space="preserve">
+    <value>Levels</value>
   </data>
   <data name="QuestDetailAccept" xml:space="preserve">
     <value>Accept quest</value>

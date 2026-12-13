@@ -8,6 +8,7 @@
 namespace UI::Quests::Detail
 {
     inline constexpr int MaximumObjectives = 2;
+    inline constexpr int MaximumItemRewards = 2;
     inline constexpr int ObjectiveHeight = 26;
     inline constexpr int RewardHeight = 15;
     inline constexpr int ItemRewardHeight = 26;
@@ -50,11 +51,11 @@ namespace UI::Quests::Detail
         return { 12, 150, 166, TableHeaderHeight + objectives * ObjectiveHeight + 3 };
     }
 
-    constexpr Board::Rect RewardsRect(int objectives, int values, bool hasItem)
+    constexpr Board::Rect RewardsRect(int objectives, int values, int items)
     {
         const Board::Rect above = ObjectivesRect(objectives);
         return { 12, above.y + above.height + 3, 166,
-            TableHeaderHeight + values * RewardHeight + (hasItem ? ItemRewardHeight : 0) + 5 };
+            TableHeaderHeight + values * RewardHeight + items * ItemRewardHeight + 5 };
     }
 
     inline Target HitTest(Status status, int x, int y)

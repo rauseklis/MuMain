@@ -97,12 +97,18 @@ bool CNewUIQuestProgress::IsQuestMasterQuest() const
 
 void CNewUIQuestProgress::Render3D()
 {
-    if (m_pRewardItem == nullptr || !IsQuestMasterQuest())
+    if (!IsQuestMasterQuest())
         return;
 
-    ::RenderItem3D(static_cast<float>(m_Pos.x + m_rewardSlot.x), static_cast<float>(m_Pos.y + m_rewardSlot.y),
-        static_cast<float>(m_rewardSlot.width), static_cast<float>(m_rewardSlot.height),
-        m_pRewardItem->Type, m_pRewardItem->Level, 0, 0, false);
+    for (const auto& reward : m_rewardItems)
+    {
+        if (reward.item != nullptr)
+        {
+            ::RenderItem3D(static_cast<float>(m_Pos.x + reward.slot.x), static_cast<float>(m_Pos.y + reward.slot.y),
+                static_cast<float>(reward.slot.width), static_cast<float>(reward.slot.height),
+                reward.item->Type, reward.item->Level, 0, 0, false);
+        }
+    }
 }
 
 void CNewUIQuestProgress::UpdateQuestDetail()
@@ -284,9 +290,7 @@ bool CNewUIQuestProgress::Render()
         g_pRenderText->SetTextColor(150, 255, 240, 255);
         g_pRenderText->RenderText(m_Pos.x, m_Pos.y + 12, g_QuestMng.GetNPCName(), QP_WIDTH, 0, RT3_SORT_CENTER);
 
-        const auto slot = UI::Quests::DetailView::Render({ m_dwCurQuestIndex, m_Pos });
-        m_pRewardItem = slot.item;
-        m_rewardSlot = slot.slot;
+        m_rewardItems = UI::Quests::DetailView::Render({ m_dwCurQuestIndex, m_Pos });
         ::DisableAlphaBlend();
         return true;
     }
@@ -432,7 +436,7 @@ void CNewUIQuestProgress::SetContents(DWORD dwQuestIndex)
         return;
 
     m_dwCurQuestIndex = dwQuestIndex;
-    m_pRewardItem = nullptr;
+    m_rewardItems = {};
 
     SetCurNPCWords();
     m_bCanClick = true;

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <array>
 #include <cstdint>
 
 // The layout of the Quest Master's quest list: where things are and what a click hits.
@@ -8,7 +9,9 @@
 namespace UI::Quests::Board
 {
     inline constexpr int QuestMasterNpc = 385;
-    inline constexpr int QuestsPerStage = 10;
+    inline constexpr int QuestsPerBlock = 10;
+    inline constexpr int BonusGroup = 101; // the Kalima boss, which doesn't block the other quests
+    inline constexpr int MaximumScaledResets = 50;
     inline constexpr int RowsPerPage = 9;
 
     // A quest of a chain uses three numbers: offered, running and refused.
@@ -20,6 +23,7 @@ namespace UI::Quests::Board
     {
         None,
         NextQuest,
+        BonusQuest,
         PreviousPage,
         NextPage,
         Farewell,
@@ -38,11 +42,31 @@ namespace UI::Quests::Board
         }
     };
 
+    // Ten quests on one map, offered from one reset to another. The server knows the same blocks in the same order.
+    struct Block
+    {
+        int world;
+        int minimumResets;
+        int maximumResets;
+        bool isKalima;
+    };
+
+    inline constexpr std::array<Block, 23> Blocks = { {
+        { 2, 0, 50, false }, { 1, 0, 50, false }, { 7, 0, 50, false }, { 4, 0, 50, false }, { 24, 0, 0, true },
+        { 8, 0, 0, false }, { 25, 1, 1, true }, { 8, 1, 50, false }, { 26, 2, 2, true }, { 27, 3, 3, true },
+        { 10, 2, 3, false }, { 28, 4, 4, true }, { 10, 4, 50, false }, { 29, 5, 5, true }, { 33, 5, 5, false },
+        { 36, 6, 50, true }, { 33, 6, 50, false }, { 37, 7, 50, false }, { 38, 8, 50, false }, { 80, 9, 50, false },
+        { 56, 10, 50, false }, { 63, 20, 50, false }, { 57, 20, 50, false },
+    } };
+
+    // The progress through the chain of the set of the character's resets; the bonus quests don't count.
     struct Progress
     {
         int done;
-        int stage; // 1-based
-        int doneInStage;
+        int total;
+        int block; // of the next quest
+        int doneInBlock;
+        int inBlock;
     };
 
     constexpr int NumberOf(std::uint32_t questIndex)
@@ -66,11 +90,47 @@ namespace UI::Quests::Board
         return questIndex - static_cast<std::uint32_t>(NumberOf(questIndex) % NumbersPerQuest);
     }
 
-    // The quests are done in order, so all before the next one are done.
-    constexpr Progress ProgressAt(std::uint32_t nextQuest)
+    constexpr bool IsBonus(std::uint32_t questIndex)
     {
-        const int done = NumberOf(nextQuest) / NumbersPerQuest;
-        return { done, done / QuestsPerStage + 1, done % QuestsPerStage };
+        return static_cast<int>(questIndex >> 16) == BonusGroup;
+    }
+
+    constexpr int BlockOf(std::uint32_t questIndex)
+    {
+        return NumberOf(questIndex) / NumbersPerQuest / QuestsPerBlock;
+    }
+
+    constexpr int InBlock(std::uint32_t questIndex)
+    {
+        return NumberOf(questIndex) / NumbersPerQuest % QuestsPerBlock;
+    }
+
+    constexpr int WorldOfBlock(int block)
+    {
+        return block >= 0 && block < static_cast<int>(Blocks.size()) ? Blocks[block].world : -1;
+    }
+
+    // The quests are done in order, so all before the next one are done. The next quest is only a bonus when the
+    // chain is complete.
+    constexpr Progress ProgressAt(std::uint32_t nextQuest, int resets)
+    {
+        const int scaled = std::min(resets, MaximumScaledResets);
+        Progress progress{ 0, 0, BlockOf(nextQuest), 0, 0 };
+        for (int i = 0; i < static_cast<int>(Blocks.size()); ++i)
+        {
+            if (scaled < Blocks[i].minimumResets || scaled > Blocks[i].maximumResets)
+                continue;
+            const int quests = Blocks[i].isKalima ? QuestsPerBlock - 1 : QuestsPerBlock;
+            progress.total += quests;
+            if (i < progress.block)
+                progress.done += quests;
+            if (i == progress.block)
+                progress.inBlock = quests;
+        }
+
+        progress.doneInBlock = IsBonus(nextQuest) ? progress.inBlock : InBlock(nextQuest);
+        progress.done = IsBonus(nextQuest) ? progress.total : progress.done + progress.doneInBlock;
+        return progress;
     }
 
     constexpr int PageCount(int questCount)
@@ -108,8 +168,8 @@ namespace UI::Quests::Board
         return { 41, 388, 108, 26 };
     }
 
-    // Only the first quest of the list can be taken.
-    inline Target HitTest(int page, int questCount, int x, int y)
+    // Only the first quest of the list can be taken, and a bonus quest in the second row.
+    inline Target HitTest(int page, int questCount, std::uint32_t secondQuest, int x, int y)
     {
         if (FarewellRect().Contains(x, y))
             return Target::Farewell;
@@ -119,6 +179,8 @@ namespace UI::Quests::Board
             return Target::NextPage;
         if (page == 0 && questCount > 0 && RowRect(0).Contains(x, y))
             return Target::NextQuest;
+        if (page == 0 && questCount > 1 && IsBonus(secondQuest) && RowRect(1).Contains(x, y))
+            return Target::BonusQuest;
         return Target::None;
     }
 }

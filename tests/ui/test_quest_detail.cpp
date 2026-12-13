@@ -35,8 +35,8 @@ TEST_CASE("an ongoing quest has nothing to press but back")
 
 TEST_CASE("the rewards follow below the objectives and stay above the button")
 {
-    CHECK(Detail::RewardsRect(1, 2, false).y > Detail::ObjectivesRect(1).y + Detail::ObjectivesRect(1).height);
-    const auto full = Detail::RewardsRect(2, 3, true);
+    CHECK(Detail::RewardsRect(1, 2, 0).y > Detail::ObjectivesRect(1).y + Detail::ObjectivesRect(1).height);
+    const auto full = Detail::RewardsRect(2, 3, Detail::MaximumItemRewards);
     CHECK(full.y + full.height <= Detail::ActionRect().y);
 }
 

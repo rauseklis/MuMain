@@ -97,7 +97,8 @@ bool CNewUINPCDialogue::UpdateQuestBoard()
     if (!SEASON3B::IsRelease(VK_LBUTTON))
         return false;
 
-    const auto target = Board::HitTest(m_nBoardPage, m_nQuestCount, MouseX - m_Pos.x, MouseY - m_Pos.y);
+    const DWORD secondQuest = m_nQuestCount > 1 ? m_adwQuestIndex[1] : 0;
+    const auto target = Board::HitTest(m_nBoardPage, m_nQuestCount, secondQuest, MouseX - m_Pos.x, MouseY - m_Pos.y);
     if (target == Board::Target::None)
         return false;
 
@@ -114,9 +115,10 @@ bool CNewUINPCDialogue::UpdateQuestBoard()
         g_pNewUISystem->Hide(SEASON3B::INTERFACE_NPC_DIALOGUE);
         break;
     case Board::Target::NextQuest:
+    case Board::Target::BonusQuest:
         if (m_bCanClick)
         {
-            m_nSelSelText = 1;
+            m_nSelSelText = target == Board::Target::NextQuest ? 1 : 2;
             m_bCanClick = false;
             ProcessSelTextResult();
         }

@@ -11,19 +11,55 @@ namespace
         return (100u << 16) | static_cast<std::uint32_t>(number);
     }
 
-    Target HitCentre(int page, int questCount, const Rect& rect)
+    constexpr std::uint32_t Bonus(int number)
     {
-        return HitTest(page, questCount, rect.x + rect.width / 2, rect.y + rect.height / 2);
+        return (101u << 16) | static_cast<std::uint32_t>(number);
+    }
+
+    Target HitCentre(int page, int questCount, const Rect& rect, std::uint32_t secondQuest = Quest(3))
+    {
+        return HitTest(page, questCount, secondQuest, rect.x + rect.width / 2, rect.y + rect.height / 2);
     }
 }
 
-TEST_CASE("the progress follows from the number of the next quest")
+TEST_CASE("the number of a quest tells its map and its place on it")
 {
-    CHECK(ProgressAt(Quest(0)).done == 0);
-    CHECK(ProgressAt(Quest(1)).done == 0);
-    CHECK(ProgressAt(Quest(42)).done == 14);
-    CHECK(ProgressAt(Quest(42)).stage == 2);
-    CHECK(ProgressAt(Quest(42)).doneInStage == 4);
+    CHECK(BlockOf(Quest(121)) == 4); // the first quest of Kalima 1
+    CHECK(InBlock(Quest(121)) == 0);
+    CHECK(InBlock(Quest(42)) == 4);
+    CHECK(WorldOfBlock(0) == 2);
+    CHECK(WorldOfBlock(22) == 57);
+    CHECK(WorldOfBlock(23) == -1);
+}
+
+TEST_CASE("the progress only counts the maps of the character's resets")
+{
+    CHECK(ProgressAt(Quest(0), 0).done == 0);
+    CHECK(ProgressAt(Quest(0), 0).total == 59);
+    CHECK(ProgressAt(Quest(42), 0).done == 14);
+    CHECK(ProgressAt(Quest(42), 0).doneInBlock == 4);
+    CHECK(ProgressAt(Quest(42), 0).inBlock == 10);
+    // Reset 1 skips Kalima 1 and the weak half of Tarkan: after four maps comes Kalima 2.
+    CHECK(ProgressAt(Quest(180), 1).done == 40);
+    CHECK(ProgressAt(Quest(180), 1).total == 59);
+    CHECK(ProgressAt(Quest(180), 1).inBlock == 9);
+    CHECK(ProgressAt(Quest(210), 1).done == 49);
+    CHECK(ProgressAt(Quest(0), 20).total == 139);
+    CHECK(ProgressAt(Quest(0), 200).total == 139);
+}
+
+TEST_CASE("with only the bonus left the chain is complete")
+{
+    const Progress progress = ProgressAt(Bonus(147), 0);
+    CHECK(progress.done == progress.total);
+    CHECK(progress.doneInBlock == 9);
+}
+
+TEST_CASE("the bonus in the second row can be clicked")
+{
+    CHECK(HitCentre(0, 20, RowRect(1), Bonus(147)) == Target::BonusQuest);
+    CHECK(HitCentre(1, 20, RowRect(1), Bonus(147)) == Target::None);
+    CHECK(HitCentre(0, 1, RowRect(1), Bonus(147)) == Target::None);
 }
 
 TEST_CASE("a quest with its active number is running")
