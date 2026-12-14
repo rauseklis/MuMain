@@ -286,7 +286,7 @@ bool CNewUINPCDialogue::Render()
     if (IsQuestBoard())
     {
         RenderTitle();
-        UI::Quests::BoardView::Render({ m_nBoardPage, m_nQuestCount, m_adwQuestIndex, m_Pos });
+        UI::Quests::BoardView::Render({m_nBoardPage, m_nQuestCount, m_adwQuestIndex, m_Pos});
         ::DisableAlphaBlend();
         return true;
     }

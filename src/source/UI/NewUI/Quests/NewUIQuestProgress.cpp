@@ -105,8 +105,8 @@ void CNewUIQuestProgress::Render3D()
         if (reward.item != nullptr)
         {
             ::RenderItem3D(static_cast<float>(m_Pos.x + reward.slot.x), static_cast<float>(m_Pos.y + reward.slot.y),
-                static_cast<float>(reward.slot.width), static_cast<float>(reward.slot.height),
-                reward.item->Type, reward.item->Level, 0, 0, false);
+                           static_cast<float>(reward.slot.width), static_cast<float>(reward.slot.height),
+                           reward.item->Type, reward.item->Level, 0, 0, false);
         }
     }
 }
@@ -290,7 +290,7 @@ bool CNewUIQuestProgress::Render()
         g_pRenderText->SetTextColor(150, 255, 240, 255);
         g_pRenderText->RenderText(m_Pos.x, m_Pos.y + 12, g_QuestMng.GetNPCName(), QP_WIDTH, 0, RT3_SORT_CENTER);
 
-        m_rewardItems = UI::Quests::DetailView::Render({ m_dwCurQuestIndex, m_Pos });
+        m_rewardItems = UI::Quests::DetailView::Render({m_dwCurQuestIndex, m_Pos});
         ::DisableAlphaBlend();
         return true;
     }

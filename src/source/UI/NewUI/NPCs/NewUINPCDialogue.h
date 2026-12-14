@@ -77,8 +77,8 @@ namespace SEASON3B
         DWORD	m_adwQuestIndex[ND_QUEST_INDEX_MAX_COUNT];
 
         bool	m_bCanClick;
-        int		m_nQuestCount = 0;
-        int		m_nBoardPage = 0;
+        int m_nQuestCount = 0;
+        int m_nBoardPage = 0;
         DWORD	m_dwContributePoint;
 
     public:
