@@ -134,7 +134,7 @@ void RenderRow(const BoardView::State& state, int entry, int row)
     std::wstring title = TitleOf(quest);
     if (isTaken && title.size() > LongestTitleBesideState)
     {
-        title = title.substr(0, LongestTitleBesideState - 2) + L"...";
+        title.replace(LongestTitleBesideState - 2, std::wstring::npos, L"...");
     }
 
     wchar_t text[64];
