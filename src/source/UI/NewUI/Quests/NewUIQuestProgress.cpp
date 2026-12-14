@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include "UI/NewUI/Quests/NewUIQuestProgress.h"
+#include "UI/NewUI/Quests/QuestDetailView.h"
 #include "I18N/All.h"
 
 #include "Audio/DSPlaySound.h"
@@ -28,10 +29,13 @@ CNewUIQuestProgress::~CNewUIQuestProgress()
     Release();
 }
 
-bool CNewUIQuestProgress::Create(CNewUIManager* pNewUIMng, int x, int y)
+bool CNewUIQuestProgress::Create(CNewUIManager* pNewUIMng, CNewUI3DRenderMng* pNewUI3DRenderMng, int x, int y)
 {
-    if (NULL == pNewUIMng)
+    if (NULL == pNewUIMng || NULL == pNewUI3DRenderMng)
         return false;
+
+    m_pNewUI3DRenderMng = pNewUI3DRenderMng;
+    m_pNewUI3DRenderMng->Add3DRenderObj(this, INVENTORY_CAMERA_Z_ORDER);
 
     m_pNewUIMng = pNewUIMng;
     m_pNewUIMng->AddUIObj(SEASON3B::INTERFACE_QUEST_PROGRESS, this);
@@ -65,6 +69,12 @@ void CNewUIQuestProgress::Release()
 {
     UnloadImages();
 
+    if (m_pNewUI3DRenderMng)
+    {
+        m_pNewUI3DRenderMng->Remove3DRenderObj(this);
+        m_pNewUI3DRenderMng = nullptr;
+    }
+
     if (m_pNewUIMng)
     {
         m_pNewUIMng->RemoveUIObj(this);
@@ -80,8 +90,68 @@ void CNewUIQuestProgress::SetPos(int x, int y)
     m_RequestRewardListBox.SetPosition(m_Pos.x + 9, m_Pos.y + 360);
 }
 
+bool CNewUIQuestProgress::IsQuestMasterQuest() const
+{
+    return g_QuestMng.GetNPCIndex() == UI::Quests::Board::QuestMasterNpc;
+}
+
+void CNewUIQuestProgress::Render3D()
+{
+    if (!IsQuestMasterQuest())
+        return;
+
+    for (const auto& reward : m_rewardItems)
+    {
+        if (reward.item != nullptr)
+        {
+            ::RenderItem3D(static_cast<float>(m_Pos.x + reward.slot.x), static_cast<float>(m_Pos.y + reward.slot.y),
+                           static_cast<float>(reward.slot.width), static_cast<float>(reward.slot.height),
+                           reward.item->Type, reward.item->Level, 0, 0, false);
+        }
+    }
+}
+
+void CNewUIQuestProgress::UpdateQuestDetail()
+{
+    namespace Detail = UI::Quests::Detail;
+    if (!SEASON3B::IsRelease(VK_LBUTTON))
+        return;
+
+    const auto status = UI::Quests::DetailView::StatusOf(m_dwCurQuestIndex);
+    const auto target = Detail::HitTest(status, MouseX - m_Pos.x, MouseY - m_Pos.y);
+    if (target == Detail::Target::None)
+        return;
+
+    ::PlayBuffer(SOUND_CLICK01);
+    if (target == Detail::Target::Back)
+    {
+        // Showing the list hides this window without ending the talk with the Quest Master.
+        g_pNewUISystem->Show(SEASON3B::INTERFACE_NPC_DIALOGUE);
+        return;
+    }
+
+    if (!m_bCanClick)
+        return;
+
+    m_bCanClick = false;
+    const auto questNumber = static_cast<uint16_t>(LOWORD(m_dwCurQuestIndex));
+    const auto questGroup = static_cast<uint16_t>(HIWORD(m_dwCurQuestIndex));
+    if (target == Detail::Target::Accept)
+        SocketClient->ToGameServer()->SendQuestProceedRequest(questNumber, questGroup, QuestProceedAction::AcceptQuest);
+    else
+        SocketClient->ToGameServer()->SendQuestCompletionRequest(questNumber, questGroup);
+}
+
 bool CNewUIQuestProgress::UpdateMouseEvent()
 {
+    if (IsQuestMasterQuest())
+    {
+        if (!g_pNewUISystem->HandleFrameCornerClose(m_Pos, SEASON3B::INTERFACE_QUEST_PROGRESS))
+            UpdateQuestDetail();
+
+        return !CheckMouseIn(m_Pos.x, m_Pos.y, QP_WIDTH, QP_HEIGHT);
+    }
+
     if (REQUEST_REWARD_MODE == m_eLowerView)
         m_RequestRewardListBox.DoAction();
 
@@ -213,6 +283,18 @@ bool CNewUIQuestProgress::Render()
     ::EnableAlphaTest();
 
     RenderBackImage();
+    if (IsQuestMasterQuest())
+    {
+        g_pRenderText->SetFont(g_hFontBold);
+        g_pRenderText->SetBgColor(0);
+        g_pRenderText->SetTextColor(150, 255, 240, 255);
+        g_pRenderText->RenderText(m_Pos.x, m_Pos.y + 12, g_QuestMng.GetNPCName(), QP_WIDTH, 0, RT3_SORT_CENTER);
+
+        m_rewardItems = UI::Quests::DetailView::Render({m_dwCurQuestIndex, m_Pos});
+        ::DisableAlphaBlend();
+        return true;
+    }
+
     RenderSelTextBlock();
 
     RenderText();
@@ -243,7 +325,8 @@ void CNewUIQuestProgress::RenderBackImage()
     RenderImage(IMAGE_QP_LEFT, m_Pos.x, m_Pos.y + 64, 21.f, 320.f);
     RenderImage(IMAGE_QP_RIGHT, m_Pos.x + QP_WIDTH - 21, m_Pos.y + 64, 21.f, 320.f);
     RenderImage(IMAGE_QP_BOTTOM, m_Pos.x, m_Pos.y + QP_HEIGHT - 45, float(QP_WIDTH), 45.f);
-    RenderImage(IMAGE_QP_LINE, m_Pos.x + 1, m_Pos.y + 181, 188.f, 21.f);
+    if (!IsQuestMasterQuest())
+        RenderImage(IMAGE_QP_LINE, m_Pos.x + 1, m_Pos.y + 181, 188.f, 21.f);
 }
 
 void CNewUIQuestProgress::RenderSelTextBlock()
@@ -353,6 +436,7 @@ void CNewUIQuestProgress::SetContents(DWORD dwQuestIndex)
         return;
 
     m_dwCurQuestIndex = dwQuestIndex;
+    m_rewardItems = {};
 
     SetCurNPCWords();
     m_bCanClick = true;

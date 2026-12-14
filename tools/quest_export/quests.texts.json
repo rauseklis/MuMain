@@ -1,0 +1,2302 @@
+[
+  {
+    "Id": "b00-01",
+    "Group": 100,
+    "Number": 1,
+    "Title": "Worm",
+    "Offer": "A shadow wakes in the wilds. Cull;the Worm in Devias so I can read;its trail.",
+    "Task": "Defeat Worm in Devias, then return;to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Worm."
+  },
+  {
+    "Id": "b00-02",
+    "Group": 100,
+    "Number": 4,
+    "Title": "Ice Monster",
+    "Offer": "The land needs a hunter. Thin out;the Ice Monster in Devias for a;fair reward.",
+    "Task": "Defeat Ice Monster in Devias, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Monster."
+  },
+  {
+    "Id": "b00-03",
+    "Group": 100,
+    "Number": 7,
+    "Title": "Hommerd",
+    "Offer": "The land needs a hunter. Thin out;the Hommerd in Devias for a fair;reward.",
+    "Task": "Defeat Hommerd in Devias, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hommerd."
+  },
+  {
+    "Id": "b00-04",
+    "Group": 100,
+    "Number": 10,
+    "Title": "Assassin",
+    "Offer": "The land needs a hunter. Thin out;the Assassin in Devias for a fair;reward.",
+    "Task": "Defeat Assassin in Devias, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Assassin."
+  },
+  {
+    "Id": "b00-05",
+    "Group": 100,
+    "Number": 13,
+    "Title": "Yeti",
+    "Offer": "The land needs a hunter. Thin out;the Yeti in Devias for a fair;reward.",
+    "Task": "Defeat Yeti in Devias, then return;to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Yeti."
+  },
+  {
+    "Id": "b00-06",
+    "Group": 100,
+    "Number": 16,
+    "Title": "Yeti II",
+    "Offer": "The land needs a hunter. Thin out;the Yeti in Devias for a fair;reward.",
+    "Task": "Defeat Yeti in Devias, then return;to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Yeti."
+  },
+  {
+    "Id": "b00-07",
+    "Group": 100,
+    "Number": 19,
+    "Title": "Elite Yeti",
+    "Offer": "The land needs a hunter. Thin out;the Elite Yeti in Devias for a;fair reward.",
+    "Task": "Defeat Elite Yeti in Devias, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Elite Yeti."
+  },
+  {
+    "Id": "b00-08",
+    "Group": 100,
+    "Number": 22,
+    "Title": "Elite Yeti II",
+    "Offer": "The land needs a hunter. Thin out;the Elite Yeti in Devias for a;fair reward.",
+    "Task": "Defeat Elite Yeti in Devias, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Elite Yeti."
+  },
+  {
+    "Id": "b00-09",
+    "Group": 100,
+    "Number": 25,
+    "Title": "Ice Queen",
+    "Offer": "The land needs a hunter. Thin out;the Ice Queen in Devias for a fair;reward.",
+    "Task": "Defeat Ice Queen in Devias, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Queen."
+  },
+  {
+    "Id": "b00-10",
+    "Group": 100,
+    "Number": 28,
+    "Title": "Ice Queen II",
+    "Offer": "The shadow leaves ash behind.;Strike down the Ice Queen in;Devias and bring me the omens.",
+    "Task": "Defeat Ice Queen in Devias, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Queen."
+  },
+  {
+    "Id": "b01-01",
+    "Group": 100,
+    "Number": 31,
+    "Title": "Cyclops",
+    "Offer": "Rumor names him the Ashen Warlock.;Slay the Cyclops in Dungeon, his;scouts.",
+    "Task": "Defeat Cyclops in Dungeon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cyclops."
+  },
+  {
+    "Id": "b01-02",
+    "Group": 100,
+    "Number": 34,
+    "Title": "Ghost",
+    "Offer": "The land needs a hunter. Thin out;the Ghost in Dungeon for a fair;reward.",
+    "Task": "Defeat Ghost in Dungeon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ghost."
+  },
+  {
+    "Id": "b01-03",
+    "Group": 100,
+    "Number": 37,
+    "Title": "Skeleton Archer",
+    "Offer": "The land needs a hunter. Thin out;the Skeleton Archer in Dungeon for;a fair reward.",
+    "Task": "Defeat Skeleton Archer in Dungeon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Skeleton Archer."
+  },
+  {
+    "Id": "b01-04",
+    "Group": 100,
+    "Number": 40,
+    "Title": "Hell Hound",
+    "Offer": "The land needs a hunter. Thin out;the Hell Hound in Dungeon for a;fair reward.",
+    "Task": "Defeat Hell Hound in Dungeon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hell Hound."
+  },
+  {
+    "Id": "b01-05",
+    "Group": 100,
+    "Number": 43,
+    "Title": "Hell Spider",
+    "Offer": "The land needs a hunter. Thin out;the Hell Spider in Dungeon for a;fair reward.",
+    "Task": "Defeat Hell Spider in Dungeon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Hell Spider."
+  },
+  {
+    "Id": "b01-06",
+    "Group": 100,
+    "Number": 46,
+    "Title": "Elite Skeleton",
+    "Offer": "The land needs a hunter. Thin out;the Elite Skeleton in Dungeon for;a fair reward.",
+    "Task": "Defeat Elite Skeleton in Dungeon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Elite Skeleton."
+  },
+  {
+    "Id": "b01-07",
+    "Group": 100,
+    "Number": 49,
+    "Title": "Thunder Lich",
+    "Offer": "The land needs a hunter. Thin out;the Thunder Lich in Dungeon for a;fair reward.",
+    "Task": "Defeat Thunder Lich in Dungeon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Thunder Lich."
+  },
+  {
+    "Id": "b01-08",
+    "Group": 100,
+    "Number": 52,
+    "Title": "Poison Bull",
+    "Offer": "The land needs a hunter. Thin out;the Poison Bull in Dungeon for a;fair reward.",
+    "Task": "Defeat Poison Bull in Dungeon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Poison Bull."
+  },
+  {
+    "Id": "b01-09",
+    "Group": 100,
+    "Number": 55,
+    "Title": "Dark Knight",
+    "Offer": "The land needs a hunter. Thin out;the Dark Knight in Dungeon for a;fair reward.",
+    "Task": "Defeat Dark Knight in Dungeon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Knight."
+  },
+  {
+    "Id": "b01-10",
+    "Group": 100,
+    "Number": 58,
+    "Title": "Gorgon",
+    "Offer": "His magic cracked our wards.;Defeat the Gorgon in Dungeon;before the cracks spread.",
+    "Task": "Defeat Gorgon in Dungeon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gorgon."
+  },
+  {
+    "Id": "b02-01",
+    "Group": 100,
+    "Number": 61,
+    "Title": "Bahamut",
+    "Offer": "A herald carries his banner. Hunt;the Bahamut in Atlans; the herald;lurks among them.",
+    "Task": "Defeat Bahamut in Atlans, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bahamut."
+  },
+  {
+    "Id": "b02-02",
+    "Group": 100,
+    "Number": 64,
+    "Title": "Vepar",
+    "Offer": "The land needs a hunter. Thin out;the Vepar in Atlans for a fair;reward.",
+    "Task": "Defeat Vepar in Atlans, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Vepar."
+  },
+  {
+    "Id": "b02-03",
+    "Group": 100,
+    "Number": 67,
+    "Title": "Valkyrie",
+    "Offer": "The land needs a hunter. Thin out;the Valkyrie in Atlans for a fair;reward.",
+    "Task": "Defeat Valkyrie in Atlans, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Valkyrie."
+  },
+  {
+    "Id": "b02-04",
+    "Group": 100,
+    "Number": 70,
+    "Title": "Valkyrie II",
+    "Offer": "The land needs a hunter. Thin out;the Valkyrie in Atlans for a fair;reward.",
+    "Task": "Defeat Valkyrie in Atlans, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Valkyrie."
+  },
+  {
+    "Id": "b02-05",
+    "Group": 100,
+    "Number": 73,
+    "Title": "Great Bahamut",
+    "Offer": "The land needs a hunter. Thin out;the Great Bahamut in Atlans for a;fair reward.",
+    "Task": "Defeat Great Bahamut in Atlans,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Great Bahamut."
+  },
+  {
+    "Id": "b02-06",
+    "Group": 100,
+    "Number": 76,
+    "Title": "Great Bahamut II",
+    "Offer": "The land needs a hunter. Thin out;the Great Bahamut in Atlans for a;fair reward.",
+    "Task": "Defeat Great Bahamut in Atlans,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Great Bahamut."
+  },
+  {
+    "Id": "b02-07",
+    "Group": 100,
+    "Number": 79,
+    "Title": "Silver Valkyrie",
+    "Offer": "The land needs a hunter. Thin out;the Silver Valkyrie in Atlans for;a fair reward.",
+    "Task": "Defeat Silver Valkyrie in Atlans,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Silver Valkyrie."
+  },
+  {
+    "Id": "b02-08",
+    "Group": 100,
+    "Number": 82,
+    "Title": "Silver Valkyrie II",
+    "Offer": "The land needs a hunter. Thin out;the Silver Valkyrie in Atlans for;a fair reward.",
+    "Task": "Defeat Silver Valkyrie in Atlans,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Silver Valkyrie."
+  },
+  {
+    "Id": "b02-09",
+    "Group": 100,
+    "Number": 85,
+    "Title": "Lizard King",
+    "Offer": "The land needs a hunter. Thin out;the Lizard King in Atlans for a;fair reward.",
+    "Task": "Defeat Lizard King in Atlans, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Lizard King."
+  },
+  {
+    "Id": "b02-10",
+    "Group": 100,
+    "Number": 88,
+    "Title": "Lizard King II",
+    "Offer": "The trade roads lie in ruin. Clear;the Lizard King from Atlans so;caravans may pass.",
+    "Task": "Defeat Lizard King in Atlans, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Lizard King."
+  },
+  {
+    "Id": "b03-01",
+    "Group": 100,
+    "Number": 91,
+    "Title": "Shadow",
+    "Offer": "Whispers rise from the deep. Put;down the Shadow in Lost Tower and;silence them.",
+    "Task": "Defeat Shadow in Lost Tower, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Shadow."
+  },
+  {
+    "Id": "b03-02",
+    "Group": 100,
+    "Number": 94,
+    "Title": "Poison Shadow",
+    "Offer": "The land needs a hunter. Thin out;the Poison Shadow in Lost Tower;for a fair reward.",
+    "Task": "Defeat Poison Shadow in Lost;Tower, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Poison Shadow."
+  },
+  {
+    "Id": "b03-03",
+    "Group": 100,
+    "Number": 97,
+    "Title": "Cursed Wizard",
+    "Offer": "The land needs a hunter. Thin out;the Cursed Wizard in Lost Tower;for a fair reward.",
+    "Task": "Defeat Cursed Wizard in Lost;Tower, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cursed Wizard."
+  },
+  {
+    "Id": "b03-04",
+    "Group": 100,
+    "Number": 100,
+    "Title": "Death Cow",
+    "Offer": "The land needs a hunter. Thin out;the Death Cow in Lost Tower for a;fair reward.",
+    "Task": "Defeat Death Cow in Lost Tower,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Cow."
+  },
+  {
+    "Id": "b03-05",
+    "Group": 100,
+    "Number": 103,
+    "Title": "Devil",
+    "Offer": "The land needs a hunter. Thin out;the Devil in Lost Tower for a fair;reward.",
+    "Task": "Defeat Devil in Lost Tower, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Devil."
+  },
+  {
+    "Id": "b03-06",
+    "Group": 100,
+    "Number": 106,
+    "Title": "Devil II",
+    "Offer": "The land needs a hunter. Thin out;the Devil in Lost Tower for a fair;reward.",
+    "Task": "Defeat Devil in Lost Tower, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Devil."
+  },
+  {
+    "Id": "b03-07",
+    "Group": 100,
+    "Number": 109,
+    "Title": "Death Knight",
+    "Offer": "The land needs a hunter. Thin out;the Death Knight in Lost Tower for;a fair reward.",
+    "Task": "Defeat Death Knight in Lost Tower,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Knight."
+  },
+  {
+    "Id": "b03-08",
+    "Group": 100,
+    "Number": 112,
+    "Title": "Death Knight II",
+    "Offer": "The land needs a hunter. Thin out;the Death Knight in Lost Tower for;a fair reward.",
+    "Task": "Defeat Death Knight in Lost Tower,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Knight."
+  },
+  {
+    "Id": "b03-09",
+    "Group": 100,
+    "Number": 115,
+    "Title": "Death Gorgon",
+    "Offer": "The land needs a hunter. Thin out;the Death Gorgon in Lost Tower for;a fair reward.",
+    "Task": "Defeat Death Gorgon in Lost Tower,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Gorgon."
+  },
+  {
+    "Id": "b03-10",
+    "Group": 100,
+    "Number": 118,
+    "Title": "Death Gorgon II",
+    "Offer": "Embers burn where he walked.;Extinguish the Death Gorgon in;Lost Tower.",
+    "Task": "Defeat Death Gorgon in Lost Tower,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Gorgon."
+  },
+  {
+    "Id": "b04-01",
+    "Group": 100,
+    "Number": 121,
+    "Title": "Aegis 1",
+    "Offer": "He seeks an old seal. Cut down the;Aegis 1 in Kalima 1 guarding the;path to it.",
+    "Task": "Defeat Aegis 1 in Kalima 1, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Aegis 1."
+  },
+  {
+    "Id": "b04-02",
+    "Group": 100,
+    "Number": 124,
+    "Title": "Rogue Centurion 1",
+    "Offer": "The land needs a hunter. Thin out;the Rogue Centurion 1 in Kalima 1;for a fair reward.",
+    "Task": "Defeat Rogue Centurion 1 in Kalima;1, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Rogue Centurion 1."
+  },
+  {
+    "Id": "b04-03",
+    "Group": 100,
+    "Number": 127,
+    "Title": "Blood Soldier 1",
+    "Offer": "The land needs a hunter. Thin out;the Blood Soldier 1 in Kalima 1;for a fair reward.",
+    "Task": "Defeat Blood Soldier 1 in Kalima;1, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blood Soldier 1."
+  },
+  {
+    "Id": "b04-04",
+    "Group": 100,
+    "Number": 130,
+    "Title": "Death Angel 1",
+    "Offer": "The land needs a hunter. Thin out;the Death Angel 1 in Kalima 1 for;a fair reward.",
+    "Task": "Defeat Death Angel 1 in Kalima 1,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Angel 1."
+  },
+  {
+    "Id": "b04-05",
+    "Group": 100,
+    "Number": 133,
+    "Title": "Necron 1",
+    "Offer": "The land needs a hunter. Thin out;the Necron 1 in Kalima 1 for a;fair reward.",
+    "Task": "Defeat Necron 1 in Kalima 1, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Necron 1."
+  },
+  {
+    "Id": "b04-06",
+    "Group": 100,
+    "Number": 136,
+    "Title": "Death Centurion 1",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 1 in Kalima 1;for a fair reward.",
+    "Task": "Defeat Death Centurion 1 in Kalima;1, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 1."
+  },
+  {
+    "Id": "b04-07",
+    "Group": 100,
+    "Number": 139,
+    "Title": "Schriker 1",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 1 in Kalima 1 for a;fair reward.",
+    "Task": "Defeat Schriker 1 in Kalima 1,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 1."
+  },
+  {
+    "Id": "b04-08",
+    "Group": 100,
+    "Number": 142,
+    "Title": "Death Centurion 1 II",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 1 in Kalima 1;for a fair reward.",
+    "Task": "Defeat Death Centurion 1 in Kalima;1, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 1."
+  },
+  {
+    "Id": "b04-09",
+    "Group": 100,
+    "Number": 145,
+    "Title": "Schriker 1 II",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 1 in Kalima 1 for a;fair reward.",
+    "Task": "Defeat Schriker 1 in Kalima 1,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 1."
+  },
+  {
+    "Id": "b04-10",
+    "Group": 101,
+    "Number": 148,
+    "Title": "Bonus: Illusion of Kundun 1",
+    "Offer": "A bonus hunt. Illusion of Kundun 1;rules Kalima 1; strike him down if;you dare.",
+    "Task": "Defeat Illusion of Kundun 1 in;Kalima 1, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Illusion of Kundun 1."
+  },
+  {
+    "Id": "b05-01",
+    "Group": 100,
+    "Number": 151,
+    "Title": "Mutant",
+    "Offer": "His horde is growing. Thin out the;Mutant in Tarkan before it;marches.",
+    "Task": "Defeat Mutant in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mutant."
+  },
+  {
+    "Id": "b05-02",
+    "Group": 100,
+    "Number": 154,
+    "Title": "Mutant II",
+    "Offer": "The land needs a hunter. Thin out;the Mutant in Tarkan for a fair;reward.",
+    "Task": "Defeat Mutant in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mutant."
+  },
+  {
+    "Id": "b05-03",
+    "Group": 100,
+    "Number": 157,
+    "Title": "Mutant III",
+    "Offer": "The land needs a hunter. Thin out;the Mutant in Tarkan for a fair;reward.",
+    "Task": "Defeat Mutant in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mutant."
+  },
+  {
+    "Id": "b05-04",
+    "Group": 100,
+    "Number": 160,
+    "Title": "Mutant IV",
+    "Offer": "The land needs a hunter. Thin out;the Mutant in Tarkan for a fair;reward.",
+    "Task": "Defeat Mutant in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mutant."
+  },
+  {
+    "Id": "b05-05",
+    "Group": 100,
+    "Number": 163,
+    "Title": "Bloody Wolf",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Wolf in Tarkan for a;fair reward.",
+    "Task": "Defeat Bloody Wolf in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Wolf."
+  },
+  {
+    "Id": "b05-06",
+    "Group": 100,
+    "Number": 166,
+    "Title": "Bloody Wolf II",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Wolf in Tarkan for a;fair reward.",
+    "Task": "Defeat Bloody Wolf in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Wolf."
+  },
+  {
+    "Id": "b05-07",
+    "Group": 100,
+    "Number": 169,
+    "Title": "Bloody Wolf III",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Wolf in Tarkan for a;fair reward.",
+    "Task": "Defeat Bloody Wolf in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Wolf."
+  },
+  {
+    "Id": "b05-08",
+    "Group": 100,
+    "Number": 172,
+    "Title": "Iron Wheel",
+    "Offer": "The land needs a hunter. Thin out;the Iron Wheel in Tarkan for a;fair reward.",
+    "Task": "Defeat Iron Wheel in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Iron Wheel."
+  },
+  {
+    "Id": "b05-09",
+    "Group": 100,
+    "Number": 175,
+    "Title": "Iron Wheel II",
+    "Offer": "The land needs a hunter. Thin out;the Iron Wheel in Tarkan for a;fair reward.",
+    "Task": "Defeat Iron Wheel in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Iron Wheel."
+  },
+  {
+    "Id": "b05-10",
+    "Group": 100,
+    "Number": 178,
+    "Title": "Iron Wheel III",
+    "Offer": "The gates of Tarkan burn. Drive;back the Iron Wheel and let the;guard return.",
+    "Task": "Defeat Iron Wheel in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Iron Wheel."
+  },
+  {
+    "Id": "b06-01",
+    "Group": 100,
+    "Number": 181,
+    "Title": "Aegis 2",
+    "Offer": "Beasts swore a pact with him.;Break it by slaying the Aegis 2 in;Kalima 2.",
+    "Task": "Defeat Aegis 2 in Kalima 2, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Aegis 2."
+  },
+  {
+    "Id": "b06-02",
+    "Group": 100,
+    "Number": 184,
+    "Title": "Rogue Centurion 2",
+    "Offer": "The land needs a hunter. Thin out;the Rogue Centurion 2 in Kalima 2;for a fair reward.",
+    "Task": "Defeat Rogue Centurion 2 in Kalima;2, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Rogue Centurion 2."
+  },
+  {
+    "Id": "b06-03",
+    "Group": 100,
+    "Number": 187,
+    "Title": "Blood Soldier 2",
+    "Offer": "The land needs a hunter. Thin out;the Blood Soldier 2 in Kalima 2;for a fair reward.",
+    "Task": "Defeat Blood Soldier 2 in Kalima;2, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blood Soldier 2."
+  },
+  {
+    "Id": "b06-04",
+    "Group": 100,
+    "Number": 190,
+    "Title": "Death Angel 2",
+    "Offer": "The land needs a hunter. Thin out;the Death Angel 2 in Kalima 2 for;a fair reward.",
+    "Task": "Defeat Death Angel 2 in Kalima 2,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Angel 2."
+  },
+  {
+    "Id": "b06-05",
+    "Group": 100,
+    "Number": 193,
+    "Title": "Necron 2",
+    "Offer": "The land needs a hunter. Thin out;the Necron 2 in Kalima 2 for a;fair reward.",
+    "Task": "Defeat Necron 2 in Kalima 2, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Necron 2."
+  },
+  {
+    "Id": "b06-06",
+    "Group": 100,
+    "Number": 196,
+    "Title": "Death Centurion 2",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 2 in Kalima 2;for a fair reward.",
+    "Task": "Defeat Death Centurion 2 in Kalima;2, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 2."
+  },
+  {
+    "Id": "b06-07",
+    "Group": 100,
+    "Number": 199,
+    "Title": "Schriker 2",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 2 in Kalima 2 for a;fair reward.",
+    "Task": "Defeat Schriker 2 in Kalima 2,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 2."
+  },
+  {
+    "Id": "b06-08",
+    "Group": 100,
+    "Number": 202,
+    "Title": "Death Centurion 2 II",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 2 in Kalima 2;for a fair reward.",
+    "Task": "Defeat Death Centurion 2 in Kalima;2, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 2."
+  },
+  {
+    "Id": "b06-09",
+    "Group": 100,
+    "Number": 205,
+    "Title": "Schriker 2 II",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 2 in Kalima 2 for a;fair reward.",
+    "Task": "Defeat Schriker 2 in Kalima 2,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 2."
+  },
+  {
+    "Id": "b06-10",
+    "Group": 101,
+    "Number": 208,
+    "Title": "Bonus: Illusion of Kundun 2",
+    "Offer": "A bonus hunt. Illusion of Kundun 2;rules Kalima 2; strike him down if;you dare.",
+    "Task": "Defeat Illusion of Kundun 2 in;Kalima 2, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Illusion of Kundun 2."
+  },
+  {
+    "Id": "b07-01",
+    "Group": 100,
+    "Number": 211,
+    "Title": "Mutant",
+    "Offer": "The last herald holds a black;flame. Defeat the Mutant in Tarkan;and douse it.",
+    "Task": "Defeat Mutant in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mutant."
+  },
+  {
+    "Id": "b07-02",
+    "Group": 100,
+    "Number": 214,
+    "Title": "Mutant II",
+    "Offer": "The land needs a hunter. Thin out;the Mutant in Tarkan for a fair;reward.",
+    "Task": "Defeat Mutant in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mutant."
+  },
+  {
+    "Id": "b07-03",
+    "Group": 100,
+    "Number": 217,
+    "Title": "Bloody Wolf",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Wolf in Tarkan for a;fair reward.",
+    "Task": "Defeat Bloody Wolf in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Wolf."
+  },
+  {
+    "Id": "b07-04",
+    "Group": 100,
+    "Number": 220,
+    "Title": "Bloody Wolf II",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Wolf in Tarkan for a;fair reward.",
+    "Task": "Defeat Bloody Wolf in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Wolf."
+  },
+  {
+    "Id": "b07-05",
+    "Group": 100,
+    "Number": 223,
+    "Title": "Iron Wheel",
+    "Offer": "The land needs a hunter. Thin out;the Iron Wheel in Tarkan for a;fair reward.",
+    "Task": "Defeat Iron Wheel in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Iron Wheel."
+  },
+  {
+    "Id": "b07-06",
+    "Group": 100,
+    "Number": 226,
+    "Title": "Iron Wheel II",
+    "Offer": "The land needs a hunter. Thin out;the Iron Wheel in Tarkan for a;fair reward.",
+    "Task": "Defeat Iron Wheel in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Iron Wheel."
+  },
+  {
+    "Id": "b07-07",
+    "Group": 100,
+    "Number": 229,
+    "Title": "Tantallos",
+    "Offer": "The land needs a hunter. Thin out;the Tantallos in Tarkan for a fair;reward.",
+    "Task": "Defeat Tantallos in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Tantallos."
+  },
+  {
+    "Id": "b07-08",
+    "Group": 100,
+    "Number": 232,
+    "Title": "Tantallos II",
+    "Offer": "The land needs a hunter. Thin out;the Tantallos in Tarkan for a fair;reward.",
+    "Task": "Defeat Tantallos in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Tantallos."
+  },
+  {
+    "Id": "b07-09",
+    "Group": 100,
+    "Number": 235,
+    "Title": "Beam Knight",
+    "Offer": "The land needs a hunter. Thin out;the Beam Knight in Tarkan for a;fair reward.",
+    "Task": "Defeat Beam Knight in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Beam Knight."
+  },
+  {
+    "Id": "b07-10",
+    "Group": 100,
+    "Number": 238,
+    "Title": "Beam Knight II",
+    "Offer": "He gathers strength for his last;march. Cut down the Beam Knight in;Tarkan.",
+    "Task": "Defeat Beam Knight in Tarkan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Beam Knight."
+  },
+  {
+    "Id": "b08-01",
+    "Group": 100,
+    "Number": 241,
+    "Title": "Aegis 3",
+    "Offer": "A road of fire leads to his;throne. Slay the Aegis 3 in Kalima;3 to open the way.",
+    "Task": "Defeat Aegis 3 in Kalima 3, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Aegis 3."
+  },
+  {
+    "Id": "b08-02",
+    "Group": 100,
+    "Number": 244,
+    "Title": "Rogue Centurion 3",
+    "Offer": "The land needs a hunter. Thin out;the Rogue Centurion 3 in Kalima 3;for a fair reward.",
+    "Task": "Defeat Rogue Centurion 3 in Kalima;3, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Rogue Centurion 3."
+  },
+  {
+    "Id": "b08-03",
+    "Group": 100,
+    "Number": 247,
+    "Title": "Blood Soldier 3",
+    "Offer": "The land needs a hunter. Thin out;the Blood Soldier 3 in Kalima 3;for a fair reward.",
+    "Task": "Defeat Blood Soldier 3 in Kalima;3, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blood Soldier 3."
+  },
+  {
+    "Id": "b08-04",
+    "Group": 100,
+    "Number": 250,
+    "Title": "Death Angel 3",
+    "Offer": "The land needs a hunter. Thin out;the Death Angel 3 in Kalima 3 for;a fair reward.",
+    "Task": "Defeat Death Angel 3 in Kalima 3,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Angel 3."
+  },
+  {
+    "Id": "b08-05",
+    "Group": 100,
+    "Number": 253,
+    "Title": "Necron 3",
+    "Offer": "The land needs a hunter. Thin out;the Necron 3 in Kalima 3 for a;fair reward.",
+    "Task": "Defeat Necron 3 in Kalima 3, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Necron 3."
+  },
+  {
+    "Id": "b08-06",
+    "Group": 100,
+    "Number": 256,
+    "Title": "Death Centurion 3",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 3 in Kalima 3;for a fair reward.",
+    "Task": "Defeat Death Centurion 3 in Kalima;3, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 3."
+  },
+  {
+    "Id": "b08-07",
+    "Group": 100,
+    "Number": 259,
+    "Title": "Schriker 3",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 3 in Kalima 3 for a;fair reward.",
+    "Task": "Defeat Schriker 3 in Kalima 3,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 3."
+  },
+  {
+    "Id": "b08-08",
+    "Group": 100,
+    "Number": 262,
+    "Title": "Death Centurion 3 II",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 3 in Kalima 3;for a fair reward.",
+    "Task": "Defeat Death Centurion 3 in Kalima;3, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 3."
+  },
+  {
+    "Id": "b08-09",
+    "Group": 100,
+    "Number": 265,
+    "Title": "Schriker 3 II",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 3 in Kalima 3 for a;fair reward.",
+    "Task": "Defeat Schriker 3 in Kalima 3,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 3."
+  },
+  {
+    "Id": "b08-10",
+    "Group": 101,
+    "Number": 268,
+    "Title": "Bonus: Illusion of Kundun 3",
+    "Offer": "A bonus hunt. Illusion of Kundun 3;rules Kalima 3; strike him down if;you dare.",
+    "Task": "Defeat Illusion of Kundun 3 in;Kalima 3, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Illusion of Kundun 3."
+  },
+  {
+    "Id": "b09-01",
+    "Group": 100,
+    "Number": 271,
+    "Title": "Aegis 4",
+    "Offer": "His flame must be starved. Destroy;the Aegis 4 in Kalima 4 that feed;it.",
+    "Task": "Defeat Aegis 4 in Kalima 4, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Aegis 4."
+  },
+  {
+    "Id": "b09-02",
+    "Group": 100,
+    "Number": 274,
+    "Title": "Rogue Centurion 4",
+    "Offer": "The land needs a hunter. Thin out;the Rogue Centurion 4 in Kalima 4;for a fair reward.",
+    "Task": "Defeat Rogue Centurion 4 in Kalima;4, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Rogue Centurion 4."
+  },
+  {
+    "Id": "b09-03",
+    "Group": 100,
+    "Number": 277,
+    "Title": "Blood Soldier 4",
+    "Offer": "The land needs a hunter. Thin out;the Blood Soldier 4 in Kalima 4;for a fair reward.",
+    "Task": "Defeat Blood Soldier 4 in Kalima;4, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blood Soldier 4."
+  },
+  {
+    "Id": "b09-04",
+    "Group": 100,
+    "Number": 280,
+    "Title": "Death Angel 4",
+    "Offer": "The land needs a hunter. Thin out;the Death Angel 4 in Kalima 4 for;a fair reward.",
+    "Task": "Defeat Death Angel 4 in Kalima 4,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Angel 4."
+  },
+  {
+    "Id": "b09-05",
+    "Group": 100,
+    "Number": 283,
+    "Title": "Necron 4",
+    "Offer": "The land needs a hunter. Thin out;the Necron 4 in Kalima 4 for a;fair reward.",
+    "Task": "Defeat Necron 4 in Kalima 4, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Necron 4."
+  },
+  {
+    "Id": "b09-06",
+    "Group": 100,
+    "Number": 286,
+    "Title": "Death Centurion 4",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 4 in Kalima 4;for a fair reward.",
+    "Task": "Defeat Death Centurion 4 in Kalima;4, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 4."
+  },
+  {
+    "Id": "b09-07",
+    "Group": 100,
+    "Number": 289,
+    "Title": "Schriker 4",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 4 in Kalima 4 for a;fair reward.",
+    "Task": "Defeat Schriker 4 in Kalima 4,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 4."
+  },
+  {
+    "Id": "b09-08",
+    "Group": 100,
+    "Number": 292,
+    "Title": "Death Centurion 4 II",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 4 in Kalima 4;for a fair reward.",
+    "Task": "Defeat Death Centurion 4 in Kalima;4, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 4."
+  },
+  {
+    "Id": "b09-09",
+    "Group": 100,
+    "Number": 295,
+    "Title": "Schriker 4 II",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 4 in Kalima 4 for a;fair reward.",
+    "Task": "Defeat Schriker 4 in Kalima 4,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 4."
+  },
+  {
+    "Id": "b09-10",
+    "Group": 101,
+    "Number": 298,
+    "Title": "Bonus: Illusion of Kundun 4",
+    "Offer": "A bonus hunt. Illusion of Kundun 4;rules Kalima 4; strike him down if;you dare.",
+    "Task": "Defeat Illusion of Kundun 4 in;Kalima 4, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Illusion of Kundun 4."
+  },
+  {
+    "Id": "b10-01",
+    "Group": 100,
+    "Number": 301,
+    "Title": "Alquamos",
+    "Offer": "A shadow wakes in the wilds. Cull;the Alquamos in Icarus so I can;read its trail.",
+    "Task": "Defeat Alquamos in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Alquamos."
+  },
+  {
+    "Id": "b10-02",
+    "Group": 100,
+    "Number": 304,
+    "Title": "Alquamos II",
+    "Offer": "The land needs a hunter. Thin out;the Alquamos in Icarus for a fair;reward.",
+    "Task": "Defeat Alquamos in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Alquamos."
+  },
+  {
+    "Id": "b10-03",
+    "Group": 100,
+    "Number": 307,
+    "Title": "Alquamos III",
+    "Offer": "The land needs a hunter. Thin out;the Alquamos in Icarus for a fair;reward.",
+    "Task": "Defeat Alquamos in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Alquamos."
+  },
+  {
+    "Id": "b10-04",
+    "Group": 100,
+    "Number": 310,
+    "Title": "Mega Crust",
+    "Offer": "The land needs a hunter. Thin out;the Mega Crust in Icarus for a;fair reward.",
+    "Task": "Defeat Mega Crust in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mega Crust."
+  },
+  {
+    "Id": "b10-05",
+    "Group": 100,
+    "Number": 313,
+    "Title": "Mega Crust II",
+    "Offer": "The land needs a hunter. Thin out;the Mega Crust in Icarus for a;fair reward.",
+    "Task": "Defeat Mega Crust in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mega Crust."
+  },
+  {
+    "Id": "b10-06",
+    "Group": 100,
+    "Number": 316,
+    "Title": "Queen Rainer",
+    "Offer": "The land needs a hunter. Thin out;the Queen Rainer in Icarus for a;fair reward.",
+    "Task": "Defeat Queen Rainer in Icarus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Queen Rainer."
+  },
+  {
+    "Id": "b10-07",
+    "Group": 100,
+    "Number": 319,
+    "Title": "Queen Rainer II",
+    "Offer": "The land needs a hunter. Thin out;the Queen Rainer in Icarus for a;fair reward.",
+    "Task": "Defeat Queen Rainer in Icarus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Queen Rainer."
+  },
+  {
+    "Id": "b10-08",
+    "Group": 100,
+    "Number": 322,
+    "Title": "Queen Rainer III",
+    "Offer": "The land needs a hunter. Thin out;the Queen Rainer in Icarus for a;fair reward.",
+    "Task": "Defeat Queen Rainer in Icarus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Queen Rainer."
+  },
+  {
+    "Id": "b10-09",
+    "Group": 100,
+    "Number": 325,
+    "Title": "Drakan",
+    "Offer": "The land needs a hunter. Thin out;the Drakan in Icarus for a fair;reward.",
+    "Task": "Defeat Drakan in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Drakan."
+  },
+  {
+    "Id": "b10-10",
+    "Group": 100,
+    "Number": 328,
+    "Title": "Drakan II",
+    "Offer": "The shadow leaves ash behind.;Strike down the Drakan in Icarus;and bring me the omens.",
+    "Task": "Defeat Drakan in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Drakan."
+  },
+  {
+    "Id": "b11-01",
+    "Group": 100,
+    "Number": 331,
+    "Title": "Aegis 5",
+    "Offer": "Rumor names him the Ashen Warlock.;Slay the Aegis 5 in Kalima 5, his;scouts.",
+    "Task": "Defeat Aegis 5 in Kalima 5, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Aegis 5."
+  },
+  {
+    "Id": "b11-02",
+    "Group": 100,
+    "Number": 334,
+    "Title": "Rogue Centurion 5",
+    "Offer": "The land needs a hunter. Thin out;the Rogue Centurion 5 in Kalima 5;for a fair reward.",
+    "Task": "Defeat Rogue Centurion 5 in Kalima;5, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Rogue Centurion 5."
+  },
+  {
+    "Id": "b11-03",
+    "Group": 100,
+    "Number": 337,
+    "Title": "Blood Soldier 5",
+    "Offer": "The land needs a hunter. Thin out;the Blood Soldier 5 in Kalima 5;for a fair reward.",
+    "Task": "Defeat Blood Soldier 5 in Kalima;5, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blood Soldier 5."
+  },
+  {
+    "Id": "b11-04",
+    "Group": 100,
+    "Number": 340,
+    "Title": "Death Angel 5",
+    "Offer": "The land needs a hunter. Thin out;the Death Angel 5 in Kalima 5 for;a fair reward.",
+    "Task": "Defeat Death Angel 5 in Kalima 5,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Angel 5."
+  },
+  {
+    "Id": "b11-05",
+    "Group": 100,
+    "Number": 343,
+    "Title": "Necron 5",
+    "Offer": "The land needs a hunter. Thin out;the Necron 5 in Kalima 5 for a;fair reward.",
+    "Task": "Defeat Necron 5 in Kalima 5, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Necron 5."
+  },
+  {
+    "Id": "b11-06",
+    "Group": 100,
+    "Number": 346,
+    "Title": "Death Centurion 5",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 5 in Kalima 5;for a fair reward.",
+    "Task": "Defeat Death Centurion 5 in Kalima;5, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 5."
+  },
+  {
+    "Id": "b11-07",
+    "Group": 100,
+    "Number": 349,
+    "Title": "Schriker 5",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 5 in Kalima 5 for a;fair reward.",
+    "Task": "Defeat Schriker 5 in Kalima 5,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 5."
+  },
+  {
+    "Id": "b11-08",
+    "Group": 100,
+    "Number": 352,
+    "Title": "Death Centurion 5 II",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 5 in Kalima 5;for a fair reward.",
+    "Task": "Defeat Death Centurion 5 in Kalima;5, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 5."
+  },
+  {
+    "Id": "b11-09",
+    "Group": 100,
+    "Number": 355,
+    "Title": "Schriker 5 II",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 5 in Kalima 5 for a;fair reward.",
+    "Task": "Defeat Schriker 5 in Kalima 5,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 5."
+  },
+  {
+    "Id": "b11-10",
+    "Group": 101,
+    "Number": 358,
+    "Title": "Bonus: Illusion of Kundun 5",
+    "Offer": "A bonus hunt. Illusion of Kundun 5;rules Kalima 5; strike him down if;you dare.",
+    "Task": "Defeat Illusion of Kundun 5 in;Kalima 5, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Illusion of Kundun 5."
+  },
+  {
+    "Id": "b12-01",
+    "Group": 100,
+    "Number": 361,
+    "Title": "Alquamos",
+    "Offer": "A herald carries his banner. Hunt;the Alquamos in Icarus; the herald;lurks among them.",
+    "Task": "Defeat Alquamos in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Alquamos."
+  },
+  {
+    "Id": "b12-02",
+    "Group": 100,
+    "Number": 364,
+    "Title": "Mega Crust",
+    "Offer": "The land needs a hunter. Thin out;the Mega Crust in Icarus for a;fair reward.",
+    "Task": "Defeat Mega Crust in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Mega Crust."
+  },
+  {
+    "Id": "b12-03",
+    "Group": 100,
+    "Number": 367,
+    "Title": "Queen Rainer",
+    "Offer": "The land needs a hunter. Thin out;the Queen Rainer in Icarus for a;fair reward.",
+    "Task": "Defeat Queen Rainer in Icarus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Queen Rainer."
+  },
+  {
+    "Id": "b12-04",
+    "Group": 100,
+    "Number": 370,
+    "Title": "Drakan",
+    "Offer": "The land needs a hunter. Thin out;the Drakan in Icarus for a fair;reward.",
+    "Task": "Defeat Drakan in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Drakan."
+  },
+  {
+    "Id": "b12-05",
+    "Group": 100,
+    "Number": 373,
+    "Title": "Alpha Crust",
+    "Offer": "The land needs a hunter. Thin out;the Alpha Crust in Icarus for a;fair reward.",
+    "Task": "Defeat Alpha Crust in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Alpha Crust."
+  },
+  {
+    "Id": "b12-06",
+    "Group": 100,
+    "Number": 376,
+    "Title": "Alpha Crust II",
+    "Offer": "The land needs a hunter. Thin out;the Alpha Crust in Icarus for a;fair reward.",
+    "Task": "Defeat Alpha Crust in Icarus, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Alpha Crust."
+  },
+  {
+    "Id": "b12-07",
+    "Group": 100,
+    "Number": 379,
+    "Title": "Phantom Knight",
+    "Offer": "The land needs a hunter. Thin out;the Phantom Knight in Icarus for a;fair reward.",
+    "Task": "Defeat Phantom Knight in Icarus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Phantom Knight."
+  },
+  {
+    "Id": "b12-08",
+    "Group": 100,
+    "Number": 382,
+    "Title": "Phantom Knight II",
+    "Offer": "The land needs a hunter. Thin out;the Phantom Knight in Icarus for a;fair reward.",
+    "Task": "Defeat Phantom Knight in Icarus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Phantom Knight."
+  },
+  {
+    "Id": "b12-09",
+    "Group": 100,
+    "Number": 385,
+    "Title": "Great Drakan",
+    "Offer": "The land needs a hunter. Thin out;the Great Drakan in Icarus for a;fair reward.",
+    "Task": "Defeat Great Drakan in Icarus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Great Drakan."
+  },
+  {
+    "Id": "b12-10",
+    "Group": 100,
+    "Number": 388,
+    "Title": "Great Drakan II",
+    "Offer": "The trade roads lie in ruin. Clear;the Great Drakan from Icarus so;caravans may pass.",
+    "Task": "Defeat Great Drakan in Icarus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Great Drakan."
+  },
+  {
+    "Id": "b13-01",
+    "Group": 100,
+    "Number": 391,
+    "Title": "Aegis 6",
+    "Offer": "Whispers rise from the deep. Put;down the Aegis 6 in Kalima 6 and;silence them.",
+    "Task": "Defeat Aegis 6 in Kalima 6, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Aegis 6."
+  },
+  {
+    "Id": "b13-02",
+    "Group": 100,
+    "Number": 394,
+    "Title": "Rogue Centurion 6",
+    "Offer": "The land needs a hunter. Thin out;the Rogue Centurion 6 in Kalima 6;for a fair reward.",
+    "Task": "Defeat Rogue Centurion 6 in Kalima;6, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Rogue Centurion 6."
+  },
+  {
+    "Id": "b13-03",
+    "Group": 100,
+    "Number": 397,
+    "Title": "Blood Soldier 6",
+    "Offer": "The land needs a hunter. Thin out;the Blood Soldier 6 in Kalima 6;for a fair reward.",
+    "Task": "Defeat Blood Soldier 6 in Kalima;6, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blood Soldier 6."
+  },
+  {
+    "Id": "b13-04",
+    "Group": 100,
+    "Number": 400,
+    "Title": "Death Angel 6",
+    "Offer": "The land needs a hunter. Thin out;the Death Angel 6 in Kalima 6 for;a fair reward.",
+    "Task": "Defeat Death Angel 6 in Kalima 6,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Angel 6."
+  },
+  {
+    "Id": "b13-05",
+    "Group": 100,
+    "Number": 403,
+    "Title": "Necron 6",
+    "Offer": "The land needs a hunter. Thin out;the Necron 6 in Kalima 6 for a;fair reward.",
+    "Task": "Defeat Necron 6 in Kalima 6, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Necron 6."
+  },
+  {
+    "Id": "b13-06",
+    "Group": 100,
+    "Number": 406,
+    "Title": "Death Centurion 6",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 6 in Kalima 6;for a fair reward.",
+    "Task": "Defeat Death Centurion 6 in Kalima;6, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 6."
+  },
+  {
+    "Id": "b13-07",
+    "Group": 100,
+    "Number": 409,
+    "Title": "Schriker 6",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 6 in Kalima 6 for a;fair reward.",
+    "Task": "Defeat Schriker 6 in Kalima 6,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 6."
+  },
+  {
+    "Id": "b13-08",
+    "Group": 100,
+    "Number": 412,
+    "Title": "Death Centurion 6 II",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 6 in Kalima 6;for a fair reward.",
+    "Task": "Defeat Death Centurion 6 in Kalima;6, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 6."
+  },
+  {
+    "Id": "b13-09",
+    "Group": 100,
+    "Number": 415,
+    "Title": "Schriker 6 II",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 6 in Kalima 6 for a;fair reward.",
+    "Task": "Defeat Schriker 6 in Kalima 6,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 6."
+  },
+  {
+    "Id": "b13-10",
+    "Group": 101,
+    "Number": 418,
+    "Title": "Bonus: Illusion of Kundun 6",
+    "Offer": "A bonus hunt. Illusion of Kundun 6;rules Kalima 6; strike him down if;you dare.",
+    "Task": "Defeat Illusion of Kundun 6 in;Kalima 6, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Illusion of Kundun 6."
+  },
+  {
+    "Id": "b14-01",
+    "Group": 100,
+    "Number": 421,
+    "Title": "Death Tree",
+    "Offer": "He seeks an old seal. Cut down the;Death Tree in Aida guarding the;path to it.",
+    "Task": "Defeat Death Tree in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Tree."
+  },
+  {
+    "Id": "b14-02",
+    "Group": 100,
+    "Number": 424,
+    "Title": "Death Tree II",
+    "Offer": "The land needs a hunter. Thin out;the Death Tree in Aida for a fair;reward.",
+    "Task": "Defeat Death Tree in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Tree."
+  },
+  {
+    "Id": "b14-03",
+    "Group": 100,
+    "Number": 427,
+    "Title": "Forest Orc",
+    "Offer": "The land needs a hunter. Thin out;the Forest Orc in Aida for a fair;reward.",
+    "Task": "Defeat Forest Orc in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Forest Orc."
+  },
+  {
+    "Id": "b14-04",
+    "Group": 100,
+    "Number": 430,
+    "Title": "Forest Orc II",
+    "Offer": "The land needs a hunter. Thin out;the Forest Orc in Aida for a fair;reward.",
+    "Task": "Defeat Forest Orc in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Forest Orc."
+  },
+  {
+    "Id": "b14-05",
+    "Group": 100,
+    "Number": 433,
+    "Title": "Death Rider",
+    "Offer": "The land needs a hunter. Thin out;the Death Rider in Aida for a fair;reward.",
+    "Task": "Defeat Death Rider in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Rider."
+  },
+  {
+    "Id": "b14-06",
+    "Group": 100,
+    "Number": 436,
+    "Title": "Death Rider II",
+    "Offer": "The land needs a hunter. Thin out;the Death Rider in Aida for a fair;reward.",
+    "Task": "Defeat Death Rider in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Rider."
+  },
+  {
+    "Id": "b14-07",
+    "Group": 100,
+    "Number": 439,
+    "Title": "Blue Golem",
+    "Offer": "The land needs a hunter. Thin out;the Blue Golem in Aida for a fair;reward.",
+    "Task": "Defeat Blue Golem in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blue Golem."
+  },
+  {
+    "Id": "b14-08",
+    "Group": 100,
+    "Number": 442,
+    "Title": "Blue Golem II",
+    "Offer": "The land needs a hunter. Thin out;the Blue Golem in Aida for a fair;reward.",
+    "Task": "Defeat Blue Golem in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blue Golem."
+  },
+  {
+    "Id": "b14-09",
+    "Group": 100,
+    "Number": 445,
+    "Title": "Witch Queen",
+    "Offer": "The land needs a hunter. Thin out;the Witch Queen in Aida for a fair;reward.",
+    "Task": "Defeat Witch Queen in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Witch Queen."
+  },
+  {
+    "Id": "b14-10",
+    "Group": 100,
+    "Number": 448,
+    "Title": "Witch Queen II",
+    "Offer": "A second herald answers his call.;Fell the Witch Queen in Aida and;learn his plans.",
+    "Task": "Defeat Witch Queen in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Witch Queen."
+  },
+  {
+    "Id": "b15-01",
+    "Group": 100,
+    "Number": 451,
+    "Title": "Aegis 7",
+    "Offer": "His horde is growing. Thin out the;Aegis 7 in Kalima 7 before it;marches.",
+    "Task": "Defeat Aegis 7 in Kalima 7, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Aegis 7."
+  },
+  {
+    "Id": "b15-02",
+    "Group": 100,
+    "Number": 454,
+    "Title": "Rogue Centurion 7",
+    "Offer": "The land needs a hunter. Thin out;the Rogue Centurion 7 in Kalima 7;for a fair reward.",
+    "Task": "Defeat Rogue Centurion 7 in Kalima;7, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Rogue Centurion 7."
+  },
+  {
+    "Id": "b15-03",
+    "Group": 100,
+    "Number": 457,
+    "Title": "Blood Soldier 7",
+    "Offer": "The land needs a hunter. Thin out;the Blood Soldier 7 in Kalima 7;for a fair reward.",
+    "Task": "Defeat Blood Soldier 7 in Kalima;7, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blood Soldier 7."
+  },
+  {
+    "Id": "b15-04",
+    "Group": 100,
+    "Number": 460,
+    "Title": "Death Angel 7",
+    "Offer": "The land needs a hunter. Thin out;the Death Angel 7 in Kalima 7 for;a fair reward.",
+    "Task": "Defeat Death Angel 7 in Kalima 7,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Angel 7."
+  },
+  {
+    "Id": "b15-05",
+    "Group": 100,
+    "Number": 463,
+    "Title": "Necron 7",
+    "Offer": "The land needs a hunter. Thin out;the Necron 7 in Kalima 7 for a;fair reward.",
+    "Task": "Defeat Necron 7 in Kalima 7, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Necron 7."
+  },
+  {
+    "Id": "b15-06",
+    "Group": 100,
+    "Number": 466,
+    "Title": "Death Centurion 7",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 7 in Kalima 7;for a fair reward.",
+    "Task": "Defeat Death Centurion 7 in Kalima;7, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 7."
+  },
+  {
+    "Id": "b15-07",
+    "Group": 100,
+    "Number": 469,
+    "Title": "Schriker 7",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 7 in Kalima 7 for a;fair reward.",
+    "Task": "Defeat Schriker 7 in Kalima 7,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 7."
+  },
+  {
+    "Id": "b15-08",
+    "Group": 100,
+    "Number": 472,
+    "Title": "Death Centurion 7 II",
+    "Offer": "The land needs a hunter. Thin out;the Death Centurion 7 in Kalima 7;for a fair reward.",
+    "Task": "Defeat Death Centurion 7 in Kalima;7, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Centurion 7."
+  },
+  {
+    "Id": "b15-09",
+    "Group": 100,
+    "Number": 475,
+    "Title": "Schriker 7 II",
+    "Offer": "The land needs a hunter. Thin out;the Schriker 7 in Kalima 7 for a;fair reward.",
+    "Task": "Defeat Schriker 7 in Kalima 7,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Schriker 7."
+  },
+  {
+    "Id": "b15-10",
+    "Group": 101,
+    "Number": 478,
+    "Title": "Bonus: Illusion of Kundun 7",
+    "Offer": "A bonus hunt. Illusion of Kundun 7;rules Kalima 7; strike him down if;you dare.",
+    "Task": "Defeat Illusion of Kundun 7 in;Kalima 7, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Illusion of Kundun 7."
+  },
+  {
+    "Id": "b16-01",
+    "Group": 100,
+    "Number": 481,
+    "Title": "Death Tree",
+    "Offer": "Beasts swore a pact with him.;Break it by slaying the Death Tree;in Aida.",
+    "Task": "Defeat Death Tree in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Tree."
+  },
+  {
+    "Id": "b16-02",
+    "Group": 100,
+    "Number": 484,
+    "Title": "Forest Orc",
+    "Offer": "The land needs a hunter. Thin out;the Forest Orc in Aida for a fair;reward.",
+    "Task": "Defeat Forest Orc in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Forest Orc."
+  },
+  {
+    "Id": "b16-03",
+    "Group": 100,
+    "Number": 487,
+    "Title": "Death Rider",
+    "Offer": "The land needs a hunter. Thin out;the Death Rider in Aida for a fair;reward.",
+    "Task": "Defeat Death Rider in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Death Rider."
+  },
+  {
+    "Id": "b16-04",
+    "Group": 100,
+    "Number": 490,
+    "Title": "Blue Golem",
+    "Offer": "The land needs a hunter. Thin out;the Blue Golem in Aida for a fair;reward.",
+    "Task": "Defeat Blue Golem in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blue Golem."
+  },
+  {
+    "Id": "b16-05",
+    "Group": 100,
+    "Number": 493,
+    "Title": "Witch Queen",
+    "Offer": "The land needs a hunter. Thin out;the Witch Queen in Aida for a fair;reward.",
+    "Task": "Defeat Witch Queen in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Witch Queen."
+  },
+  {
+    "Id": "b16-06",
+    "Group": 100,
+    "Number": 496,
+    "Title": "Bloody Orc",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Orc in Aida for a fair;reward.",
+    "Task": "Defeat Bloody Orc in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Orc."
+  },
+  {
+    "Id": "b16-07",
+    "Group": 100,
+    "Number": 499,
+    "Title": "Bloody Death Rider",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Death Rider in Aida for;a fair reward.",
+    "Task": "Defeat Bloody Death Rider in Aida,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Death Rider."
+  },
+  {
+    "Id": "b16-08",
+    "Group": 100,
+    "Number": 502,
+    "Title": "Bloody Golem",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Golem in Aida for a;fair reward.",
+    "Task": "Defeat Bloody Golem in Aida, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Golem."
+  },
+  {
+    "Id": "b16-09",
+    "Group": 100,
+    "Number": 505,
+    "Title": "Bloody Witch Queen",
+    "Offer": "The land needs a hunter. Thin out;the Bloody Witch Queen in Aida for;a fair reward.",
+    "Task": "Defeat Bloody Witch Queen in Aida,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Witch Queen."
+  },
+  {
+    "Id": "b16-10",
+    "Group": 100,
+    "Number": 508,
+    "Title": "Bloody Witch Queen II",
+    "Offer": "His hounds hunt the living.;Destroy the Bloody Witch Queen in;Aida and ease the fear.",
+    "Task": "Defeat Bloody Witch Queen in Aida,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bloody Witch Queen."
+  },
+  {
+    "Id": "b17-01",
+    "Group": 100,
+    "Number": 511,
+    "Title": "Satyros",
+    "Offer": "The last herald holds a black;flame. Defeat the Satyros in;Kanturu and douse it.",
+    "Task": "Defeat Satyros in Kanturu, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Satyros."
+  },
+  {
+    "Id": "b17-02",
+    "Group": 100,
+    "Number": 514,
+    "Title": "Blade Hunter",
+    "Offer": "The land needs a hunter. Thin out;the Blade Hunter in Kanturu for a;fair reward.",
+    "Task": "Defeat Blade Hunter in Kanturu,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blade Hunter."
+  },
+  {
+    "Id": "b17-03",
+    "Group": 100,
+    "Number": 517,
+    "Title": "Kentauros",
+    "Offer": "The land needs a hunter. Thin out;the Kentauros in Kanturu for a;fair reward.",
+    "Task": "Defeat Kentauros in Kanturu, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Kentauros."
+  },
+  {
+    "Id": "b17-04",
+    "Group": 100,
+    "Number": 520,
+    "Title": "Gigantis",
+    "Offer": "The land needs a hunter. Thin out;the Gigantis in Kanturu for a fair;reward.",
+    "Task": "Defeat Gigantis in Kanturu, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gigantis."
+  },
+  {
+    "Id": "b17-05",
+    "Group": 100,
+    "Number": 523,
+    "Title": "Berserker",
+    "Offer": "The land needs a hunter. Thin out;the Berserker in Kanturu for a;fair reward.",
+    "Task": "Defeat Berserker in Kanturu, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Berserker."
+  },
+  {
+    "Id": "b17-06",
+    "Group": 100,
+    "Number": 526,
+    "Title": "Genocider",
+    "Offer": "The land needs a hunter. Thin out;the Genocider in Kanturu for a;fair reward.",
+    "Task": "Defeat Genocider in Kanturu, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Genocider."
+  },
+  {
+    "Id": "b17-07",
+    "Group": 100,
+    "Number": 529,
+    "Title": "Berserker Warrior",
+    "Offer": "The land needs a hunter. Thin out;the Berserker Warrior in Kanturu;for a fair reward.",
+    "Task": "Defeat Berserker Warrior in;Kanturu, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Berserker Warrior."
+  },
+  {
+    "Id": "b17-08",
+    "Group": 100,
+    "Number": 532,
+    "Title": "Kentauros Warrior",
+    "Offer": "The land needs a hunter. Thin out;the Kentauros Warrior in Kanturu;for a fair reward.",
+    "Task": "Defeat Kentauros Warrior in;Kanturu, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Kentauros Warrior."
+  },
+  {
+    "Id": "b17-09",
+    "Group": 100,
+    "Number": 535,
+    "Title": "Gigantis Warrior",
+    "Offer": "The land needs a hunter. Thin out;the Gigantis Warrior in Kanturu;for a fair reward.",
+    "Task": "Defeat Gigantis Warrior in;Kanturu, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gigantis Warrior."
+  },
+  {
+    "Id": "b17-10",
+    "Group": 100,
+    "Number": 538,
+    "Title": "Genocider Warrior",
+    "Offer": "He gathers strength for his last;march. Cut down the Genocider;Warrior in Kanturu.",
+    "Task": "Defeat Genocider Warrior in;Kanturu, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Genocider Warrior."
+  },
+  {
+    "Id": "b18-01",
+    "Group": 100,
+    "Number": 541,
+    "Title": "Twin Tale",
+    "Offer": "A road of fire leads to his;throne. Slay the Twin Tale in;Kanturu Relics to open the way.",
+    "Task": "Defeat Twin Tale in Kanturu;Relics, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Twin Tale."
+  },
+  {
+    "Id": "b18-02",
+    "Group": 100,
+    "Number": 544,
+    "Title": "Twin Tale II",
+    "Offer": "The land needs a hunter. Thin out;the Twin Tale in Kanturu Relics;for a fair reward.",
+    "Task": "Defeat Twin Tale in Kanturu;Relics, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Twin Tale."
+  },
+  {
+    "Id": "b18-03",
+    "Group": 100,
+    "Number": 547,
+    "Title": "Twin Tale III",
+    "Offer": "The land needs a hunter. Thin out;the Twin Tale in Kanturu Relics;for a fair reward.",
+    "Task": "Defeat Twin Tale in Kanturu;Relics, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Twin Tale."
+  },
+  {
+    "Id": "b18-04",
+    "Group": 100,
+    "Number": 550,
+    "Title": "Twin Tale IV",
+    "Offer": "The land needs a hunter. Thin out;the Twin Tale in Kanturu Relics;for a fair reward.",
+    "Task": "Defeat Twin Tale in Kanturu;Relics, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Twin Tale."
+  },
+  {
+    "Id": "b18-05",
+    "Group": 100,
+    "Number": 553,
+    "Title": "Persona",
+    "Offer": "The land needs a hunter. Thin out;the Persona in Kanturu Relics for;a fair reward.",
+    "Task": "Defeat Persona in Kanturu Relics,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Persona."
+  },
+  {
+    "Id": "b18-06",
+    "Group": 100,
+    "Number": 556,
+    "Title": "Persona II",
+    "Offer": "The land needs a hunter. Thin out;the Persona in Kanturu Relics for;a fair reward.",
+    "Task": "Defeat Persona in Kanturu Relics,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Persona."
+  },
+  {
+    "Id": "b18-07",
+    "Group": 100,
+    "Number": 559,
+    "Title": "Persona III",
+    "Offer": "The land needs a hunter. Thin out;the Persona in Kanturu Relics for;a fair reward.",
+    "Task": "Defeat Persona in Kanturu Relics,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Persona."
+  },
+  {
+    "Id": "b18-08",
+    "Group": 100,
+    "Number": 562,
+    "Title": "Dreadfear",
+    "Offer": "The land needs a hunter. Thin out;the Dreadfear in Kanturu Relics;for a fair reward.",
+    "Task": "Defeat Dreadfear in Kanturu;Relics, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dreadfear."
+  },
+  {
+    "Id": "b18-09",
+    "Group": 100,
+    "Number": 565,
+    "Title": "Dreadfear II",
+    "Offer": "The land needs a hunter. Thin out;the Dreadfear in Kanturu Relics;for a fair reward.",
+    "Task": "Defeat Dreadfear in Kanturu;Relics, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dreadfear."
+  },
+  {
+    "Id": "b18-10",
+    "Group": 100,
+    "Number": 568,
+    "Title": "Dreadfear III",
+    "Offer": "Dusk before the end. Defeat the;Dreadfear in Kanturu Relics; clear;his road.",
+    "Task": "Defeat Dreadfear in Kanturu;Relics, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dreadfear."
+  },
+  {
+    "Id": "b19-01",
+    "Group": 100,
+    "Number": 571,
+    "Title": "Venomous Chain Scorpion",
+    "Offer": "His flame must be starved. Destroy;the Venomous Chain Scorpion in;Karutan that feed it.",
+    "Task": "Defeat Venomous Chain Scorpion in;Karutan, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Venomous Chain Scorpion."
+  },
+  {
+    "Id": "b19-02",
+    "Group": 100,
+    "Number": 574,
+    "Title": "Bone Scorpion",
+    "Offer": "The land needs a hunter. Thin out;the Bone Scorpion in Karutan for a;fair reward.",
+    "Task": "Defeat Bone Scorpion in Karutan,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Bone Scorpion."
+  },
+  {
+    "Id": "b19-03",
+    "Group": 100,
+    "Number": 577,
+    "Title": "Orcus",
+    "Offer": "The land needs a hunter. Thin out;the Orcus in Karutan for a fair;reward.",
+    "Task": "Defeat Orcus in Karutan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Orcus."
+  },
+  {
+    "Id": "b19-04",
+    "Group": 100,
+    "Number": 580,
+    "Title": "Gollock",
+    "Offer": "The land needs a hunter. Thin out;the Gollock in Karutan for a fair;reward.",
+    "Task": "Defeat Gollock in Karutan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Gollock."
+  },
+  {
+    "Id": "b19-05",
+    "Group": 100,
+    "Number": 583,
+    "Title": "Crypta",
+    "Offer": "The land needs a hunter. Thin out;the Crypta in Karutan for a fair;reward.",
+    "Task": "Defeat Crypta in Karutan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Crypta."
+  },
+  {
+    "Id": "b19-06",
+    "Group": 100,
+    "Number": 586,
+    "Title": "Crypos",
+    "Offer": "The land needs a hunter. Thin out;the Crypos in Karutan for a fair;reward.",
+    "Task": "Defeat Crypos in Karutan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Crypos."
+  },
+  {
+    "Id": "b19-07",
+    "Group": 100,
+    "Number": 589,
+    "Title": "Condra",
+    "Offer": "The land needs a hunter. Thin out;the Condra in Karutan for a fair;reward.",
+    "Task": "Defeat Condra in Karutan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Condra."
+  },
+  {
+    "Id": "b19-08",
+    "Group": 100,
+    "Number": 592,
+    "Title": "Condra II",
+    "Offer": "The land needs a hunter. Thin out;the Condra in Karutan for a fair;reward.",
+    "Task": "Defeat Condra in Karutan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Condra."
+  },
+  {
+    "Id": "b19-09",
+    "Group": 100,
+    "Number": 595,
+    "Title": "Narcondra",
+    "Offer": "The land needs a hunter. Thin out;the Narcondra in Karutan for a;fair reward.",
+    "Task": "Defeat Narcondra in Karutan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Narcondra."
+  },
+  {
+    "Id": "b19-10",
+    "Group": 100,
+    "Number": 598,
+    "Title": "Narcondra II",
+    "Offer": "At last his lair. Strike down the;Narcondra in Karutan, his guard,;and end his reign.",
+    "Task": "Defeat Narcondra in Karutan, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Narcondra."
+  },
+  {
+    "Id": "b20-01",
+    "Group": 100,
+    "Number": 601,
+    "Title": "Thunder Napin",
+    "Offer": "A shadow wakes in the wilds. Cull;the Thunder Napin in Swamp of;Calmness so I can read its trail.",
+    "Task": "Defeat Thunder Napin in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Thunder Napin."
+  },
+  {
+    "Id": "b20-02",
+    "Group": 100,
+    "Number": 604,
+    "Title": "Shadow Pawn",
+    "Offer": "The land needs a hunter. Thin out;the Shadow Pawn in Swamp of;Calmness for a fair reward.",
+    "Task": "Defeat Shadow Pawn in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Shadow Pawn."
+  },
+  {
+    "Id": "b20-03",
+    "Group": 100,
+    "Number": 607,
+    "Title": "Shadow Knight",
+    "Offer": "The land needs a hunter. Thin out;the Shadow Knight in Swamp of;Calmness for a fair reward.",
+    "Task": "Defeat Shadow Knight in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Shadow Knight."
+  },
+  {
+    "Id": "b20-04",
+    "Group": 100,
+    "Number": 610,
+    "Title": "Sapi-Tres",
+    "Offer": "The land needs a hunter. Thin out;the Sapi-Tres in Swamp of Calmness;for a fair reward.",
+    "Task": "Defeat Sapi-Tres in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Sapi-Tres."
+  },
+  {
+    "Id": "b20-05",
+    "Group": 100,
+    "Number": 613,
+    "Title": "Shadow Look",
+    "Offer": "The land needs a hunter. Thin out;the Shadow Look in Swamp of;Calmness for a fair reward.",
+    "Task": "Defeat Shadow Look in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Shadow Look."
+  },
+  {
+    "Id": "b20-06",
+    "Group": 100,
+    "Number": 616,
+    "Title": "Ghost Napin",
+    "Offer": "The land needs a hunter. Thin out;the Ghost Napin in Swamp of;Calmness for a fair reward.",
+    "Task": "Defeat Ghost Napin in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ghost Napin."
+  },
+  {
+    "Id": "b20-07",
+    "Group": 100,
+    "Number": 619,
+    "Title": "Blaze Napin",
+    "Offer": "The land needs a hunter. Thin out;the Blaze Napin in Swamp of;Calmness for a fair reward.",
+    "Task": "Defeat Blaze Napin in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blaze Napin."
+  },
+  {
+    "Id": "b20-08",
+    "Group": 100,
+    "Number": 622,
+    "Title": "Sapi Queen",
+    "Offer": "The land needs a hunter. Thin out;the Sapi Queen in Swamp of;Calmness for a fair reward.",
+    "Task": "Defeat Sapi Queen in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Sapi Queen."
+  },
+  {
+    "Id": "b20-09",
+    "Group": 100,
+    "Number": 625,
+    "Title": "Ice Napin",
+    "Offer": "The land needs a hunter. Thin out;the Ice Napin in Swamp of Calmness;for a fair reward.",
+    "Task": "Defeat Ice Napin in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Napin."
+  },
+  {
+    "Id": "b20-10",
+    "Group": 100,
+    "Number": 628,
+    "Title": "Shadow Master",
+    "Offer": "The shadow leaves ash behind.;Strike down the Shadow Master in;Swamp of Calmness and bring me the;omens.",
+    "Task": "Defeat Shadow Master in Swamp of;Calmness, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Shadow Master."
+  },
+  {
+    "Id": "b21-01",
+    "Group": 100,
+    "Number": 631,
+    "Title": "Ash Slaughterer",
+    "Offer": "Rumor names him the Ashen Warlock.;Slay the Ash Slaughterer in;Vulcanus, his scouts.",
+    "Task": "Defeat Ash Slaughterer in;Vulcanus, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ash Slaughterer."
+  },
+  {
+    "Id": "b21-02",
+    "Group": 100,
+    "Number": 634,
+    "Title": "Blood Assassin",
+    "Offer": "The land needs a hunter. Thin out;the Blood Assassin in Vulcanus for;a fair reward.",
+    "Task": "Defeat Blood Assassin in Vulcanus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Blood Assassin."
+  },
+  {
+    "Id": "b21-03",
+    "Group": 100,
+    "Number": 637,
+    "Title": "Cruel Blood Assassin",
+    "Offer": "The land needs a hunter. Thin out;the Cruel Blood Assassin in;Vulcanus for a fair reward.",
+    "Task": "Defeat Cruel Blood Assassin in;Vulcanus, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cruel Blood Assassin."
+  },
+  {
+    "Id": "b21-04",
+    "Group": 100,
+    "Number": 640,
+    "Title": "Burning Lava Giant",
+    "Offer": "The land needs a hunter. Thin out;the Burning Lava Giant in Vulcanus;for a fair reward.",
+    "Task": "Defeat Burning Lava Giant in;Vulcanus, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Burning Lava Giant."
+  },
+  {
+    "Id": "b21-05",
+    "Group": 100,
+    "Number": 643,
+    "Title": "Ruthless Lava Giant",
+    "Offer": "The land needs a hunter. Thin out;the Ruthless Lava Giant in;Vulcanus for a fair reward.",
+    "Task": "Defeat Ruthless Lava Giant in;Vulcanus, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ruthless Lava Giant."
+  },
+  {
+    "Id": "b21-06",
+    "Group": 100,
+    "Number": 646,
+    "Title": "Zombie Fighter",
+    "Offer": "The land needs a hunter. Thin out;the Zombie Fighter in Vulcanus for;a fair reward.",
+    "Task": "Defeat Zombie Fighter in Vulcanus,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Zombie Fighter."
+  },
+  {
+    "Id": "b21-07",
+    "Group": 100,
+    "Number": 649,
+    "Title": "Resurrected Gladiator",
+    "Offer": "The land needs a hunter. Thin out;the Resurrected Gladiator in;Vulcanus for a fair reward.",
+    "Task": "Defeat Resurrected Gladiator in;Vulcanus, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Resurrected Gladiator."
+  },
+  {
+    "Id": "b21-08",
+    "Group": 100,
+    "Number": 652,
+    "Title": "Ash Slaughterer II",
+    "Offer": "The land needs a hunter. Thin out;the Ash Slaughterer in Vulcanus;for a fair reward.",
+    "Task": "Defeat Ash Slaughterer in;Vulcanus, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ash Slaughterer."
+  },
+  {
+    "Id": "b21-09",
+    "Group": 100,
+    "Number": 655,
+    "Title": "Cruel Blood Assassin II",
+    "Offer": "The land needs a hunter. Thin out;the Cruel Blood Assassin in;Vulcanus for a fair reward.",
+    "Task": "Defeat Cruel Blood Assassin in;Vulcanus, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Cruel Blood Assassin."
+  },
+  {
+    "Id": "b21-10",
+    "Group": 100,
+    "Number": 658,
+    "Title": "Ruthless Lava Giant II",
+    "Offer": "His magic cracked our wards.;Defeat the Ruthless Lava Giant in;Vulcanus before the cracks spread.",
+    "Task": "Defeat Ruthless Lava Giant in;Vulcanus, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ruthless Lava Giant."
+  },
+  {
+    "Id": "b22-01",
+    "Group": 100,
+    "Number": 661,
+    "Title": "Ice Walker",
+    "Offer": "A herald carries his banner. Hunt;the Ice Walker in LaCleon; the;herald lurks among them.",
+    "Task": "Defeat Ice Walker in LaCleon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Walker."
+  },
+  {
+    "Id": "b22-02",
+    "Group": 100,
+    "Number": 664,
+    "Title": "Giant Mammoth",
+    "Offer": "The land needs a hunter. Thin out;the Giant Mammoth in LaCleon for a;fair reward.",
+    "Task": "Defeat Giant Mammoth in LaCleon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Giant Mammoth."
+  },
+  {
+    "Id": "b22-03",
+    "Group": 100,
+    "Number": 667,
+    "Title": "Ice Giant",
+    "Offer": "The land needs a hunter. Thin out;the Ice Giant in LaCleon for a;fair reward.",
+    "Task": "Defeat Ice Giant in LaCleon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Ice Giant."
+  },
+  {
+    "Id": "b22-04",
+    "Group": 100,
+    "Number": 670,
+    "Title": "Coolutin",
+    "Offer": "The land needs a hunter. Thin out;the Coolutin in LaCleon for a fair;reward.",
+    "Task": "Defeat Coolutin in LaCleon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Coolutin."
+  },
+  {
+    "Id": "b22-05",
+    "Group": 100,
+    "Number": 673,
+    "Title": "Dark Mammoth",
+    "Offer": "The land needs a hunter. Thin out;the Dark Mammoth in LaCleon for a;fair reward.",
+    "Task": "Defeat Dark Mammoth in LaCleon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Mammoth."
+  },
+  {
+    "Id": "b22-06",
+    "Group": 100,
+    "Number": 676,
+    "Title": "Iron Knight",
+    "Offer": "The land needs a hunter. Thin out;the Iron Knight in LaCleon for a;fair reward.",
+    "Task": "Defeat Iron Knight in LaCleon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Iron Knight."
+  },
+  {
+    "Id": "b22-07",
+    "Group": 100,
+    "Number": 679,
+    "Title": "Dark Giant",
+    "Offer": "The land needs a hunter. Thin out;the Dark Giant in LaCleon for a;fair reward.",
+    "Task": "Defeat Dark Giant in LaCleon, then;return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Giant."
+  },
+  {
+    "Id": "b22-08",
+    "Group": 100,
+    "Number": 682,
+    "Title": "Dark Coolutin",
+    "Offer": "The land needs a hunter. Thin out;the Dark Coolutin in LaCleon for a;fair reward.",
+    "Task": "Defeat Dark Coolutin in LaCleon,;then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Coolutin."
+  },
+  {
+    "Id": "b22-09",
+    "Group": 100,
+    "Number": 685,
+    "Title": "Dark Iron Knight",
+    "Offer": "The land needs a hunter. Thin out;the Dark Iron Knight in LaCleon;for a fair reward.",
+    "Task": "Defeat Dark Iron Knight in;LaCleon, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Iron Knight."
+  },
+  {
+    "Id": "b22-10",
+    "Group": 100,
+    "Number": 688,
+    "Title": "Dark Iron Knight II",
+    "Offer": "The trade roads lie in ruin. Clear;the Dark Iron Knight from LaCleon;so caravans may pass.",
+    "Task": "Defeat Dark Iron Knight in;LaCleon, then return to Roland.",
+    "Refuse": "Come back when you are ready. (The;quest has been cancelled.)",
+    "Summary": "Return to Roland after defeating;Dark Iron Knight."
+  }
+]

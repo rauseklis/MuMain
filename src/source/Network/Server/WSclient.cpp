@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "UI/NewUI/HUD/KillNotice.h"
+#include "UI/NewUI/Quests/QuestBoard.h"
 #include "GameLogic/NPCs/MonsterDash.h"
 #include "App/Control/ControlTaps.h"
 #include "Core/Utilities/Log/MuLogger.h"
@@ -10850,7 +10851,13 @@ void ReceiveQuestCompleteResult(const BYTE* ReceiveBuffer)
         break;
     case 1:
         if (g_pNewUISystem->IsVisible(SEASON3B::INTERFACE_QUEST_PROGRESS))
-            g_pNewUISystem->Hide(SEASON3B::INTERFACE_QUEST_PROGRESS);
+        {
+            // The quest master goes back to his list, without ending the talk.
+            if (g_QuestMng.GetNPCIndex() == UI::Quests::Board::QuestMasterNpc)
+                g_pNewUISystem->Show(SEASON3B::INTERFACE_NPC_DIALOGUE);
+            else
+                g_pNewUISystem->Hide(SEASON3B::INTERFACE_QUEST_PROGRESS);
+        }
         if (g_pNewUISystem->IsVisible(SEASON3B::INTERFACE_QUEST_PROGRESS_ETC))
             g_pNewUISystem->Hide(SEASON3B::INTERFACE_QUEST_PROGRESS_ETC);
 
