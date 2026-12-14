@@ -204,6 +204,9 @@ bool SEASON3B::CNewUICursedTempleEnter::UpdateMouseEvent()
 
     if (m_Button[CURSEDTEMPLEENTER_EXIT].UpdateMouseEvent())
     {
+        // Tell the server the NPC dialog is closed, or it keeps the player
+        // flagged as talking and ignores every other NPC until a map change.
+        SocketClient->ToGameServer()->SendCloseNpcRequest();
         g_pNewUISystem->Hide(SEASON3B::INTERFACE_CURSEDTEMPLE_NPC);
         return false;
     }
@@ -222,6 +225,7 @@ bool SEASON3B::CNewUICursedTempleEnter::UpdateKeyEvent()
     {
         if (SEASON3B::IsPress(VK_ESCAPE) == true)
         {
+            SocketClient->ToGameServer()->SendCloseNpcRequest();
             g_pNewUISystem->Hide(SEASON3B::INTERFACE_CURSEDTEMPLE_NPC);
             return false;
         }
