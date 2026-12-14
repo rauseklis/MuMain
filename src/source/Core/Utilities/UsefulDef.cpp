@@ -43,16 +43,19 @@ int DivideStringByPixel(wchar_t* alpszDst, int nDstRow, int nDstColumn, const wc
     wchar_t* context = nullptr;
     wchar_t* pszToken = wcstok_s(&szWorkSrc[0], szNewlineDelimiters, &context);
 
-    while (pszToken != nullptr)
+    // Each token may wrap to several lines; CutText3 must only ever be given the
+    // rows still free in the caller's buffer, or a multi-token string overruns it.
+    while (pszToken != nullptr && nLine < nDstRow)
     {
+        const int nRemainingRows = nDstRow - nLine;
         if (bSpaceInsert)
         {
             mu_swprintf(szWorkToken, L" %ls", pszToken);
-            nLine += CutText3(szWorkToken, alpszDst + nLine * nDstColumn, nPixelPerLine, nDstRow, nDstColumn);
+            nLine += CutText3(szWorkToken, alpszDst + nLine * nDstColumn, nPixelPerLine, nRemainingRows, nDstColumn);
         }
         else
         {
-            nLine += CutText3(pszToken, alpszDst + nLine * nDstColumn, nPixelPerLine, nDstRow, nDstColumn);
+            nLine += CutText3(pszToken, alpszDst + nLine * nDstColumn, nPixelPerLine, nRemainingRows, nDstColumn);
         }
 
         pszToken = wcstok_s(nullptr, szNewlineDelimiters, &context);
