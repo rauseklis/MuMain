@@ -22,8 +22,8 @@ namespace UI::Quests::Board
     enum class Target
     {
         None,
-        NextQuest,
-        BonusQuest,
+        FirstRow,
+        SecondRow,
         PreviousPage,
         NextPage,
         Farewell,
@@ -110,6 +110,16 @@ namespace UI::Quests::Board
         return block >= 0 && block < static_cast<int>(Blocks.size()) ? Blocks[block].world : -1;
     }
 
+    // The server lists the next quest of the chain first and an open bonus second; the list shows the bonus on top.
+    template <typename QuestIndex>
+    void PutBonusFirst(QuestIndex* quests, int count)
+    {
+        if (count > 1 && IsBonus(quests[1]))
+        {
+            std::swap(quests[0], quests[1]);
+        }
+    }
+
     // The chain is done in order, so all of it before the next quest is done. The bonus can be done at any time;
     // it's done when it isn't offered anymore. The next quest is only the bonus when the chain is complete.
     constexpr Progress ProgressAt(std::uint32_t nextQuest, int resets, bool isBonusOpen)
@@ -181,8 +191,8 @@ namespace UI::Quests::Board
         return { 41, 388, 108, 26 };
     }
 
-    // Only the first quest of the list can be taken, and a bonus quest in the second row.
-    inline Target HitTest(int page, int questCount, std::uint32_t secondQuest, int x, int y)
+    // Only the next quest of the chain can be taken, and the bonus above it.
+    inline Target HitTest(int page, int questCount, std::uint32_t firstQuest, int x, int y)
     {
         if (FarewellRect().Contains(x, y))
             return Target::Farewell;
@@ -191,9 +201,9 @@ namespace UI::Quests::Board
         if (page + 1 < PageCount(questCount) && NextPageRect().Contains(x, y))
             return Target::NextPage;
         if (page == 0 && questCount > 0 && RowRect(0).Contains(x, y))
-            return Target::NextQuest;
-        if (page == 0 && questCount > 1 && IsBonus(secondQuest) && RowRect(1).Contains(x, y))
-            return Target::BonusQuest;
+            return Target::FirstRow;
+        if (page == 0 && questCount > 1 && IsBonus(firstQuest) && RowRect(1).Contains(x, y))
+            return Target::SecondRow;
         return Target::None;
     }
 }

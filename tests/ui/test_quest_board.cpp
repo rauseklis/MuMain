@@ -16,9 +16,9 @@ namespace
         return (101u << 16) | static_cast<std::uint32_t>(number);
     }
 
-    Target HitCentre(int page, int questCount, const Rect& rect, std::uint32_t secondQuest = Quest(3))
+    Target HitCentre(int page, int questCount, const Rect& rect, std::uint32_t firstQuest = Quest(0))
     {
-        return HitTest(page, questCount, secondQuest, rect.x + rect.width / 2, rect.y + rect.height / 2);
+        return HitTest(page, questCount, firstQuest, rect.x + rect.width / 2, rect.y + rect.height / 2);
     }
 }
 
@@ -66,9 +66,26 @@ TEST_CASE("with only the bonus left the chain is complete")
     CHECK(progress.doneInBlock == 9);
 }
 
-TEST_CASE("the bonus in the second row can be clicked")
+TEST_CASE("the bonus is listed above the quest of the chain")
 {
-    CHECK(HitCentre(0, 20, RowRect(1), Bonus(147)) == Target::BonusQuest);
+    std::uint32_t list[] = { Quest(0), Bonus(147), Quest(3) };
+    PutBonusFirst(list, 3);
+    CHECK(list[0] == Bonus(147));
+    CHECK(list[1] == Quest(0));
+    CHECK(list[2] == Quest(3));
+
+    std::uint32_t without[] = { Quest(0), Quest(3) };
+    PutBonusFirst(without, 2);
+    CHECK(without[0] == Quest(0));
+
+    std::uint32_t only[] = { Bonus(147), Quest(3) };
+    PutBonusFirst(only, 1);
+    CHECK(only[0] == Bonus(147));
+}
+
+TEST_CASE("below the bonus the quest of the chain can be clicked too")
+{
+    CHECK(HitCentre(0, 20, RowRect(1), Bonus(147)) == Target::SecondRow);
     CHECK(HitCentre(1, 20, RowRect(1), Bonus(147)) == Target::None);
     CHECK(HitCentre(0, 1, RowRect(1), Bonus(147)) == Target::None);
 }
@@ -89,7 +106,7 @@ TEST_CASE("the pages hold every quest of the list")
 
 TEST_CASE("only the next quest can be clicked")
 {
-    CHECK(HitCentre(0, 20, RowRect(0)) == Target::NextQuest);
+    CHECK(HitCentre(0, 20, RowRect(0)) == Target::FirstRow);
     CHECK(HitCentre(0, 20, RowRect(1)) == Target::None);
     CHECK(HitCentre(1, 20, RowRect(0)) == Target::None);
     CHECK(HitCentre(0, 0, RowRect(0)) == Target::None);

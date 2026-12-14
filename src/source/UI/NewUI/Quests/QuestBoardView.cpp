@@ -83,9 +83,10 @@ namespace
 
     void RenderProgress(const BoardView::State& state)
     {
-        // The bonus is listed first or second as long as it hasn't been done.
-        const bool isBonusOpen = Board::IsBonus(state.quests[0]) || (state.questCount > 1 && Board::IsBonus(state.quests[1]));
-        const Board::Progress progress = Board::ProgressAt(state.quests[0], static_cast<int>(CharacterAttribute->Resets), isBonusOpen);
+        // The bonus is on top as long as it hasn't been done, with the next quest of the chain below it.
+        const bool isBonusOpen = Board::IsBonus(state.quests[0]);
+        const DWORD next = isBonusOpen && state.questCount > 1 ? state.quests[1] : state.quests[0];
+        const Board::Progress progress = Board::ProgressAt(next, static_cast<int>(CharacterAttribute->Resets), isBonusOpen);
         RenderCount(state.window, StageBoxY, MapNameOfBlock(progress.block).c_str(), progress.doneInBlock, progress.inBlock);
         RenderCount(state.window, TotalBoxY, I18N::Game::QuestBoardDone, progress.done, progress.total);
     }
@@ -107,13 +108,13 @@ namespace
             complete ? I18N::Game::QuestStatusComplete : I18N::Game::QuestStatusOngoing, RowStateWidth, 0, RT3_SORT_RIGHT);
     }
 
-    // One row of the list; only the first open quest and the bonus can be taken, so they look like buttons.
+    // One row of the list; only the next quest of the chain and the bonus can be taken, so they look like buttons.
     void RenderRow(const BoardView::State& state, int entry, int row)
     {
         const Rect rect = Board::RowRect(row);
         const DWORD quest = state.quests[entry];
         const bool isBonus = Board::IsBonus(quest);
-        const bool isNext = entry == 0 || (entry == 1 && isBonus);
+        const bool isNext = entry == 0 || (entry == 1 && Board::IsBonus(state.quests[0]));
         const bool isTaken = isNext && (Board::IsRunning(quest) || Board::IsComplete(quest));
         if (isNext)
         {

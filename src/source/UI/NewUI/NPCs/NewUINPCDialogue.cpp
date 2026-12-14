@@ -97,8 +97,8 @@ bool CNewUINPCDialogue::UpdateQuestBoard()
     if (!SEASON3B::IsRelease(VK_LBUTTON))
         return false;
 
-    const DWORD secondQuest = m_nQuestCount > 1 ? m_adwQuestIndex[1] : 0;
-    const auto target = Board::HitTest(m_nBoardPage, m_nQuestCount, secondQuest, MouseX - m_Pos.x, MouseY - m_Pos.y);
+    const DWORD firstQuest = m_nQuestCount > 0 ? m_adwQuestIndex[0] : 0;
+    const auto target = Board::HitTest(m_nBoardPage, m_nQuestCount, firstQuest, MouseX - m_Pos.x, MouseY - m_Pos.y);
     if (target == Board::Target::None)
         return false;
 
@@ -114,11 +114,11 @@ bool CNewUINPCDialogue::UpdateQuestBoard()
     case Board::Target::Farewell:
         g_pNewUISystem->Hide(SEASON3B::INTERFACE_NPC_DIALOGUE);
         break;
-    case Board::Target::NextQuest:
-    case Board::Target::BonusQuest:
+    case Board::Target::FirstRow:
+    case Board::Target::SecondRow:
         if (m_bCanClick)
         {
-            m_nSelSelText = target == Board::Target::NextQuest ? 1 : 2;
+            m_nSelSelText = target == Board::Target::FirstRow ? 1 : 2;
             m_bCanClick = false;
             ProcessSelTextResult();
         }
@@ -575,6 +575,7 @@ void CNewUINPCDialogue::SetQuestListText(DWORD* adwSrcQuestIndex, int nIndexCoun
 
     ::memset(m_adwQuestIndex, 0, sizeof(DWORD) * ND_QUEST_INDEX_MAX_COUNT);
     ::memcpy(m_adwQuestIndex, adwSrcQuestIndex, sizeof(DWORD) * nIndexCount);
+    UI::Quests::Board::PutBonusFirst(m_adwQuestIndex, nIndexCount);
 
     m_nSelTextCount = nIndexCount + 1;
 
