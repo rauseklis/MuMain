@@ -38,6 +38,13 @@ add_test(
 )
 
 add_test(
+    NAME cursed_temple_closes_npc_dialog
+    COMMAND ${CMAKE_COMMAND}
+        -DMU_CURSED_TEMPLE_SOURCE=${CMAKE_SOURCE_DIR}/src/source/UI/NewUI/Events/NewUICursedTempleEnter.cpp
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/test_cursed_temple_close_npc.cmake
+)
+
+add_test(
     NAME npc_name_assets
     COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/test_npc_name_assets.py"
