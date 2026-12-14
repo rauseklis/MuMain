@@ -83,7 +83,9 @@ namespace
 
     void RenderProgress(const BoardView::State& state)
     {
-        const Board::Progress progress = Board::ProgressAt(state.quests[0], static_cast<int>(CharacterAttribute->Resets));
+        // The bonus is listed first or second as long as it hasn't been done.
+        const bool isBonusOpen = Board::IsBonus(state.quests[0]) || (state.questCount > 1 && Board::IsBonus(state.quests[1]));
+        const Board::Progress progress = Board::ProgressAt(state.quests[0], static_cast<int>(CharacterAttribute->Resets), isBonusOpen);
         RenderCount(state.window, StageBoxY, MapNameOfBlock(progress.block).c_str(), progress.doneInBlock, progress.inBlock);
         RenderCount(state.window, TotalBoxY, I18N::Game::QuestBoardDone, progress.done, progress.total);
     }

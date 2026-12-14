@@ -59,7 +59,7 @@ namespace UI::Quests::Board
         { 56, 10, 50, false }, { 63, 20, 50, false }, { 57, 20, 50, false },
     } };
 
-    // The progress through the chain of the set of the character's resets; the bonus quests don't count.
+    // The progress through the set of the character's resets: its chain and the bonus quest of its Kalima.
     struct Progress
     {
         int done;
@@ -110,9 +110,9 @@ namespace UI::Quests::Board
         return block >= 0 && block < static_cast<int>(Blocks.size()) ? Blocks[block].world : -1;
     }
 
-    // The quests are done in order, so all before the next one are done. The next quest is only a bonus when the
-    // chain is complete.
-    constexpr Progress ProgressAt(std::uint32_t nextQuest, int resets)
+    // The chain is done in order, so all of it before the next quest is done. The bonus can be done at any time;
+    // it's done when it isn't offered anymore. The next quest is only the bonus when the chain is complete.
+    constexpr Progress ProgressAt(std::uint32_t nextQuest, int resets, bool isBonusOpen)
     {
         const int scaled = std::min(resets, MaximumScaledResets);
         Progress progress{ 0, 0, BlockOf(nextQuest), 0, 0 };
@@ -120,16 +120,29 @@ namespace UI::Quests::Board
         {
             if (scaled < Blocks[i].minimumResets || scaled > Blocks[i].maximumResets)
                 continue;
-            const int quests = Blocks[i].isKalima ? QuestsPerBlock - 1 : QuestsPerBlock;
-            progress.total += quests;
+            const int chainQuests = Blocks[i].isKalima ? QuestsPerBlock - 1 : QuestsPerBlock;
+            const int bonusDone = Blocks[i].isKalima && !isBonusOpen ? 1 : 0;
+            progress.total += QuestsPerBlock;
+            progress.done += bonusDone;
             if (i < progress.block)
-                progress.done += quests;
+                progress.done += chainQuests;
             if (i == progress.block)
-                progress.inBlock = quests;
+            {
+                progress.inBlock = QuestsPerBlock;
+                progress.doneInBlock = InBlock(nextQuest) + bonusDone;
+            }
         }
 
-        progress.doneInBlock = IsBonus(nextQuest) ? progress.inBlock : InBlock(nextQuest);
-        progress.done = IsBonus(nextQuest) ? progress.total : progress.done + progress.doneInBlock;
+        if (IsBonus(nextQuest))
+        {
+            progress.done = progress.total - 1;
+            progress.doneInBlock = progress.inBlock - 1;
+        }
+        else
+        {
+            progress.done += InBlock(nextQuest);
+        }
+
         return progress;
     }
 

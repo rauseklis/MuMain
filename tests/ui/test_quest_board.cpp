@@ -34,24 +34,35 @@ TEST_CASE("the number of a quest tells its map and its place on it")
 
 TEST_CASE("the progress only counts the maps of the character's resets")
 {
-    CHECK(ProgressAt(Quest(0), 0).done == 0);
-    CHECK(ProgressAt(Quest(0), 0).total == 59);
-    CHECK(ProgressAt(Quest(42), 0).done == 14);
-    CHECK(ProgressAt(Quest(42), 0).doneInBlock == 4);
-    CHECK(ProgressAt(Quest(42), 0).inBlock == 10);
+    CHECK(ProgressAt(Quest(0), 0, true).done == 0);
+    CHECK(ProgressAt(Quest(0), 0, true).total == 60);
+    CHECK(ProgressAt(Quest(42), 0, true).done == 14);
+    CHECK(ProgressAt(Quest(42), 0, true).doneInBlock == 4);
+    CHECK(ProgressAt(Quest(42), 0, true).inBlock == 10);
     // Reset 1 skips Kalima 1 and the weak half of Tarkan: after four maps comes Kalima 2.
-    CHECK(ProgressAt(Quest(180), 1).done == 40);
-    CHECK(ProgressAt(Quest(180), 1).total == 59);
-    CHECK(ProgressAt(Quest(180), 1).inBlock == 9);
-    CHECK(ProgressAt(Quest(210), 1).done == 49);
-    CHECK(ProgressAt(Quest(0), 20).total == 139);
-    CHECK(ProgressAt(Quest(0), 200).total == 139);
+    CHECK(ProgressAt(Quest(180), 1, true).done == 40);
+    CHECK(ProgressAt(Quest(180), 1, true).total == 60);
+    CHECK(ProgressAt(Quest(180), 1, true).inBlock == 10);
+    CHECK(ProgressAt(Quest(210), 1, true).done == 49);
+    CHECK(ProgressAt(Quest(0), 20, true).total == 140);
+    CHECK(ProgressAt(Quest(0), 200, true).total == 140);
+}
+
+TEST_CASE("the bonus quest counts once it isn't offered anymore")
+{
+    // Done before the chain even started.
+    CHECK(ProgressAt(Quest(0), 0, false).done == 1);
+    CHECK(ProgressAt(Quest(0), 0, false).doneInBlock == 0);
+    // While on its map, and after it.
+    CHECK(ProgressAt(Quest(180), 1, false).doneInBlock == 1);
+    CHECK(ProgressAt(Quest(210), 1, false).done == 50);
 }
 
 TEST_CASE("with only the bonus left the chain is complete")
 {
-    const Progress progress = ProgressAt(Bonus(147), 0);
-    CHECK(progress.done == progress.total);
+    const Progress progress = ProgressAt(Bonus(147), 0, true);
+    CHECK(progress.done == progress.total - 1);
+    CHECK(progress.inBlock == 10);
     CHECK(progress.doneInBlock == 9);
 }
 
