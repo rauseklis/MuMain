@@ -83,6 +83,24 @@ TEST_CASE("the bonus is listed above the quest of the chain")
     CHECK(only[0] == Bonus(147));
 }
 
+TEST_CASE("the list only keeps the quests of the map of the next quest")
+{
+    // The last two of the first map, then two of the second; the bonus on top belongs to Kalima.
+    std::uint32_t list[] = { Bonus(147), Quest(24), Quest(27), Quest(30), Quest(33) };
+    CHECK(KeepCurrentMap(list, 5) == 3);
+    CHECK(list[0] == Bonus(147));
+    CHECK(list[1] == Quest(24));
+    CHECK(list[2] == Quest(27));
+
+    std::uint32_t without[] = { Quest(31), Quest(33), Quest(60) };
+    CHECK(KeepCurrentMap(without, 3) == 2);
+    CHECK(without[1] == Quest(33));
+
+    std::uint32_t only[] = { Bonus(147) };
+    CHECK(KeepCurrentMap(only, 1) == 1);
+    CHECK(KeepCurrentMap(only, 0) == 0);
+}
+
 TEST_CASE("below the bonus the quest of the chain can be clicked too")
 {
     CHECK(HitCentre(0, 20, RowRect(1), Bonus(147)) == Target::SecondRow);

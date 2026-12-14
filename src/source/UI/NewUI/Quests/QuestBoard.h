@@ -120,6 +120,21 @@ namespace UI::Quests::Board
         }
     }
 
+    // The list only shows the map which the counts above it are about: the bonus and the quests of the map of the
+    // next quest of the chain. Returns the number of entries which are left.
+    template <typename QuestIndex>
+    int KeepCurrentMap(QuestIndex* quests, int count)
+    {
+        const int next = count > 1 && IsBonus(quests[0]) ? 1 : 0;
+        if (count <= next)
+            return count;
+
+        const int block = BlockOf(quests[next]);
+        const auto end = std::remove_if(quests + next, quests + count,
+            [block](QuestIndex quest) { return BlockOf(quest) != block; });
+        return static_cast<int>(end - quests);
+    }
+
     // The chain is done in order, so all of it before the next quest is done. The bonus can be done at any time;
     // it's done when it isn't offered anymore. The next quest is only the bonus when the chain is complete.
     constexpr Progress ProgressAt(std::uint32_t nextQuest, int resets, bool isBonusOpen)
