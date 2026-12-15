@@ -9,6 +9,7 @@
 #include "Render/Effects/WeaponTrailTiming.h"
 #include "Render/Effects/SkillEffectTiming.h"
 #include "GameLogic/NPCs/MonsterDash.h"
+#include "GameLogic/NPCs/ResetMaster.h"
 #include "Render/Items/RoyalMaceFlames.h"
 #include "Render/Items/ArchangelWeaponGlow.h"
 #include "Engine/Object/ArenaWarriors.h"
@@ -3597,6 +3598,9 @@ void EtcStopAnimationSetting(CHARACTER* c, OBJECT* o)
             {
                 switch (o->Type)
                 {
+                case MODEL_NPC_RESET_MASTER:
+                    GameLogic::NPCs::ResetMaster::ChooseNextAction(o);
+                    break;
                 case MODEL_WEDDING_NPC:
                     if ((rand() % 16 < 4) && o->SubType == 0)
                     {
@@ -9135,6 +9139,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
         }
     }
 
+    GameLogic::NPCs::ResetMaster::RenderGlow(o);
+
     if (o->Type == MODEL_NPC_CHERRYBLOSSOM)
     {
         vec3_t vRelativePos, vtaWorldPos, vLight, vLight1, vLight2;
@@ -13310,7 +13316,7 @@ void Setting_Monster(CHARACTER* c, EMonsterType Type, int PositionX, int Positio
 
 namespace
 {
-// Raymond the Reset Master wears the Great Dragon set, with the glow of a +9 item.
+// Without his own model, Raymond the Reset Master wears the Great Dragon set, with the glow of a +9 item.
 constexpr int RESET_MASTER_ITEM_LEVEL = 9;
 // Added to the light on his body, so the set keeps its own colours and gets an emerald tone on top.
 constexpr float RESET_MASTER_TINT_RED = 0.0f;
@@ -14791,11 +14797,16 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         c->Object.m_bRenderShadow = false;
         break;
     case MONSTER_LEO_THE_HELPER:
-        c = CreateCharacter(Key, MODEL_PLAYER, PositionX, PositionY);
-        wcscpy(c->ID, L"HelperName");
-        DressResetMaster(c);
-        SetCharacterScale(c);
-        c->Object.m_bpcroom = true;
+        c = GameLogic::NPCs::ResetMaster::Create(Key, PositionX, PositionY);
+        if (c == nullptr)
+        {
+            // His model is missing or broken: show him as a player in the Great Dragon set, as before.
+            c = CreateCharacter(Key, MODEL_PLAYER, PositionX, PositionY);
+            wcscpy(c->ID, L"HelperName");
+            DressResetMaster(c);
+            SetCharacterScale(c);
+            c->Object.m_bpcroom = true;
+        }
         break;
     case MONSTER_LUKE_THE_HELPER:
     case MONSTER_HELPER_ELLEN:

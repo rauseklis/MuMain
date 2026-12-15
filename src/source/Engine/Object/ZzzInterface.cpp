@@ -37,6 +37,7 @@
 #include "GameLogic/Quests/CSQuest.h"
 #include "GameLogic/Items/CSItemOption.h"
 #include "GameLogic/NPCs/npcBreeder.h"
+#include "GameLogic/NPCs/ResetMaster.h"
 #include "GameLogic/Pets/GIPetManager.h"
 #include "Character/CSParts.h"
 #include "UI/Legacy/UIMapName.h"	// rozy
@@ -1544,11 +1545,13 @@ void Action(CHARACTER* c, OBJECT* o, bool Now)
 			}
 
 			if (TargetNpc == -1)
-				break;
+                break;
 
-			// === Rozpoznanie napotkanego NPC ===
-			const int npcIndex = 205;
-			const int monsterIndex = CharactersClient[TargetNpc].MonsterIndex;
+            GameLogic::NPCs::ResetMaster::RememberTalkTarget(CharactersClient[TargetNpc].Key);
+
+            // === Rozpoznanie napotkanego NPC ===
+            const int npcIndex = 205;
+            const int monsterIndex = CharactersClient[TargetNpc].MonsterIndex;
 
 			if (monsterIndex >= npcIndex)
 			{

@@ -1352,6 +1352,7 @@ enum
     // npc
 
     MODEL_NPC_BEGIN = MODEL_MONSTER_END,
+    MODEL_NPC_RESET_MASTER = MODEL_NPC_BEGIN, // the first slot was free; the ids below keep their numbers
     MODEL_MERCHANT_FEMALE,
     MODEL_MERCHANT_MAN,
     MODEL_MERCHANT_GIRL,
