@@ -574,6 +574,9 @@ void OpenNpc(int Type)
     Data::Models::RememberModelForMap(gMapManager.WorldActive, {Data::Models::PreloadKind::Npc, Type});
     switch (Type)
     {
+    case MODEL_NPC_RESET_MASTER:
+        gLoadData.AccessModel(MODEL_NPC_RESET_MASTER, L"Data\\Npc\\", L"Raymond");
+        break;
     case MODEL_MERCHANT_FEMALE:
         gLoadData.AccessModel(MODEL_MERCHANT_FEMALE, L"Data\\Npc\\", L"Female", 1);
 

@@ -2,6 +2,7 @@
 #include "UI/NewUI/ResetNpc/NewUIResetNpcWindow.h"
 
 #include "Audio/DSPlaySound.h"
+#include "GameLogic/NPCs/ResetMaster.h"
 #include "Network/Server/SocketSystem.h"
 #include "UI/Legacy/UIControls.h"
 #include "UI/NewUI/AuctionHouse/AuctionChrome.h"
@@ -159,6 +160,7 @@ void SEASON3B::CNewUIResetNpcWindow::SetState(const ResetNpc::State& state)
             return;
         }
         g_pNewUISystem->Show(SEASON3B::INTERFACE_RESET_NPC);
+        GameLogic::NPCs::ResetMaster::Greet();
     }
 
     // A refusal carries no numbers: keep what the window shows and only say why.

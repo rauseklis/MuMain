@@ -37,6 +37,7 @@
 #include "GameLogic/Quests/CSQuest.h"
 #include "GameLogic/Items/CSItemOption.h"
 #include "GameLogic/NPCs/npcBreeder.h"
+#include "GameLogic/NPCs/ResetMaster.h"
 #include "GameLogic/Pets/GIPetManager.h"
 #include "Character/CSParts.h"
 #include "UI/Legacy/UIMapName.h"	// rozy
@@ -3222,6 +3223,7 @@ void MoveHero()
                 TargetX = (int)(CharactersClient[ActionTarget].Object.Position[0] / TERRAIN_SCALE);
                 TargetY = (int)(CharactersClient[ActionTarget].Object.Position[1] / TERRAIN_SCALE);
                 TargetNpc = ActionTarget;
+                GameLogic::NPCs::ResetMaster::RememberTalkTarget(ActionTarget);
                 TargetType = CharactersClient[ActionTarget].Object.Type;
                 TargetAngle = CharactersClient[ActionTarget].Object.Angle[2];
 

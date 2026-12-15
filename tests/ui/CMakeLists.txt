@@ -160,6 +160,18 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME reset_master_tests
+    SOURCES
+        test_reset_master.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+
+target_compile_definitions(reset_master_tests PRIVATE
+    MU_RESET_MASTER_ASSETS="${CMAKE_SOURCE_DIR}/src/bin"
+)
+
+mu_add_test(
     NAME cherry_blossom_stacking_tests
     SOURCES
         test_cherry_blossom_stacking.cpp
