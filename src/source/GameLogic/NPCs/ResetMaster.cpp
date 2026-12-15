@@ -60,9 +60,10 @@ void ChooseNextAction(OBJECT* o)
     SetAction(o, startReversal ? ActionReversal : ActionIdle);
 }
 
-void RememberTalkTarget(int key)
+void RememberTalkTarget(int characterIndex)
 {
-    s_talkTargetKey = key;
+    const bool valid = characterIndex >= 0 && characterIndex < MAX_CHARACTERS_CLIENT;
+    s_talkTargetKey = valid ? CharactersClient[characterIndex].Key : NoTalkTarget;
 }
 
 void RenderGlow(OBJECT* o)

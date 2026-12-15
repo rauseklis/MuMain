@@ -85,7 +85,7 @@ TEST_CASE_FIXTURE(Fixture, "a flourish or bow goes back to idle, and idle someti
 
 TEST_CASE_FIXTURE(Fixture, "he bows once per talk, and only the Reset Master who is still there")
 {
-    Npc::RememberTalkTarget(TalkKey);
+    Npc::RememberTalkTarget(0); // the index of the fixture NPC, whose key is TalkKey
     Npc::Greet();
     CHECK(Object().CurrentAction == Npc::ActionGreeting);
 
@@ -93,14 +93,14 @@ TEST_CASE_FIXTURE(Fixture, "he bows once per talk, and only the Reset Master who
     Npc::Greet();
     CHECK(Object().CurrentAction == Npc::ActionIdle);
 
-    Npc::RememberTalkTarget(TalkKey);
+    Npc::RememberTalkTarget(0); // the index of the fixture NPC, whose key is TalkKey
     Object().Live = false;
     Npc::Greet();
     CHECK(Object().CurrentAction == Npc::ActionIdle);
 
     Object().Live = true;
     Object().Type = MODEL_PLAYER;
-    Npc::RememberTalkTarget(TalkKey);
+    Npc::RememberTalkTarget(0); // the index of the fixture NPC, whose key is TalkKey
     Npc::Greet();
     CHECK(Object().CurrentAction == Npc::ActionIdle);
 }

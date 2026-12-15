@@ -22,8 +22,9 @@ CHARACTER* Create(int key, int positionX, int positionY);
 /// Picks the clip which follows a finished one. Does nothing for other objects.
 void ChooseNextAction(OBJECT* o);
 
-/// Remembers which NPC the player last talked to: the server's answer which opens the reset window does not name it.
-void RememberTalkTarget(int key);
+/// Remembers which NPC the player last talked to, by its index in CharactersClient (-1 for none): the server's answer
+/// which opens the reset window does not name it.
+void RememberTalkTarget(int characterIndex);
 
 /// Soft cyan glow on the moonstone and the hourglass, once per rendered frame. Does nothing for other objects.
 void RenderGlow(OBJECT* o);

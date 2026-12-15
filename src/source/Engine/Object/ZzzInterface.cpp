@@ -1545,13 +1545,11 @@ void Action(CHARACTER* c, OBJECT* o, bool Now)
 			}
 
 			if (TargetNpc == -1)
-                break;
+				break;
 
-            GameLogic::NPCs::ResetMaster::RememberTalkTarget(CharactersClient[TargetNpc].Key);
-
-            // === Rozpoznanie napotkanego NPC ===
-            const int npcIndex = 205;
-            const int monsterIndex = CharactersClient[TargetNpc].MonsterIndex;
+			// === Rozpoznanie napotkanego NPC ===
+			const int npcIndex = 205;
+			const int monsterIndex = CharactersClient[TargetNpc].MonsterIndex;
 
 			if (monsterIndex >= npcIndex)
 			{
@@ -3225,6 +3223,7 @@ void MoveHero()
                 TargetX = (int)(CharactersClient[ActionTarget].Object.Position[0] / TERRAIN_SCALE);
                 TargetY = (int)(CharactersClient[ActionTarget].Object.Position[1] / TERRAIN_SCALE);
                 TargetNpc = ActionTarget;
+                GameLogic::NPCs::ResetMaster::RememberTalkTarget(ActionTarget);
                 TargetType = CharactersClient[ActionTarget].Object.Type;
                 TargetAngle = CharactersClient[ActionTarget].Object.Angle[2];
 
