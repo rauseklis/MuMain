@@ -20,6 +20,9 @@
 #include <execution>
 #include <algorithm>
 #include <span>
+#include <array>
+#include <cstring>
+#include <glm/glm.hpp>
 #include "UI/Chat/Chat.h"
 #include "Core/Globals/_enum.h"
 #ifdef _WIN32
@@ -8529,6 +8532,530 @@ void RenderEye(OBJECT* o, int Left, int Right, float fSize = 1.0f)
     VectorCopy(Position, o->EyeLeft);
 }
 
+namespace
+{
+namespace LordPonytail
+{
+using Point = glm::vec3;
+constexpr int headJoint = 20;
+constexpr int lightLayer = 0;
+constexpr int blendLayer = 1;
+constexpr int sections = 20;
+constexpr int sides = 10;
+constexpr int strandMesh = 4;
+constexpr int claspMesh = 5;
+constexpr float claspHeight = 17.2f;
+constexpr float claspBack = 15.1f;
+
+int StrandTexture(int type, const BMD& model)
+{
+    constexpr int lord = static_cast<int>(MODEL_BODY_HELM) + SKIN_CLASS_DARK_LORD;
+    constexpr int emperor = static_cast<int>(MODEL_BODY_HELM) + SKIN_CLASS_LORDEMPEROR;
+    if ((type != lord && type != emperor) || model.NumMeshs != claspMesh + 1 || !model.Textures || !model.IndexTexture)
+    {
+        return -1;
+    }
+    constexpr char front[] = "hair_cc5_2.tga";
+    constexpr char rear[] = "hair_cc5_3.tga";
+    constexpr char clasp[] = "skin_cc5_1.jpg";
+    if (std::strncmp(model.Textures[strandMesh].FileName, front, sizeof(front)) != 0 ||
+        std::strncmp(model.Textures[strandMesh - 1].FileName, rear, sizeof(rear)) != 0 ||
+        std::strncmp(model.Textures[claspMesh].FileName, clasp, sizeof(clasp)) != 0)
+    {
+        return -1;
+    }
+    const auto texture = model.IndexTexture[strandMesh];
+    return texture == BITMAP_UNKNOWN ? -1 : static_cast<int>(texture);
+}
+
+Point HeadPoint(OBJECT* owner, float up, float back, float lateral)
+{
+    vec3_t offset = {up, -back, lateral};
+    vec3_t p;
+    Models[owner->Type].TransformPosition(owner->BoneTransform[headJoint], offset, p, true);
+    return {p[0], p[1], p[2]};
+}
+
+Point RowCenter(CPhysicsCloth& cloth, int row)
+{
+    const int width = cloth.GetHorizontalCount();
+    Point center(0.f);
+    for (int col = 0; col < width; ++col)
+    {
+        vec3_t p;
+        cloth.GetRenderPosition(row * width + col, &p);
+        center += Point(p[0], p[1], p[2]);
+    }
+    return center / static_cast<float>(width);
+}
+
+using Path = std::array<Point, sections + 1>;
+constexpr std::array<float, sections + 1> radius = {3.48f, 3.79f, 4.19f, 4.62f, 5.14f, 5.53f, 5.85f,
+                                                    6.07f, 6.14f, 6.08f, 5.91f, 5.70f, 5.42f, 5.10f,
+                                                    4.79f, 4.34f, 3.84f, 3.22f, 2.45f, 1.51f, .18f};
+constexpr float stepLength = 3.8f;
+
+float Ease(float x)
+{
+    x = std::clamp(x, 0.f, 1.f);
+    return x * x * (3.f - 2.f * x);
+}
+
+Point UnitOr(Point v, Point fallback)
+{
+    const float d = glm::dot(v, v);
+    return d > .000001f ? v / sqrtf(d) : fallback;
+}
+
+struct Back
+{
+    Point origin, up, rear;
+    bool emperor;
+
+    // A smooth envelope in upper-spine coordinates. The two HD collars have
+    // different depths. Ease over the shoulder blades and out around the belt.
+    float Surface(float height) const
+    {
+        const float shoulder = Ease((height + 6.f) / 22.f) * Ease((44.f - height) / 23.f);
+        const float waist = Ease((-height - 2.f) / 22.f);
+        const float belt = Ease((-height - 1.f) / 10.f) * Ease((height + 23.f) / 10.f);
+        return emperor ? 11.90f + 2.64f * shoulder + .80f * waist + 1.12f * belt
+                       : 9.77f + 1.49f * shoulder + 4.85f * waist + 1.55f * belt;
+    }
+};
+
+Back Torso(OBJECT* owner, Point anchor, float scale, bool emperor)
+{
+    const auto at = [&](float up, float rear)
+    {
+        vec3_t local = {up, -rear, 0.f}, world;
+        Models[owner->Type].TransformPosition(owner->BoneTransform[18], local, world, true);
+        return (Point(world[0], world[1], world[2]) - anchor) / scale;
+    };
+    const auto origin = at(0.f, 0.f);
+    return {origin, UnitOr(at(8.f, 0.f) - origin, {0, 0, 1}), UnitOr(at(0.f, 8.f) - origin, {0, 1, 0}), emperor};
+}
+
+// Each free row carries a different phase of the original 25 Hz cloth motion.
+// Read the interpolated positions. Preserve bends even if the end stays still.
+using Rows = std::array<Point, 5>;
+Rows ReadRows(CPhysicsCloth* cloth, float scale)
+{
+    Rows flow;
+    flow.fill(Point(0.f));
+    for (int layer : {lightLayer, blendLayer})
+    {
+        auto& sheet = cloth[layer];
+        const Point base = RowCenter(sheet, 0);
+        for (int i = 1; i <= 4; ++i)
+        {
+            const int row = (i * (sheet.GetVerticalCount() - 1) + 2) / 4;
+            const float weight = layer == lightLayer ? .42f : .58f;
+            flow[i] += (RowCenter(sheet, row) - base) * (weight / scale);
+        }
+    }
+    return flow;
+}
+
+// 0 while the wearer stands, 1 at a full walk or run, eased so that starting and stopping are not abrupt.
+// Must run before Follow, which moves the history's clock on.
+float Gait(const OBJECT* owner, CPhysicsCloth::HairMotion& history, double now)
+{
+    constexpr float fullSpeed = 220.f;
+    constexpr float responseMs = 180.f;
+    const double ms = now - history.lastMs;
+    if (history.lastMs < 0.0 || ms < 0.0 || ms > 250.0)
+    {
+        history.gait = 0.f;
+    }
+    else if (ms > 0.0)
+    {
+        const float dx = owner->Position[0] - history.lastPosition[0];
+        const float dy = owner->Position[1] - history.lastPosition[1];
+        const float speed = sqrtf(dx * dx + dy * dy) * 1000.f / static_cast<float>(ms);
+        const float target = std::min(1.f, speed / fullSpeed);
+        history.gait += (target - history.gait) * (1.f - expf(-static_cast<float>(ms) / responseMs));
+    }
+    history.lastPosition = {owner->Position[0], owner->Position[1]};
+    return history.gait;
+}
+
+// One short history per owner, stored on the first cloth. A longer response
+// time toward the tip lets the curl travel after a turn or sudden stop.
+void Follow(Rows& flow, CPhysicsCloth::HairMotion& history, double now)
+{
+    const double ms = now - history.lastMs;
+    const bool reset = history.lastMs < 0.0 || ms < 0.0 || ms > 250.0;
+    history.lastMs = now;
+    for (int j = 1; j <= 4; ++j)
+    {
+        const float response = 39.f + 29.f * j;
+        const float amount = reset ? 1.f : 1.f - expf(-static_cast<float>(ms) / response);
+        auto& v = history.rows[j - 1];
+        for (int k = 0; k < 3; ++k)
+        {
+            v[k] += (flow[j][k] - v[k]) * amount;
+            flow[j][k] = v[k];
+        }
+    }
+}
+
+// Interpolate the four segment directions with a cubic B-spline. These
+// directions have already inherited the simulation's inertia and collisions.
+Point Current(const Rows& flow, float t)
+{
+    const float u = 3.f * t;
+    const int i = std::min(2, static_cast<int>(u));
+    const float a = u - i, b = 1.f - a;
+    const auto segment = [&](int k)
+    {
+        const int j = std::clamp(k, 0, 3);
+        return flow[j + 1] - flow[j];
+    };
+    return (segment(i - 1) * (b * b * b) + segment(i) * (4.f - 6.f * a * a + 3.f * a * a * a) +
+            segment(i + 1) * (4.f - 6.f * b * b + 3.f * b * b * b) + segment(i + 2) * (a * a * a)) /
+           6.f;
+}
+
+Path MakePath(Point anchor, Point back, Point side, const Back& body, const Rows& flow, float gait, float scale,
+              float seconds)
+{
+    const Point down(0.f, 0.f, -1.f);
+    const Point drag(flow[4].x, flow[4].y, 0.f);
+    const float speed = glm::length(drag);
+    const float air = Ease(speed / 36.f);
+    const float lift = Ease((speed + .24f * (flow[4].z + 43.f) - 47.f) / 25.f);
+    const auto trail = UnitOr(drag, back);
+    const Point crosswind = UnitOr(glm::cross(trail, -down), side);
+    const Point fall = UnitOr(down - .46f * body.up, down);
+    const Point bend = UnitOr(fall - back * glm::dot(back, fall), -body.up);
+    // The first few sections round the narrow clasp. Further down, the
+    // direction comes from the two cloths, gravity and the wearer's back.
+    constexpr std::array<float, 6> angle = {.145f, .517f, .891f, 1.265f, 1.595f, 1.85f};
+    // The root swings from side to side and bounces with the steps, and barely stirs at rest.
+    const float swing = .045f * sinf(1.6f * seconds) + gait * .48f * sinf(8.4f * seconds);
+    const float bounce = gait * .15f * sinf(16.8f * seconds);
+    const float extended = std::max(Ease(gait), lift);
+    Path line;
+    line[0] = anchor;
+    Point p(0.f), previous = back;
+    for (int i = 0; i < sections; ++i)
+    {
+        const float t = (i + .5f) / sections;
+        const float wave = seconds * 2.28f - 4.20f * t;
+        const Point local = Current(flow, t);
+        const Point shear = (Point(local.x, local.y, 0.f) - .25f * drag) / 17.5f;
+        const float gust = air * (.14f + .24f * sinf(wave) + .105f * sinf(.59f * wave + 1.7f));
+        const float drive = std::clamp(
+            .77f * lift + gust * (1.f - .57f * lift) + .105f * lift * sinf(3.76f * seconds - t * 4.7f), 0.f, .98f);
+        const float sweep =
+            air * (.31f * sinf(1.73f * seconds - 3.65f * t) + .13f * sinf(3.12f * seconds - 5.15f * t)) * t;
+        const float depth = glm::dot(p - body.origin, body.rear);
+        const float height = glm::dot(p - body.origin, body.up);
+        const float target = body.Surface(height) + radius[i] * .94f;
+        const float settle = std::clamp((target - depth) * .125f, -.57f, .52f);
+        const auto weight = UnitOr(fall + body.rear * settle, fall);
+        const auto draft = UnitOr(trail + .43f * down, fall);
+        const auto drift = .48f * shear + crosswind * sweep;
+        Point dir = UnitOr(weight * (1.f - drive) + draft * drive + drift, fall);
+        if (i < 6)
+        {
+            const float reach = (i + 1) / 6.f;
+            const float pitch = angle[i] * (1.f - .88f * extended) - bounce * reach;
+            const Point arc = UnitOr(back * cosf(pitch) + bend * sinf(pitch) + side * (swing * reach), back);
+            const float held = Ease((i - 1.5f) / 4.5f);
+            const float release = held + (1.f - held) * .55f * extended;
+            dir = UnitOr(arc * (1.f - release) + dir * release, arc);
+        }
+        // Ease the turn out of the clasp rather than folding the first rings.
+        const float angleCos = glm::dot(dir, previous);
+        if (angleCos < .927f)
+        {
+            const Point turn = UnitOr(dir - angleCos * previous, bend);
+            dir = UnitOr(.927f * previous + .37506133f * turn, previous);
+        }
+        // Keep arc length through lift and turns. Constrain the inward
+        // component only, so the free length can slide across the coat.
+        if (i >= 3)
+        {
+            const float nextHeight = height + stepLength * glm::dot(dir, body.up);
+            const float floor = body.Surface(nextHeight) + radius[i + 1] * .94f;
+            const float limit = std::clamp((floor - depth) / stepLength, -.97f, .68f);
+            const float inward = glm::dot(dir, body.rear);
+            if (inward < limit)
+            {
+                const Point slip = UnitOr(dir - inward * body.rear, -body.up);
+                dir = slip * sqrtf(1.f - limit * limit) + body.rear * limit;
+            }
+        }
+        previous = dir;
+        p += stepLength * dir;
+        line[i + 1] = anchor + scale * p;
+    }
+    return line;
+}
+
+std::uint32_t Tint(float r, float g, float b)
+{
+    const auto byte = [](float v) { return static_cast<std::uint32_t>(std::clamp(v, 0.f, 1.f) * 255.f); };
+    return 0xff000000u | (byte(b) << 16) | (byte(g) << 8) | byte(r);
+}
+
+mu::Vertex3D Vertex(Point p, float u, float v, std::uint32_t color)
+{
+    return {p.x, p.y, p.z, 0.f, 0.f, 1.f, u, v, color};
+}
+
+// Subdivide just the high-curvature arc beside the clasp.
+constexpr int extra = 6;
+constexpr int rings = sections + extra + 1;
+std::array<Point, rings> Refine(const Path& line)
+{
+    std::array<Point, rings> points;
+    for (int i = 0; i < extra; ++i)
+    {
+        points[2 * i] = line[i];
+        const Point left = i > 0 ? line[i - 1] : 2.f * line[i] - line[i + 1];
+        points[2 * i + 1] = .5f * (line[i] + line[i + 1]) + ((line[i] - left) + (line[i + 1] - line[i + 2])) * .0625f;
+    }
+    for (int i = extra; i <= sections; ++i)
+    {
+        points[i + extra] = line[i];
+    }
+    return points;
+}
+
+template <int columns> void DrawStrip(const std::array<mu::Vertex3D, rings*(columns + 1)>& grid, int texture)
+{
+    std::array<mu::Vertex3D, (rings - 1) * columns * 4> vertices;
+    int next = 0;
+    for (int row = 0; row < rings - 1; ++row)
+    {
+        for (int col = 0; col < columns; ++col)
+        {
+            int k = row * (columns + 1) + col;
+            vertices[next++] = grid[k];
+            vertices[next++] = grid[k + 1];
+            vertices[next++] = grid[k + columns + 2];
+            vertices[next++] = grid[k + columns + 1];
+        }
+    }
+    BindTexture(texture);
+    mu::GetRenderer().RenderQuad3D(vertices, 0);
+}
+
+// Silver strands use the head's actual hair material. Each ring faces along
+// the same curve as the luminous surface and the pulsing native lights.
+void Draw(const Path& line, Point side, int texture, float scale, float seconds)
+{
+    constexpr float turn = 6.28318531f;
+    std::array<mu::Vertex3D, rings*(sides + 1)> hair, blend;
+    // Match the native light cadence. A wider falloff carries the glow
+    // outside the opaque hair, even from the side.
+    const float pulse = 1.f + .25f * sinf(seconds);
+    // Keep the billboard centers just behind the hair in camera space.
+    // Otherwise their planes cut bright horizontal bands across the tip.
+    const auto& view = g_Camera.Matrix[2];
+    const Point haloDepth = UnitOr(Point(view[0], view[1], view[2]), {0, 0, 1}) * (-9.f * scale);
+    Point across = side;
+    const auto points = Refine(line);
+    for (int r = 0; r < rings; ++r)
+    {
+        const Point tangent = UnitOr(points[std::min(r + 1, rings - 1)] - points[std::max(r - 1, 0)], {0, 0, -1});
+        const Point fallback = fabsf(tangent.z) < .85f ? Point(0, 0, 1) : Point(0, 1, 0);
+        const Point normal = UnitOr(glm::cross(tangent, across), glm::normalize(glm::cross(tangent, fallback)));
+        const Point width = glm::cross(normal, tangent);
+        across = width;
+        const int j = r < 2 * extra ? r / 2 : r - extra;
+        const bool mid = r < 2 * extra && r % 2 == 1;
+        const float t = (j + (mid ? .5f : 0.f)) / sections;
+        const float size = (mid ? .5f * (radius[j] + radius[j + 1]) : radius[j]) * scale;
+        for (int i = 0; i <= sides; ++i)
+        {
+            const float u = static_cast<float>(i) / sides;
+            const float a = u * turn + .46f * t;
+            const Point dir = width * cosf(a) + normal * sinf(a);
+            const float shade = .795f + .11f * dir.z + .078f * cosf(a * 3.f);
+            const auto offset = size * dir * (1.f + .064f * cosf(a * 5.f + t * 3.f));
+            const auto glow =
+                pulse * (.245f + .095f * sinf(t * 3.14159265f) + .115f * t * t) * (1.f + .28f * cosf(3.f * a));
+            const int k = r * (sides + 1) + i;
+            hair[k] = Vertex(points[r] + offset, .023f + .95f * u, .068f + .537f * t,
+                             Tint(shade * .97f, shade, shade * 1.07f));
+            blend[k] = Vertex(points[r] + 1.035f * offset, .48f + .23f * sinf(a), .06f + .89f * t,
+                              Tint(glow * .90f, glow * .95f, glow));
+        }
+        if (!mid && j > 0 && j < sections)
+        {
+            const float intensity = pulse * (.365f - .165f * t) * (.48f + .52f * Ease(t * 5.f));
+            vec3_t rgb = {intensity * .94f, intensity * .97f, intensity};
+            const auto light = points[r] + haloDepth;
+            vec3_t p = {light.x, light.y, light.z};
+            CreateSprite(BITMAP_LIGHT, p, (.615f + .515f * t) * scale, rgb, nullptr);
+        }
+    }
+    EnableAlphaTest();
+    DrawStrip<sides>(hair, texture);
+    EnableAlphaBlend();
+    constexpr int glowTexture = BITMAP_ROBE + 6;
+    DrawStrip<sides>(blend, glowTexture);
+}
+
+// Makes the hair on the head glow with the ponytail: the hair meshes are drawn once more unlit, fading in and
+// out with the same pulse, and a few soft lights behind the head carry the glow past its outline.
+void RenderHeadGlow(OBJECT* owner, BMD& model)
+{
+    constexpr char hairPrefix[] = "hair_cc5_";
+    const float pulse = 1.f + .25f * sinf(WorldTime * .001f);
+
+    vec3_t bodyLight;
+    VectorCopy(model.BodyLight, bodyLight);
+    const bool lightEnable = model.LightEnable;
+    Vector(.94f, .97f, 1.f, model.BodyLight);
+    model.LightEnable = false;
+    const float strength = std::min(.98f, .38f * pulse) * owner->Alpha;
+    for (int mesh = 0; mesh < model.NumMeshs; ++mesh)
+    {
+        if (std::strncmp(model.Textures[mesh].FileName, hairPrefix, sizeof(hairPrefix) - 1) == 0)
+        {
+            model.RenderMesh(mesh, RENDER_TEXTURE, strength);
+        }
+    }
+    const float shine = .26f * pulse * owner->Alpha;
+    Vector(shine * .90f, shine * .95f, shine, model.BodyLight);
+    for (int mesh = 0; mesh < model.NumMeshs; ++mesh)
+    {
+        if (std::strncmp(model.Textures[mesh].FileName, hairPrefix, sizeof(hairPrefix) - 1) == 0)
+        {
+            model.RenderMesh(mesh, RENDER_TEXTURE | RENDER_BRIGHT, 1.f, -1, 1.f, 0.f, 0.f, BITMAP_ROBE + 6);
+        }
+    }
+    model.LightEnable = lightEnable;
+    VectorCopy(bodyLight, model.BodyLight);
+
+    // Up, back and sideways from head joint 20, in player units.
+    constexpr std::array<Point, 8> halos = {{{34.f, 2.f, 0.f},
+                                             {30.f, 4.f, 10.f},
+                                             {30.f, 4.f, -10.f},
+                                             {21.f, 6.f, 14.f},
+                                             {21.f, 6.f, -14.f},
+                                             {24.f, 15.f, 0.f},
+                                             {15.f, 14.f, 0.f},
+                                             {10.f, 10.f, 0.f}}};
+    const auto& view = g_Camera.Matrix[2];
+    const Point depth = UnitOr(Point(view[0], view[1], view[2]), {0, 0, 1}) * -9.f;
+    const float intensity = .16f * pulse * owner->Alpha;
+    for (const auto& halo : halos)
+    {
+        const auto light = HeadPoint(owner, halo.x, halo.y, halo.z) + depth;
+        vec3_t rgb = {intensity * .94f, intensity * .97f, intensity};
+        vec3_t p = {light.x, light.y, light.z};
+        CreateSprite(BITMAP_LIGHT, p, .82f, rgb, nullptr);
+    }
+}
+
+// A Dark Lord helmet model brings its own face and hair as separate meshes next to the helmet itself. These are
+// the textures those meshes use, across all of the class's helmets.
+bool StartsWithIgnoringCase(const char* name, const char* prefix)
+{
+    for (; *prefix != '\0'; ++name, ++prefix)
+    {
+        const char c = *name >= 'A' && *name <= 'Z' ? static_cast<char>(*name - 'A' + 'a') : *name;
+        if (c != *prefix)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool HasBuiltInHair(const BMD& model)
+{
+    if (!model.Textures || !model.IndexTexture)
+    {
+        return false;
+    }
+    for (int mesh = 0; mesh < model.NumMeshs; ++mesh)
+    {
+        if (StartsWithIgnoringCase(model.Textures[mesh].FileName, "hair_r."))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Hides a helmet model's face and hair for as long as it lives, so that only the helmet is drawn.
+class HelmetOnly
+{
+public:
+    HelmetOnly(BMD& model, bool active) : m_model(model)
+    {
+        if (!active)
+        {
+            return;
+        }
+        constexpr std::array<const char*, 4> bakedIn = {"hair_r.", "level_man02.", "skinclass305.", "guard_hair."};
+        for (int mesh = 0; mesh < model.NumMeshs && m_count < static_cast<int>(m_saved.size()); ++mesh)
+        {
+            for (const char* prefix : bakedIn)
+            {
+                if (StartsWithIgnoringCase(model.Textures[mesh].FileName, prefix))
+                {
+                    const int slot = model.Meshs[mesh].Texture;
+                    m_saved[m_count++] = {slot, static_cast<int>(model.IndexTexture[slot])};
+                    model.IndexTexture[slot] = BITMAP_HIDE;
+                    break;
+                }
+            }
+        }
+    }
+
+    ~HelmetOnly()
+    {
+        while (m_count > 0)
+        {
+            const auto& saved = m_saved[--m_count];
+            m_model.IndexTexture[saved.slot] = saved.texture;
+        }
+    }
+
+    HelmetOnly(const HelmetOnly&) = delete;
+    HelmetOnly& operator=(const HelmetOnly&) = delete;
+
+private:
+    struct Saved
+    {
+        int slot;
+        int texture;
+    };
+    BMD& m_model;
+    std::array<Saved, 8> m_saved{};
+    int m_count = 0;
+};
+
+void Render(OBJECT* owner, CPhysicsCloth* cloth, int texture, bool emperor)
+{
+    const auto anchor = HeadPoint(owner, claspHeight, claspBack, 0.f);
+    const auto axis = HeadPoint(owner, claspHeight, claspBack, 1.f) - anchor;
+    const auto rear = HeadPoint(owner, claspHeight, claspBack + 1.f, 0.f) - anchor;
+    const float scale = glm::length(axis);
+    if (scale < .001f || glm::dot(rear, rear) < .000001f)
+    {
+        return;
+    }
+    auto flow = ReadRows(cloth, scale);
+    const float gait = Gait(owner, cloth[lightLayer].hairMotion, WorldTime);
+    Follow(flow, cloth[lightLayer].hairMotion, WorldTime);
+    const auto body = Torso(owner, anchor, scale, emperor);
+    const Point side = glm::normalize(axis);
+    const float time = WorldTime * .001f;
+    const auto line = MakePath(anchor, glm::normalize(rear), side, body, flow, gait, scale, time);
+    Draw(line, side, texture, scale, time);
+}
+} // namespace LordPonytail
+} // namespace
+
 void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
 {
     if (g_isCharacterBuff(o, eBuff_CrywolfNPCHide))
@@ -9221,6 +9748,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
     }
 
     bool bCloak = false;
+    int lordStrands = -1;
+    bool lordEmperor = false;
 
     if ((c->Class == CLASS_DARK || gCharacterManager.GetBaseClass(c->Class) == CLASS_DARK_LORD
         || gCharacterManager.GetBaseClass(c->Class) == CLASS_RAGEFIGHTER) && o->Type == MODEL_PLAYER)
@@ -9690,8 +10219,30 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                         b->Skin = gCharacterManager.GetBaseClass(c->Class) * 2 + gCharacterManager.IsSecondClass(c->Class);
                     }
 
+                    int lordHead = -1;
+                    bool helmetOverHead = false;
                     if (gCharacterManager.GetBaseClass(c->Class) == CLASS_DARK_LORD && i == BODYPART_HELM)
                     {
+                        if (o->Type == MODEL_PLAYER && o->Kind == KIND_PLAYER && o->BoneTransform)
+                        {
+                            lordHead = static_cast<int>(MODEL_BODY_HELM) + c->SkinIndex;
+                            int helmetModel = Type;
+                            const int index = Type - MODEL_HELM;
+                            if (index == 0 || index == 5 || index == 6 || index == 8 || index == 9)
+                            {
+                                helmetModel = MODEL_MASK_HELM + index;
+                            }
+                            lordStrands = LordPonytail::StrandTexture(lordHead, Models[lordHead]);
+                            lordEmperor = lordHead == static_cast<int>(MODEL_BODY_HELM) + SKIN_CLASS_LORDEMPEROR;
+                            helmetOverHead = lordStrands >= 0 && Type != lordHead && !invisibleGoldenGlow &&
+                                             (c->MonsterIndex < MONSTER_TERRIBLE_BUTCHER ||
+                                              c->MonsterIndex > MONSTER_DOPPELGANGER_SUM) &&
+                                             LordPonytail::HasBuiltInHair(Models[helmetModel]);
+                            if (Type != lordHead && !helmetOverHead)
+                            {
+                                lordStrands = -1;
+                            }
+                        }
                         o->BlendMeshLight = sinf(WorldTime * 0.001f) * 0.1f + 0.7f;
                         if (i == BODYPART_HELM)
                         {
@@ -9703,6 +10254,23 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                             }
                         }
                     }
+
+                    if (helmetOverHead)
+                    {
+                        PART_t head = *p;
+                        head.Type = lordHead;
+                        head.Level = 0;
+                        head.ExcellentFlags = 0;
+                        head.AncientDiscriminator = 0;
+                        Models[lordHead].Skin = b->Skin;
+                        RenderPartObject(&c->Object, lordHead, &head, c->Light, o->Alpha, 0, 0, 0, false, false,
+                                         Translate, Select);
+                    }
+                    if (helmetOverHead && !g_isCharacterBuff(o, eBuff_Cloaking))
+                    {
+                        LordPonytail::RenderHeadGlow(o, Models[lordHead]);
+                    }
+                    const LordPonytail::HelmetOnly helmetOnly(Models[Type], helmetOverHead);
 
                     if (c->MonsterIndex >= MONSTER_TERRIBLE_BUTCHER && c->MonsterIndex <= MONSTER_DOPPELGANGER_SUM)
                     {
@@ -9737,6 +10305,12 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                             {
                                 RenderPartObject(&c->Object, Type, p, c->Light, o->Alpha, p->Level, p->ExcellentFlags, p->AncientDiscriminator, false, false, Translate, Select);
                             }
+                    }
+
+                    if (i == BODYPART_HELM && lordStrands >= 0 && !helmetOverHead &&
+                        !g_isCharacterBuff(o, eBuff_Cloaking))
+                    {
+                        LordPonytail::RenderHeadGlow(o, Models[Type]);
                     }
                 }
             }
@@ -10010,6 +10584,9 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
 
         if (!g_isCharacterBuff(o, eBuff_Cloaking))
         {
+            const bool useTiedPonytail = lordStrands >= 0 && pCloth && o->m_byNumCloth > LordPonytail::blendLayer &&
+                                         pCloth[LordPonytail::lightLayer].IsHairGrid() &&
+                                         pCloth[LordPonytail::blendLayer].IsHairGrid();
             for (int i = 0; i < o->m_byNumCloth; i++)
             {
                 pCloth[i].SetHidden(true); // shown again below once the piece is going to be simulated and drawn
@@ -10059,15 +10636,24 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                 {
                     continue;
                 }
-                else
-                    if (pCloth[i].SetHidden(false), !pCloth[i].Move2(Flag, 5))
-                    {
-                        DeleteCloth(c, o);
-                    }
-                    else
-                    {
-                        pCloth[i].Render(&CloakLight);
-                    }
+
+                // Simulate both original hair cloths. Draw their light and blend together
+                // after both are current. Their unshaped sheets must not cast extra shadows.
+                const bool paired = useTiedPonytail && (i == LordPonytail::lightLayer || i == LordPonytail::blendLayer);
+                pCloth[i].SetHidden(paired);
+                if (!pCloth[i].Move2(Flag, 5))
+                {
+                    DeleteCloth(c, o);
+                    break;
+                }
+                if (!paired)
+                {
+                    pCloth[i].Render(&CloakLight);
+                }
+                else if (i == LordPonytail::blendLayer)
+                {
+                    LordPonytail::Render(o, pCloth, lordStrands, lordEmperor);
+                }
             }
         } // if( !g_isCharacterBuff(o, eBuff_Cloaking) )
     } //if ( bCloak )

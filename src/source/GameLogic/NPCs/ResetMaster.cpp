@@ -24,7 +24,63 @@ constexpr int BoneHourglass = 10;
 constexpr float MoonstoneGlowSize = 1.4f;
 constexpr float HourglassGlowSize = 1.1f;
 
+// The aura: streams of light which wind up around him, blue and emerald in turn, each with a fading tail.
+constexpr int AuraStreams = 6;
+constexpr int AuraTailLength = 7;
+constexpr float AuraTailStep = 0.022f;
+constexpr float AuraRiseSeconds = 5.f;
+constexpr float AuraTurns = 1.6f;
+constexpr float AuraRadius = 72.f;
+constexpr float AuraBottom = 5.f;
+constexpr float AuraHeight = 215.f;
+constexpr float AuraMoteSize = 0.62f;
+constexpr float AuraGroundSize = 3.2f;
+constexpr float AuraBlue[3] = {0.15f, 0.42f, 1.f};
+constexpr float AuraEmerald[3] = {0.08f, 0.95f, 0.45f};
+constexpr float TwoPi = 6.2831853f;
+
 int s_talkTargetKey = NoTalkTarget;
+
+void RenderAura(OBJECT* o)
+{
+    const float seconds = static_cast<float>(WorldTime) * 0.001f;
+    vec3_t position;
+    vec3_t light;
+
+    for (int stream = 0; stream < AuraStreams; ++stream)
+    {
+        const float offset = static_cast<float>(stream) / AuraStreams;
+        const float* colour = stream % 2 == 0 ? AuraBlue : AuraEmerald;
+        const float head = fmodf(seconds / AuraRiseSeconds + offset, 1.f);
+        for (int segment = 0; segment < AuraTailLength; ++segment)
+        {
+            const float t = head - static_cast<float>(segment) * AuraTailStep;
+            if (t < 0.f)
+            {
+                break;
+            }
+
+            // Wider at the hem, closer at the head, and dark at both ends of the climb so nothing pops in or out.
+            const float angle = (t * AuraTurns + offset) * TwoPi;
+            const float radius = AuraRadius * (1.f - 0.35f * t) * o->Scale;
+            const float tail = 1.f - static_cast<float>(segment) / AuraTailLength;
+            const float strength = sinf(t * TwoPi * 0.5f) * tail * tail;
+            Vector(o->Position[0] + cosf(angle) * radius, o->Position[1] + sinf(angle) * radius,
+                   o->Position[2] + (AuraBottom + t * AuraHeight) * o->Scale, position);
+            Vector(colour[0] * strength, colour[1] * strength, colour[2] * strength, light);
+            CreateSprite(BITMAP_LIGHT, position, AuraMoteSize * (0.5f + 0.5f * tail), light, o);
+        }
+    }
+
+    // A pool of light at his feet, drifting between the two colours.
+    const float mix = 0.5f + 0.5f * sinf(seconds * 0.8f);
+    Vector(o->Position[0], o->Position[1], o->Position[2] + AuraBottom, position);
+    for (int i = 0; i < 3; ++i)
+    {
+        light[i] = 0.45f * (AuraBlue[i] * mix + AuraEmerald[i] * (1.f - mix));
+    }
+    CreateSprite(BITMAP_LIGHT, position, AuraGroundSize, light, o);
+}
 
 bool ModelIsUsable()
 {
@@ -72,6 +128,8 @@ void RenderGlow(OBJECT* o)
     {
         return;
     }
+
+    RenderAura(o);
 
     BMD* b = &Models[MODEL_NPC_RESET_MASTER];
     if (b->NumBones <= BoneHourglass)
