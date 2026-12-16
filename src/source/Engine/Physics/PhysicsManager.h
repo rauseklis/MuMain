@@ -223,7 +223,6 @@ private:
     bool m_bHasOwnerPosition = false;
 
     void RememberPreviousPositions();
-    void GetRenderPosition(int iVertex, vec3_t* pPos);
 
 protected:
     float m_fUnitWidth, m_fUnitHeight;
@@ -242,6 +241,19 @@ public:
     BOOL Move2(float fTime, int iCount);
     BOOL Move(float fTime);
     void GetPosition(int index, vec3_t* pPos);
+    void GetRenderPosition(int iVertex, vec3_t* pPos);
+    struct HairMotion
+    {
+        double lastMs = -1.0;
+        std::array<std::array<float, 3>, 4> rows{};
+        std::array<float, 2> lastPosition{};
+        float gait = 0.f;
+    };
+    HairMotion hairMotion{};
+    bool IsHairGrid() const
+    {
+        return m_oOwner && (m_dwType & PCT_OPT_HAIR) && m_iNumVer >= 2 && m_iNumHor >= 2;
+    }
     int GetVerticesCount() const
     {
         return m_iNumVertices;

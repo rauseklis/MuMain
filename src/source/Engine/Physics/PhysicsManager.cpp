@@ -306,6 +306,7 @@ CPhysicsCloth::~CPhysicsCloth()
 
 void CPhysicsCloth::Clear(void)
 {
+    hairMotion = {};
     m_oOwner = NULL;
     m_iBone = 0;
     m_iTexFront = m_iTexBack = 0;
