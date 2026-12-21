@@ -13825,6 +13825,13 @@ namespace
             return KIND_TMP;
         }
 
+        // The Stone Statue (Illusion Temple NPC) is the target of the Arena PvP event: while the event runs it
+        // is a monster the players hit. Everywhere else it stays an NPC.
+        if (rawType == 380 && gMapManager.ArenaPvpEventActive)
+        {
+            return KIND_MONSTER;
+        }
+
         // Exception range that must stay monster even though values are > 200.
         if (rawType >= 480 && rawType <= 491)
         {
