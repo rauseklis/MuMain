@@ -1587,10 +1587,13 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* 
             if (rand_fps_check(2))
             {
                 vec3_t sparkPosition, sparkAngle, sparkLight;
-                Vector(o->Position[0] + static_cast<float>(rand() % 100 - 50), o->Position[1] + static_cast<float>(rand() % 100 - 50), o->Position[2] + 20.0f, sparkPosition);
                 Vector(0.0f, 0.0f, 0.0f, sparkAngle);
                 Vector(1.0f, 0.8f, 0.4f, sparkLight);
-                CreateParticle(BITMAP_SPARK, sparkPosition, sparkAngle, sparkLight, 0);
+                for (int spark = 0; spark < 2; ++spark)
+                {
+                    Vector(o->Position[0] + static_cast<float>(rand() % 100 - 50), o->Position[1] + static_cast<float>(rand() % 100 - 50), o->Position[2] + 20.0f, sparkPosition);
+                    CreateParticle(BITMAP_SPARK, sparkPosition, sparkAngle, sparkLight, 0);
+                }
             }
 
             vec3_t Spot = { 0.0f, 0.0f, 0.0f };
