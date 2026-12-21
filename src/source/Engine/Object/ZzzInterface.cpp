@@ -543,8 +543,10 @@ bool CheckAttack_Fenrir(CHARACTER* c)
         return false;
     }
 
-    if (gMapManager.InChaosCastle() == true && c != Hero)
+    if ((gMapManager.InChaosCastle() == true || (gMapManager.WorldActive == WD_6STADIUM && gMapManager.ArenaPvpEventActive)) && c != Hero)
     {
+        // On the arena map (stadium) the PvP event lets you attack other players without holding Ctrl,
+        // like in Chaos Castle. The server still blocks damage to your own team.
         return true;
     }
     else if (::IsStrifeMap(gMapManager.WorldActive) && c != Hero && c->m_byGensInfluence != Hero->m_byGensInfluence)
@@ -721,8 +723,10 @@ bool CheckAttack()
         return false;
     }
 
-    if (gMapManager.InChaosCastle() == true && c != Hero)
+    if ((gMapManager.InChaosCastle() == true || (gMapManager.WorldActive == WD_6STADIUM && gMapManager.ArenaPvpEventActive)) && c != Hero)
     {
+        // On the arena map (stadium) the PvP event lets you attack other players without holding Ctrl,
+        // like in Chaos Castle. The server still blocks damage to your own team.
         return true;
     }
     else if (::IsStrifeMap(gMapManager.WorldActive) && c != Hero && c->m_byGensInfluence != Hero->m_byGensInfluence)

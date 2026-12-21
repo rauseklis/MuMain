@@ -94,6 +94,10 @@ public:
 
 public:
     int WorldActive;
+
+    // True while the server's Arena PvP event is running for this player. Set from the map event
+    // state packet (event number 11). Lets the player attack others on the arena map without Ctrl.
+    bool ArenaPvpEventActive = false;
 };
 
 extern CMapManager gMapManager;

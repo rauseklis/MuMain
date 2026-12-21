@@ -127,6 +127,12 @@ int SelectCharacter(BYTE Kind)
         CHARACTER* c = &CharactersClient[i];
         OBJECT* o = &c->Object;
 
+        // The Wolf Altars of the Arena PvP event are only a coloured spot on the ground: no name, no talking to them.
+        if (gMapManager.ArenaPvpEventActive && o->Type >= MODEL_CRYWOLF_ALTAR1 && o->Type <= MODEL_CRYWOLF_ALTAR5)
+        {
+            continue;
+        }
+
         if (o->Live && o->Visible && o->Alpha > 0.f && c->Dead == 0 && !g_isCharacterBuff(o, eBuff_CrywolfNPCHide))
         {
             if (o->Kind == KIND_PLAYER)		//. bug fixed by soyaviper
