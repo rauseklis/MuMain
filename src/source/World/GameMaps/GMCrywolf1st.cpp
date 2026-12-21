@@ -1579,6 +1579,40 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* 
     case MODEL_CRYWOLF_ALTAR4:
     case MODEL_CRYWOLF_ALTAR5:
     {
+        if (arenaPvpEvent)
+        {
+            // Arena PvP event: the altar is a coloured spot on the ground, in the colour of the team which owns it
+            // (red / blue), yellow while a team is taking it, nothing while it is free. Only the middle, no big ring.
+            vec3_t Spot = { 0.0f, 0.0f, 0.0f };
+            bool show = true;
+            const float pulse = sinf(WorldTime * 0.004f) * 0.15f + 0.85f;
+            if (g_isCharacterBuff(o, eBuff_CrywolfAltarAttempt))
+            {
+                Vector(1.0f * pulse, 0.85f * pulse, 0.1f * pulse, Spot);
+            }
+            else if (g_isCharacterBuff(o, eBuff_CrywolfAltarDisable) || g_isCharacterBuff(o, eBuff_CrywolfAltarOccufied))
+            {
+                Vector(1.0f, 0.08f, 0.05f, Spot);
+            }
+            else if (g_isCharacterBuff(o, eBuff_CrywolfAltarEnable))
+            {
+                Vector(0.1f, 0.3f, 1.0f, Spot);
+            }
+            else
+            {
+                show = false;
+            }
+
+            if (show)
+            {
+                EnableAlphaBlend();
+                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.8f, 1.8f, Spot, 0.0f);
+                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.2f, 1.2f, Spot, 0.0f);
+                DisableAlphaBlend();
+            }
+            break;
+        }
+
         vec3_t Light = { 0.0f, 0.0f, 0.0f };
         float fRotation1 = 0.0f, fRotation2 = 0.0f;
         float Luminosity = sinf(WorldTime * 0.002f) * 0.1f + 0.28f;
