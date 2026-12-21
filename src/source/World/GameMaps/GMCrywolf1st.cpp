@@ -1566,7 +1566,9 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterObjectMesh(OBJECT* o, BMD* b, int Ext
 
 bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* b)
 {
-    if (!IsCyrWolf1st() && !(gMapManager.InDevilSquare()))
+    // The Arena PvP event uses the Wolf Altar rings too: draw them there while the event runs.
+    const bool arenaPvpEvent = gMapManager.WorldActive == WD_6STADIUM && gMapManager.ArenaPvpEventActive;
+    if (!IsCyrWolf1st() && !(gMapManager.InDevilSquare()) && !arenaPvpEvent)
         return false;
 
     switch (o->Type)
@@ -1577,8 +1579,8 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* 
     case MODEL_CRYWOLF_ALTAR4:
     case MODEL_CRYWOLF_ALTAR5:
     {
-        vec3_t Light;
-        float fRotation1, fRotation2;
+        vec3_t Light = { 0.0f, 0.0f, 0.0f };
+        float fRotation1 = 0.0f, fRotation2 = 0.0f;
         float Luminosity = sinf(WorldTime * 0.002f) * 0.1f + 0.28f;
         float Luminosity2 = sinf(WorldTime * 0.002f) * 0.04f + 0.2f;
 
