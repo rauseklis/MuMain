@@ -7419,6 +7419,8 @@ void ReceiveEvent(const BYTE* ReceiveBuffer)
         return; // Not a dragon event: keep the flying dragons (boids) of a running dragon invasion.
     case 11: // Arena PvP event: attack other players without Ctrl on the arena map while it runs.
         gMapManager.ArenaPvpEventActive = Data->m_byValue != 0;
+        // The arena gets 50 % darker when the event starts (and normal again when it ends).
+        Render::Terrain::Darkness::SetActive(Data->m_byValue != 0, gMapManager.WorldActive, 0.5f);
         return;
     }
     DeleteBoids();

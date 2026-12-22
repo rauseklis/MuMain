@@ -8,8 +8,12 @@ namespace Render::Terrain::Darkness
 // The map event number the server sends for the Dark Skeleton invasion.
 constexpr unsigned char DarkSkeletonInvasionEvent = 10;
 
-// Switches the darkness on or off for the given map.
-void SetActive(bool active, int world);
+// How much light is left during the Dark Skeleton invasion: 0.35 = 35 % of the normal light.
+constexpr float InvasionDarkLightFactor = 0.35f;
+
+// Switches the darkness on or off for the given map. darkLightFactor is the part of the normal light which is left
+// (the Arena PvP event uses 0.5, i.e. 50 % darker).
+void SetActive(bool active, int world, float darkLightFactor = InvasionDarkLightFactor);
 
 // Switches the darkness off immediately, without fading (e.g. when entering the game).
 void Reset();

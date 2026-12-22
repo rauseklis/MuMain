@@ -1583,6 +1583,19 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* 
         {
             // Arena PvP event: the altar is a coloured spot on the ground, in the colour of the team which owns it
             // (red / blue), yellow while a team is taking it, nothing while it is free. Only the middle, no big ring.
+            // Sparks fly up from the altar all the time, owned or not.
+            if (rand_fps_check(2))
+            {
+                vec3_t sparkPosition, sparkAngle, sparkLight;
+                Vector(0.0f, 0.0f, 0.0f, sparkAngle);
+                Vector(1.0f, 0.8f, 0.4f, sparkLight);
+                for (int spark = 0; spark < 2; ++spark)
+                {
+                    Vector(o->Position[0] + static_cast<float>(rand() % 100 - 50), o->Position[1] + static_cast<float>(rand() % 100 - 50), o->Position[2] + 20.0f, sparkPosition);
+                    CreateParticle(BITMAP_SPARK, sparkPosition, sparkAngle, sparkLight, 0);
+                }
+            }
+
             vec3_t Spot = { 0.0f, 0.0f, 0.0f };
             bool show = true;
             const float pulse = sinf(WorldTime * 0.004f) * 0.15f + 0.85f;
