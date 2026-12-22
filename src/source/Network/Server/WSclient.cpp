@@ -3592,6 +3592,19 @@ void ReceiveAttackDamage(CHARACTER* c, OBJECT* o, const bool success, const int 
     }
     c->Hit = damage;
 
+    // Self-defense: the hero just took damage from a player (any source - melee, a targeted skill or
+    // an area skill). Let the MU Helper counter-attack that player. AttackPlayer is the attacker of
+    // this hit (set by the attack/skill packet that preceded this damage). Monsters, the hero itself
+    // and zero-damage hits are ignored; buffs/heals never reach here because they deal no damage.
+    if (damage > 0 && c == Hero && AttackPlayer >= 0 && AttackPlayer < MAX_CHARACTERS_CLIENT)
+    {
+        CHARACTER* pAttacker = &CharactersClient[AttackPlayer];
+        if (pAttacker != Hero && !IsMonster(pAttacker) && pAttacker->Object.Live)
+        {
+            MUHelper::g_MuHelper.OnAttackedByPlayer(pAttacker->Key);
+        }
+    }
+
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x15 [ReceiveAttackDamage(%d %d)]", AttackPlayer, damage);
 }
 
@@ -3705,11 +3718,6 @@ void ReceiveAction(const BYTE* ReceiveBuffer, int Size)
         if (IsMonster(c))
         {
             MUHelper::g_MuHelper.AddTarget(Key, true);
-        }
-        else if (FindCharacterIndex(iTargetKey & 0x7FFF) == HeroIndex && Index != HeroIndex)
-        {
-            // A player is swinging at the hero: let the MU Helper defend (self-defense counter-attack).
-            MUHelper::g_MuHelper.OnAttackedByPlayer(Key);
         }
 
         AttackPlayer = Index;
@@ -4270,17 +4278,6 @@ BOOL ReceiveMagic(const BYTE* ReceiveBuffer, int Size, BOOL bEncrypted)
     CHARACTER* tc = &CharactersClient[TargetIndex];
     OBJECT* so = &sc->Object;
     OBJECT* to = &tc->Object;
-
-    // Self-defense: a player casting an offensive skill (attack or debuff) on the hero lets the MU
-    // Helper counter-attack them (most classes fight with skills, not plain hits). Buffs, heals and
-    // friendly skills - and the hero's own casts - are excluded, so the helper never strikes a
-    // teammate: that pair would have no server self-defense state and the hit would turn the
-    // character into a PK/outlaw.
-    if (TargetIndex == HeroIndex && Index != HeroIndex && !IsMonster(sc)
-        && (IsCorrectSkillType_CommonAttack(MagicNumber) || IsCorrectSkillType_DeBuff(MagicNumber)))
-    {
-        MUHelper::g_MuHelper.OnAttackedByPlayer(SourceKey);
-    }
 
     if (MagicNumber != AT_SKILL_COMBO)
     {
