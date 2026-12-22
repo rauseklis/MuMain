@@ -327,17 +327,18 @@ void CSummonSystem::CreateEquipEffect_WristRing(CHARACTER* pCharacter, int iItem
         }
     }
 
+    // Softer wrist ring glow: smaller sprites so the aura around the Summoner is subtle, not overwhelming.
     if (iItemLevel >= 5)
     {
-        CreateSprite(BITMAP_FLARE, vPos, 0.7f, vLight, pObject);
+        CreateSprite(BITMAP_FLARE, vPos, 0.35f, vLight, pObject);
     }
     if (iItemLevel >= 7)
     {
-        CreateSprite(BITMAP_SHINY + 1, vPos, 0.8f, vLight, pObject);
+        CreateSprite(BITMAP_SHINY + 1, vPos, 0.4f, vLight, pObject);
     }
     if (iItemLevel >= 9)
     {
-        CreateSprite(BITMAP_SHINY + 1, vPos, 1.0f, vLight, pObject, (float)((int)(WorldTime / 20) % 360));
+        CreateSprite(BITMAP_SHINY + 1, vPos, 0.5f, vLight, pObject, (float)((int)(WorldTime / 20) % 360));
     }
     if (iItemLevel >= 13)
     {
