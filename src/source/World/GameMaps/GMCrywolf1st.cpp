@@ -1596,45 +1596,32 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* 
                 }
             }
 
-            // Glowing crystal spot with a soft gold edge. The team colour sits in the middle (red / blue, gold
-            // while a team is taking it); a soft gold halo rings it and marks the altar even while it is free, so
-            // the spot is never just black ground. Only the round flare texture is used (no ring texture), so the
-            // altar is always a round spot on the ground, never a square. Gently pulsing, small footprint.
-            const float pulse = sinf(WorldTime * 0.004f) * 0.15f + 0.85f;
-            vec3_t Halo = { 0.0f, 0.0f, 0.0f };
-            vec3_t Core = { 0.0f, 0.0f, 0.0f };
-            bool hasTeam = true;
+            // One soft round glow, a single colour for the altar's state, so the colour is easy to read:
+            //   free - white, being taken - yellow, held - red or blue by team.
+            // Dim on purpose (no bright white core), drawn only with the round flare texture, so it is a soft
+            // round spot on the ground, never a square, and the colour shows instead of washing out to white.
+            const float pulse = sinf(WorldTime * 0.004f) * 0.10f + 0.72f;
+            vec3_t Glow = { 0.0f, 0.0f, 0.0f };
             if (g_isCharacterBuff(o, eBuff_CrywolfAltarAttempt))
             {
-                Vector(1.0f * pulse, 0.80f * pulse, 0.10f * pulse, Halo); // gold (being taken)
-                Vector(1.0f * pulse, 0.95f * pulse, 0.55f * pulse, Core); // warm white core
+                Vector(0.70f * pulse, 0.55f * pulse, 0.00f * pulse, Glow); // yellow: being taken
             }
             else if (g_isCharacterBuff(o, eBuff_CrywolfAltarDisable) || g_isCharacterBuff(o, eBuff_CrywolfAltarOccufied))
             {
-                Vector(1.0f * pulse, 0.10f * pulse, 0.08f * pulse, Halo); // red team
-                Vector(1.0f * pulse, 0.70f * pulse, 0.65f * pulse, Core); // pink-white core
+                Vector(0.70f * pulse, 0.07f * pulse, 0.05f * pulse, Glow); // red team
             }
             else if (g_isCharacterBuff(o, eBuff_CrywolfAltarEnable))
             {
-                Vector(0.10f * pulse, 0.35f * pulse, 1.0f * pulse, Halo); // blue team
-                Vector(0.65f * pulse, 0.80f * pulse, 1.0f * pulse, Core); // icy-white core
+                Vector(0.08f * pulse, 0.28f * pulse, 0.70f * pulse, Glow); // blue team
             }
             else
             {
-                hasTeam = false; // free altar: only the soft gold edge marks the spot
+                Vector(0.55f * pulse, 0.55f * pulse, 0.58f * pulse, Glow); // free altar: soft white
             }
 
-            // Soft gold edge, drawn with the round flare texture (not a ring texture), so it is a round halo, not a square.
-            vec3_t GoldEdge;
-            Vector(0.85f * pulse, 0.60f * pulse, 0.16f * pulse, GoldEdge);
             EnableAlphaBlend();
-            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.7f, 1.7f, GoldEdge, 0.0f);
-            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.2f, 1.2f, GoldEdge, 0.0f);
-            if (hasTeam)
-            {
-                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 0.95f, 0.95f, Halo, 0.0f);
-                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 0.55f, 0.55f, Core, 0.0f);
-            }
+            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.3f, 1.3f, Glow, 0.0f);
+            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 0.7f, 0.7f, Glow, 0.0f);
             DisableAlphaBlend();
             break;
         }
