@@ -1596,45 +1596,45 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* 
                 }
             }
 
-            // Glowing crystal: a team-coloured halo (red / blue, gold while a team is taking it) with a bright,
-            // almost white core, over a gold contour ring that marks the altar even while it is free, so the spot
-            // is never just black ground. Gently pulsing, small footprint.
+            // Glowing crystal spot with a soft gold edge. The team colour sits in the middle (red / blue, gold
+            // while a team is taking it); a soft gold halo rings it and marks the altar even while it is free, so
+            // the spot is never just black ground. Only the round flare texture is used (no ring texture), so the
+            // altar is always a round spot on the ground, never a square. Gently pulsing, small footprint.
+            const float pulse = sinf(WorldTime * 0.004f) * 0.15f + 0.85f;
             vec3_t Halo = { 0.0f, 0.0f, 0.0f };
             vec3_t Core = { 0.0f, 0.0f, 0.0f };
-            bool show = true;
-            const float pulse = sinf(WorldTime * 0.004f) * 0.15f + 0.85f;
+            bool hasTeam = true;
             if (g_isCharacterBuff(o, eBuff_CrywolfAltarAttempt))
             {
-                Vector(1.0f * pulse, 0.80f * pulse, 0.10f * pulse, Halo); // gold halo
+                Vector(1.0f * pulse, 0.80f * pulse, 0.10f * pulse, Halo); // gold (being taken)
                 Vector(1.0f * pulse, 0.95f * pulse, 0.55f * pulse, Core); // warm white core
             }
             else if (g_isCharacterBuff(o, eBuff_CrywolfAltarDisable) || g_isCharacterBuff(o, eBuff_CrywolfAltarOccufied))
             {
-                Vector(1.0f * pulse, 0.10f * pulse, 0.08f * pulse, Halo); // red halo
+                Vector(1.0f * pulse, 0.10f * pulse, 0.08f * pulse, Halo); // red team
                 Vector(1.0f * pulse, 0.70f * pulse, 0.65f * pulse, Core); // pink-white core
             }
             else if (g_isCharacterBuff(o, eBuff_CrywolfAltarEnable))
             {
-                Vector(0.10f * pulse, 0.35f * pulse, 1.0f * pulse, Halo); // blue halo
+                Vector(0.10f * pulse, 0.35f * pulse, 1.0f * pulse, Halo); // blue team
                 Vector(0.65f * pulse, 0.80f * pulse, 1.0f * pulse, Core); // icy-white core
             }
             else
             {
-                show = false;
+                hasTeam = false; // free altar: only the soft gold edge marks the spot
             }
 
-            vec3_t Ring = { 0.0f, 0.0f, 0.0f };
-            Vector(1.0f * pulse, 0.78f * pulse, 0.22f * pulse, Ring); // gold contour ring, always drawn
+            // Soft gold edge, drawn with the round flare texture (not a ring texture), so it is a round halo, not a square.
+            vec3_t GoldEdge;
+            Vector(0.85f * pulse, 0.60f * pulse, 0.16f * pulse, GoldEdge);
             EnableAlphaBlend();
-            if (show)
+            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.7f, 1.7f, GoldEdge, 0.0f);
+            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.2f, 1.2f, GoldEdge, 0.0f);
+            if (hasTeam)
             {
-                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.5f, 1.5f, Halo, 0.0f);
-                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.0f, 1.0f, Halo, 0.0f);
+                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 0.95f, 0.95f, Halo, 0.0f);
                 RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 0.55f, 0.55f, Core, 0.0f);
             }
-            // A clean gold ring (not a filled glow) draws the border of the circle, so it is never just black.
-            RenderTerrainAlphaBitmap(BITMAP_ENERGY_RING, o->Position[0], o->Position[1], 1.8f, 1.8f, Ring, 0.0f);
-            RenderTerrainAlphaBitmap(BITMAP_ENERGY_RING, o->Position[0], o->Position[1], 1.7f, 1.7f, Ring, 0.0f);
             DisableAlphaBlend();
             break;
         }
