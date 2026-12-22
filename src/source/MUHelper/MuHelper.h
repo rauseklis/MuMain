@@ -6,6 +6,7 @@
 #include <string>
 #include <thread>
 #include <atomic>
+#include <cstdint>
 
 #include "AttackFollowUp.h"
 #include "HelperClock.h"
@@ -49,6 +50,10 @@ public:
     void DeleteTarget(int iTargetId);
     void DeleteAllTargets();
 
+    // Self-defense: a player just attacked the hero. While UseSelfDefense is on, the helper
+    // strikes that player back until the aggression stops (see GetSelfDefenseTarget).
+    void OnAttackedByPlayer(int iAttackerId);
+
     void AddItem(int iItemId, POINT posDropped);
     void DeleteItem(int iItemId);
 
@@ -74,7 +79,8 @@ private:
     int SimulateAttack(ActionSkillType iSkill);
     void RecordAttack(bool bWasSwinging, bool bLanded);
     int SimulateSkill(ActionSkillType iSkill, bool bTargetRequired, int iTarget);
-    int SimulateBasicAttack(int iTarget);
+    int SimulateBasicAttack(int iTarget, bool bAllowPlayers = false);
+    int GetSelfDefenseTarget();
     int SimulateComboAttack();
     int GetNearestTarget();
     int GetFarthestAttackingTarget();
@@ -105,6 +111,10 @@ private:
     std::set<int> m_setTargets;
     std::set<int> m_setTargetsAttacking;
     std::set<int> m_setItems;
+    // Self-defense target: the key of a player who recently attacked the hero, and the time (ms)
+    // the counter-attack stays active. Written from the packet thread, read from the work thread.
+    std::atomic<int> m_iSelfDefensePlayer{-1};
+    std::atomic<std::uint64_t> m_uSelfDefenseUntilMs{0};
     int m_iCurrentItem;
     int m_iCurrentTarget;
     int m_iCurrentBuffIndex;
