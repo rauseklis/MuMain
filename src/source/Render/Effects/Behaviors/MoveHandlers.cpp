@@ -1573,7 +1573,10 @@ namespace Render::Effects::Behaviors
             if (o->LifeTime <= 5)
             {
                 o->Live = false;
-                CreateEffectFpsChecked(o->Type, o->Position, o->Angle, o->Light, o->SubType, o->Owner);
+                // Recreate at once (not fps-gated): if there were a gap with no ORORA on the owner, the buff code
+                // would add a whole fresh set on top of the layers still alive, so the aura (e.g. Berserker) kept
+                // getting brighter. An immediate 1:1 replacement keeps it at the brightness it had when cast.
+                CreateEffect(o->Type, o->Position, o->Angle, o->Light, o->SubType, o->Owner);
             }
         }
         return true;
