@@ -36,6 +36,10 @@
 constexpr int MAX_ACTIONABLE_DISTANCE = 10;
 constexpr int DEFAULT_DURABILITY_THRESHOLD = 50;
 
+// How long the helper keeps striking a player back after their last hit on the hero.
+// Each incoming hit renews it, so the counter-attack lasts exactly as long as the aggression.
+constexpr std::uint64_t SELF_DEFENSE_WINDOW_MS = 4000;
+
 namespace
 {
 std::uint64_t NowMs()
@@ -152,6 +156,8 @@ namespace MUHelper
         m_iCurrentBuffPartyIndex = 0;
         m_iCurrentHealPartyIndex = 0;
         m_iCurrentTarget = -1;
+        m_iSelfDefensePlayer.store(-1, std::memory_order_relaxed);
+        m_uSelfDefenseUntilMs.store(0, std::memory_order_relaxed);
         m_iCurrentSkill = (ActionSkillType)m_config.aiSkill[0];
         m_iCurrentItem = MAX_ITEMS;
         m_posOriginal = {Hero->PositionX, Hero->PositionY};
@@ -344,6 +350,56 @@ namespace MUHelper
         {
             m_iCurrentTarget = iTargetId;
         }
+    }
+
+    void CMuHelper::OnAttackedByPlayer(int iAttackerId)
+    {
+        // Only when the helper is running and self-defense is enabled. A player who hits the hero
+        // becomes the counter-attack target; every further hit renews the window.
+        if (!m_bActive || !m_config.bUseSelfDefense)
+        {
+            return;
+        }
+
+        m_iSelfDefensePlayer.store(iAttackerId, std::memory_order_relaxed);
+        m_uSelfDefenseUntilMs.store(NowMs() + SELF_DEFENSE_WINDOW_MS, std::memory_order_relaxed);
+    }
+
+    int CMuHelper::GetSelfDefenseTarget()
+    {
+        if (!m_config.bUseSelfDefense)
+        {
+            return -1;
+        }
+
+        const int iAttacker = m_iSelfDefensePlayer.load(std::memory_order_relaxed);
+        if (iAttacker == -1)
+        {
+            return -1;
+        }
+
+        // Window lapsed: the aggressor stopped hitting, so drop the grudge and return to hunting.
+        if (NowMs() >= m_uSelfDefenseUntilMs.load(std::memory_order_relaxed))
+        {
+            m_iSelfDefensePlayer.store(-1, std::memory_order_relaxed);
+            return -1;
+        }
+
+        const int iIndex = FindCharacterIndex(iAttacker);
+        if (iIndex == MAX_CHARACTERS_CLIENT)
+        {
+            // Out of view for the moment; keep the memory - they may step back in within the window.
+            return -1;
+        }
+
+        CHARACTER* pTarget = &CharactersClient[iIndex];
+        if (pTarget == Hero || pTarget->Dead > 0 || !pTarget->Object.Live)
+        {
+            m_iSelfDefensePlayer.store(-1, std::memory_order_relaxed);
+            return -1;
+        }
+
+        return iAttacker;
     }
 
     bool CMuHelper::IsInHuntingArea(CHARACTER* pTarget)
@@ -868,37 +924,49 @@ namespace MUHelper
 
     int CMuHelper::Attack()
     {
-        // Let go of a target that left the hunting area, unless it attacks with long-range counter attack on.
-        if (m_iCurrentTarget != -1 && !IsWantedTarget(m_iCurrentTarget))
+        // Self-defense first: while a player is actively attacking the hero, strike that player
+        // back instead of hunting monsters. The window is renewed on every incoming hit; when the
+        // aggressor stops, GetSelfDefenseTarget lapses and the helper falls back to its monsters.
+        const int iDefendAgainst = GetSelfDefenseTarget();
+        const bool bSelfDefense = iDefendAgainst != -1;
+        if (bSelfDefense)
         {
-            m_iCurrentTarget = -1;
+            m_iCurrentTarget = iDefendAgainst;
         }
-
-        if (m_iCurrentTarget == -1)
+        else
         {
-            if (!m_setTargets.empty())
+            // Let go of a target that left the hunting area, unless it attacks with long-range counter attack on.
+            if (m_iCurrentTarget != -1 && !IsWantedTarget(m_iCurrentTarget))
             {
-                CleanupTargets();
+                m_iCurrentTarget = -1;
+            }
 
-                if (m_config.bLongRangeCounterAttack)
+            if (m_iCurrentTarget == -1)
+            {
+                if (!m_setTargets.empty())
                 {
-                    m_iCurrentTarget = GetFarthestAttackingTarget();
+                    CleanupTargets();
+
+                    if (m_config.bLongRangeCounterAttack)
+                    {
+                        m_iCurrentTarget = GetFarthestAttackingTarget();
+                    }
+
+                    if (m_iCurrentTarget == -1)
+                    {
+                        m_iCurrentTarget = GetNearestTarget();
+                    }
                 }
-                
-                if (m_iCurrentTarget == -1)
+                else
                 {
-                    m_iCurrentTarget = GetNearestTarget();
+                    m_iComboState = 0;
+                    m_attackFollowUp.Clear();
+                    return 0;
                 }
             }
-            else
-            {
-                m_iComboState = 0;
-                m_attackFollowUp.Clear();
-                return 0;
-            }
         }
 
-        if (m_config.bUseCombo)
+        if (m_config.bUseCombo && !bSelfDefense)
         {
             return SimulateComboAttack();
         }
@@ -913,11 +981,13 @@ namespace MUHelper
             }
         }
 
-        if (m_config.bFallbackBasicAttack)
+        // For self-defense always allow a plain attack back, even if the fallback basic attack is off,
+        // so the helper actually defends. A plain attack may hit a player (bAllowPlayers) here.
+        if (m_config.bFallbackBasicAttack || bSelfDefense)
         {
             if (!Hero->Movement)
             {
-                return SimulateBasicAttack(m_iCurrentTarget);
+                return SimulateBasicAttack(m_iCurrentTarget, bSelfDefense);
             }
         }
 
@@ -1036,7 +1106,7 @@ namespace MUHelper
         return result == SkillResult::Cast ? 1 : 0;
     }
 
-    int CMuHelper::SimulateBasicAttack(int iTarget)
+    int CMuHelper::SimulateBasicAttack(int iTarget, bool bAllowPlayers)
     {
         using GameLogic::Automation::AttackResult;
 
@@ -1049,7 +1119,7 @@ namespace MUHelper
         }
 
         const bool bWasSwinging = GameLogic::Automation::IsSwingInProgress();
-        const AttackResult result = GameLogic::Automation::AttackObject(iTarget, false, m_iHuntingDistance);
+        const AttackResult result = GameLogic::Automation::AttackObject(iTarget, bAllowPlayers, m_iHuntingDistance);
 
         if (GameLogic::Automation::ShouldForgetTarget(result))
         {

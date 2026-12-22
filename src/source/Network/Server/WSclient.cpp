@@ -3706,6 +3706,11 @@ void ReceiveAction(const BYTE* ReceiveBuffer, int Size)
         {
             MUHelper::g_MuHelper.AddTarget(Key, true);
         }
+        else if (FindCharacterIndex(iTargetKey & 0x7FFF) == HeroIndex && Index != HeroIndex)
+        {
+            // A player is swinging at the hero: let the MU Helper defend (self-defense counter-attack).
+            MUHelper::g_MuHelper.OnAttackedByPlayer(Key);
+        }
 
         AttackPlayer = Index;
         break;
