@@ -1589,40 +1589,53 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* 
                 vec3_t sparkPosition, sparkAngle, sparkLight;
                 Vector(0.0f, 0.0f, 0.0f, sparkAngle);
                 Vector(1.0f, 0.8f, 0.4f, sparkLight);
-                for (int spark = 0; spark < 2; ++spark)
+                for (int spark = 0; spark < 4; ++spark)
                 {
-                    Vector(o->Position[0] + static_cast<float>(rand() % 100 - 50), o->Position[1] + static_cast<float>(rand() % 100 - 50), o->Position[2] + 20.0f, sparkPosition);
+                    Vector(o->Position[0] + static_cast<float>(rand() % 220 - 110), o->Position[1] + static_cast<float>(rand() % 220 - 110), o->Position[2] + 20.0f, sparkPosition);
                     CreateParticle(BITMAP_SPARK, sparkPosition, sparkAngle, sparkLight, 0);
                 }
             }
 
-            vec3_t Spot = { 0.0f, 0.0f, 0.0f };
+            // Glowing crystal: a team-coloured halo (red / blue, gold while a team is taking it) with a bright,
+            // almost white core, over a gold contour ring that marks the altar even while it is free, so the spot
+            // is never just black ground. Gently pulsing, small footprint.
+            vec3_t Halo = { 0.0f, 0.0f, 0.0f };
+            vec3_t Core = { 0.0f, 0.0f, 0.0f };
             bool show = true;
             const float pulse = sinf(WorldTime * 0.004f) * 0.15f + 0.85f;
             if (g_isCharacterBuff(o, eBuff_CrywolfAltarAttempt))
             {
-                Vector(1.0f * pulse, 0.85f * pulse, 0.1f * pulse, Spot);
+                Vector(1.0f * pulse, 0.80f * pulse, 0.10f * pulse, Halo); // gold halo
+                Vector(1.0f * pulse, 0.95f * pulse, 0.55f * pulse, Core); // warm white core
             }
             else if (g_isCharacterBuff(o, eBuff_CrywolfAltarDisable) || g_isCharacterBuff(o, eBuff_CrywolfAltarOccufied))
             {
-                Vector(1.0f, 0.08f, 0.05f, Spot);
+                Vector(1.0f * pulse, 0.10f * pulse, 0.08f * pulse, Halo); // red halo
+                Vector(1.0f * pulse, 0.70f * pulse, 0.65f * pulse, Core); // pink-white core
             }
             else if (g_isCharacterBuff(o, eBuff_CrywolfAltarEnable))
             {
-                Vector(0.1f, 0.3f, 1.0f, Spot);
+                Vector(0.10f * pulse, 0.35f * pulse, 1.0f * pulse, Halo); // blue halo
+                Vector(0.65f * pulse, 0.80f * pulse, 1.0f * pulse, Core); // icy-white core
             }
             else
             {
                 show = false;
             }
 
+            vec3_t Ring = { 0.0f, 0.0f, 0.0f };
+            Vector(1.0f * pulse, 0.78f * pulse, 0.22f * pulse, Ring); // gold contour ring, always drawn
+            EnableAlphaBlend();
             if (show)
             {
-                EnableAlphaBlend();
-                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.8f, 1.8f, Spot, 0.0f);
-                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.2f, 1.2f, Spot, 0.0f);
-                DisableAlphaBlend();
+                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.5f, 1.5f, Halo, 0.0f);
+                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.0f, 1.0f, Halo, 0.0f);
+                RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 0.55f, 0.55f, Core, 0.0f);
             }
+            // A clean gold ring (not a filled glow) draws the border of the circle, so it is never just black.
+            RenderTerrainAlphaBitmap(BITMAP_ENERGY_RING, o->Position[0], o->Position[1], 1.8f, 1.8f, Ring, 0.0f);
+            RenderTerrainAlphaBitmap(BITMAP_ENERGY_RING, o->Position[0], o->Position[1], 1.7f, 1.7f, Ring, 0.0f);
+            DisableAlphaBlend();
             break;
         }
 
