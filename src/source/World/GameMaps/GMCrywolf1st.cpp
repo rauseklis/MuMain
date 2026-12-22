@@ -1604,24 +1604,24 @@ bool M34CryWolf1st::RenderCryWolf1stMonsterVisual(CHARACTER* c, OBJECT* o, BMD* 
             vec3_t Glow = { 0.0f, 0.0f, 0.0f };
             if (g_isCharacterBuff(o, eBuff_CrywolfAltarAttempt))
             {
-                Vector(0.70f * pulse, 0.55f * pulse, 0.00f * pulse, Glow); // yellow: being taken
+                Vector(1.00f * pulse, 0.80f * pulse, 0.00f * pulse, Glow); // yellow: being taken
             }
             else if (g_isCharacterBuff(o, eBuff_CrywolfAltarDisable) || g_isCharacterBuff(o, eBuff_CrywolfAltarOccufied))
             {
-                Vector(0.70f * pulse, 0.07f * pulse, 0.05f * pulse, Glow); // red team
+                Vector(1.00f * pulse, 0.10f * pulse, 0.07f * pulse, Glow); // red team
             }
             else if (g_isCharacterBuff(o, eBuff_CrywolfAltarEnable))
             {
-                Vector(0.08f * pulse, 0.28f * pulse, 0.70f * pulse, Glow); // blue team
+                Vector(0.12f * pulse, 0.40f * pulse, 1.00f * pulse, Glow); // blue team
             }
             else
             {
-                Vector(0.55f * pulse, 0.55f * pulse, 0.58f * pulse, Glow); // free altar: soft white
+                Vector(0.68f * pulse, 0.68f * pulse, 0.72f * pulse, Glow); // free altar: soft white
             }
 
             EnableAlphaBlend();
-            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.3f, 1.3f, Glow, 0.0f);
-            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 0.7f, 0.7f, Glow, 0.0f);
+            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 2.4f, 2.4f, Glow, 0.0f);
+            RenderTerrainAlphaBitmap(BITMAP_LIGHT, o->Position[0], o->Position[1], 1.5f, 1.5f, Glow, 0.0f);
             DisableAlphaBlend();
             break;
         }
