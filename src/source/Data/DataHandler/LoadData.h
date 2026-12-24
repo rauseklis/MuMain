@@ -28,6 +28,8 @@ public:
     virtual ~CLoadData();
     // Returns false when the model file could not be opened.
     bool AccessModel(int Type, const wchar_t* Dir, const wchar_t* FileName, int i = -1);
+    // Whether the file AccessModel would open with the same arguments is there.
+    static bool ModelFileExists(const wchar_t* Dir, const wchar_t* FileName, int i = -1);
     // A texture the folder does not have is shown as an error.
     void OpenTexture(int Model, const wchar_t* SubFolder, int Wrap = GL_REPEAT, int Type = GL_NEAREST,
                      bool Check = true);
