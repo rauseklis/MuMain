@@ -831,6 +831,11 @@ void RenderDestroy_Def(OBJECT* o, BMD* b)
     }
 }
 
+namespace
+{
+constexpr float KALIMA_MONSTER_SCALE = 0.85f;
+} // namespace
+
 CHARACTER* CreateHellasMonster(EMonsterType Type, int PositionX, int PositionY, int Key)
 {
     CHARACTER* c = NULL;
@@ -979,6 +984,12 @@ CHARACTER* CreateHellasMonster(EMonsterType Type, int PositionX, int PositionY, 
         wcscpy(c->ID, L"진짜쿤둔");
         o->LifeTime = 100;
         break;
+    }
+
+    // Every Kalima monster, on all seven levels, is drawn smaller than its original size.
+    if (c != NULL)
+    {
+        c->Object.Scale *= KALIMA_MONSTER_SCALE;
     }
 
     return c;
