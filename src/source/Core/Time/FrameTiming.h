@@ -34,6 +34,15 @@ template <typename T>
     return current;
 }
 
+// Alpha() caps a glow mesh's light at the object's alpha, so fading in from 0 takes the light down with it.
+// Lets a capped light rise again with the fade; any other light is returned unchanged.
+[[nodiscard]] inline float FadeInGlow(float glow, float alphaBefore, float alphaAfter)
+{
+    const bool fadingIn = alphaAfter > alphaBefore;
+    const bool followsFade = glow == alphaBefore;
+    return fadingIn && followsFade ? alphaAfter : glow;
+}
+
 template <typename T>
 [[nodiscard]] T FrameLerp(T current, T target, T referenceRate, float factor)
 {

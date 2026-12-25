@@ -1113,14 +1113,6 @@ void Draw_RenderObject(OBJECT* o, bool Translate, int Select, int ExtraMon)
                     Vector(0.3f, 0.5f, 1.f, b->BodyLight);
                 }
 
-                if (o->Type == MODEL_VALKYRIE || o->Type == MODEL_ICE_MONSTER || o->Type == MODEL_ALQUAMOS || o->Type == MODEL_QUEEN_RAINER)
-                {
-                    if (o->Alpha == 1.0f && o->BlendMeshLight == 0.05f)
-                    {
-                        o->BlendMeshLight = 1.0f;
-                    }
-                }
-
                 if (RenderHellasObjectMesh(o, b) || World::Lorencia::MarketFountain::RenderObjectMesh(o, b))
                 {
                 }

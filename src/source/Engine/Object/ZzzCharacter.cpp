@@ -4119,7 +4119,9 @@ void MoveCharacter(CHARACTER* c, OBJECT* o)
     HeroAttributeCalc(c);
     PushingCharacter(c, o);
     DeadCharacter(c, o, b);
+    const float alphaBeforeFade = o->Alpha;
     Alpha(o);
+    o->BlendMeshLight = mu::FadeInGlow(o->BlendMeshLight, alphaBeforeFade, o->Alpha);
 
     if (c->Freeze > 0.f)
     {

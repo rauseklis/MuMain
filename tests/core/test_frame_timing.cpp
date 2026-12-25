@@ -59,3 +59,32 @@ TEST_CASE("FrameLerp preserves exponential interpolation curve over one second")
     CHECK(at240Fps == doctest::Approx(at25Fps).epsilon(0.0001));
 }
 
+namespace
+{
+// A monster coming back to life: its alpha restarts at 0 and Alpha() caps the glow mesh at it every frame.
+float GlowAfterRespawn(float factor)
+{
+    float alpha = 0.0f;
+    float glow = 1.0f;
+    for (int frame = 0; frame < 1000 && alpha < 1.0f; ++frame)
+    {
+        const float alphaBefore = alpha;
+        alpha = mu::FrameStepTowards(alpha, 1.0f, 0.05f, factor);
+        glow = mu::FadeInGlow(std::min(glow, alpha), alphaBefore, alpha);
+    }
+    return glow;
+}
+} // namespace
+
+TEST_CASE("A glow mesh comes back to full light with the fade-in at any frame rate")
+{
+    CHECK(GlowAfterRespawn(1.0f) == doctest::Approx(1.0f));
+    CHECK(GlowAfterRespawn(25.0f / 60.0f) == doctest::Approx(1.0f));
+    CHECK(GlowAfterRespawn(25.0f / 144.0f) == doctest::Approx(1.0f));
+}
+
+TEST_CASE("FadeInGlow leaves a glow that is not following the fade alone")
+{
+    CHECK(mu::FadeInGlow(0.3f, 0.5f, 0.55f) == doctest::Approx(0.3f));
+    CHECK(mu::FadeInGlow(0.5f, 0.5f, 0.45f) == doctest::Approx(0.5f));
+}
