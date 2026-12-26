@@ -29,6 +29,7 @@
 #include "Engine/Physics/PhysicsManager.h"
 #include "UI/NewUI/NewUISystem.h"
 #include "Render/Models/BmdPolygonTopology.h"
+#include "Render/Models/BmdModulusCipher.h"
 #include "Render/Models/ShadowProjection.h"
 #include "Render/Models/GpuSkinningPath.h"
 #include "Render/Renderer/MuRenderer.h"
@@ -3205,6 +3206,36 @@ private:
     size_t ptr;
 };
 
+namespace
+{
+// Decrypts the payload of a version 14 (and best-effort version 15) model, which follows the int32 payload
+// size at ptr, in place. On success, ptr points to the decrypted model data.
+bool DecryptModulusBody(unsigned char* fileData, int fileSize, int& ptr)
+{
+    std::int32_t payloadSize = 0;
+    if (fileSize - ptr < static_cast<int>(sizeof(payloadSize)))
+    {
+        return false;
+    }
+
+    std::memcpy(&payloadSize, fileData + ptr, sizeof(payloadSize));
+    const int payloadStart = ptr + static_cast<int>(sizeof(payloadSize));
+    if (payloadSize < 0 || payloadSize > fileSize - payloadStart)
+    {
+        return false;
+    }
+
+    if (!Render::Models::BmdModulusCipher::DecryptInPlace(fileData + payloadStart,
+                                                          static_cast<std::size_t>(payloadSize)))
+    {
+        return false;
+    }
+
+    ptr = payloadStart + static_cast<int>(Render::Models::BmdModulusCipher::BodyOffset);
+    return true;
+}
+} // namespace
+
 
 bool BMD::Open2(const wchar_t* DirName, const wchar_t* ModelFileName, bool bReAlloc)
 {
@@ -3277,11 +3308,17 @@ bool BMD::Open2(const wchar_t* DirName, const wchar_t* ModelFileName, bool bReAl
         MapFileDecrypt(decryptedData.get(), encData, encSize);
         ptr = 0;
     }
-    else if (Version == 0xE)
+    else if (Version == 0xE || Version == 0xF)
     {
-        wprintf(L"[Open2] Version: %d\n, not yet supported. File: %.64s\n", Version, ModelPath);
-        // FIXME FOR NEW MAPS 
-        // DECRYPT KEY: webzen#@!01webzen#@!01webzen#@!0
+        // Version 14 (0xE) is the encrypted model format of later-season clients (ported from upstream).
+        // Version 15 (0xF) is routed through the same two-stage cipher as a best-effort: the body format
+        // may match; if it does not, the model simply fails to load (nothing crashes).
+        if (!DecryptModulusBody(fileData.get(), dataSize, ptr))
+        {
+            wprintf(L"[Open2] ERROR: Invalid version %d model data in %.64s\n", static_cast<int>(Version), ModelPath);
+            m_bCompletedAlloc = false;
+            return false;
+        }
     }
     else if (Version == 0xA)
     {
