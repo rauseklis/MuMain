@@ -82,3 +82,23 @@ TEST_CASE("the number of a listed quest tells its state")
     CHECK(StartOf(Quest(43)) == Quest(42));
     CHECK(StartOf(Quest(44)) == Quest(42));
 }
+
+TEST_CASE("no quest of the chain is taken for the finished marker")
+{
+    // Quest 86 is offered as number 255, which the older quests use for "finished".
+    for (int number = 0; number < ChainLength * NumbersPerQuest; ++number)
+    {
+        CHECK_FALSE(IsFinishedMarker(Quest(number)));
+    }
+
+    CHECK(IsFinishedMarker((1u << 16) | 0x00FFu));
+    CHECK_FALSE(IsFinishedMarker((1u << 16) | 3u));
+}
+
+TEST_CASE("the list ends with the chapter of the next quest")
+{
+    std::uint32_t list[] = { Quest(141), Quest(144), Quest(147), Quest(150), Quest(153) }; // 48 to 52
+    CHECK(KeepCurrentChapter(list, 5) == 3);
+    CHECK(list[2] == Quest(147));
+    CHECK(KeepCurrentChapter(list, 0) == 0);
+}

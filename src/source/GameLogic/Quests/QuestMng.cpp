@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include "QuestMng.h"
+#include "UI/NewUI/Quests/QuestDetail.h"
 #include "I18N/All.h"
 
 
@@ -268,7 +269,7 @@ void CQuestMng::SetCurQuestProgress(DWORD dwQuestIndex)
 {
     AddCurQuestIndexList(dwQuestIndex);
 
-    if (LOWORD(dwQuestIndex) == 0x00FF)
+    if (UI::Quests::Board::IsFinishedMarker(dwQuestIndex))
     {
         if (g_pNewUISystem->IsVisible(SEASON3B::INTERFACE_QUEST_PROGRESS))
             g_pNewUISystem->Hide(SEASON3B::INTERFACE_QUEST_PROGRESS);
@@ -438,10 +439,6 @@ bool CQuestMng::IsRequestRewardQS(DWORD dwQuestIndex)
     else
         return false;
 }
-
-namespace
-{
-} // namespace
 
 const wchar_t* GetQuestEventName(DWORD type)
 {
@@ -729,8 +726,14 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
 
             const DWORD dwShown = MIN(dwCurrent, pRequestInfo->m_dwValue);
             const wchar_t* szEventName = GetQuestEventName(pRequestInfo->m_dwType);
+            if (HIWORD(dwQuestIndex) == UI::Quests::Board::ChainGroup)
+            {
+                const std::wstring goal = UI::Quests::Detail::EventProgressText(
+                    szEventName, pRequestInfo->m_wIndex, dwCurrent, pRequestInfo->m_dwValue);
+                mu_swprintf(aDest[nLine].m_szText, L"%ls", goal.c_str());
+            }
             // Level 0 means that any level of the event counts.
-            if (pRequestInfo->m_wIndex == 0)
+            else if (pRequestInfo->m_wIndex == 0)
             {
                 mu_swprintf(aDest[nLine].m_szText, L"Win %ls: %lu/%lu", szEventName, dwShown, pRequestInfo->m_dwValue);
             }
@@ -922,7 +925,7 @@ void CQuestMng::AddCurQuestIndexList(DWORD dwQuestIndex)
     {
         if (wEP == HIWORD(*iter))
         {
-            if (wQS != 0x0000 && wQS != 0x00ff)
+            if (wQS != 0x0000 && !UI::Quests::Board::IsFinishedMarker(dwQuestIndex))
                 m_listCurQuestIndex.insert(iter, dwQuestIndex);
 
             m_listCurQuestIndex.erase(iter);
@@ -934,7 +937,7 @@ void CQuestMng::AddCurQuestIndexList(DWORD dwQuestIndex)
 
     if (bNotFound)
     {
-        if (wQS != 0x0000 && wQS != 0x00ff)
+        if (wQS != 0x0000 && !UI::Quests::Board::IsFinishedMarker(dwQuestIndex))
             m_listCurQuestIndex.push_back(dwQuestIndex);
     }
 

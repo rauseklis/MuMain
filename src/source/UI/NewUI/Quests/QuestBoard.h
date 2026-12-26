@@ -81,6 +81,25 @@ constexpr int PlaceInChapter(std::uint32_t questIndex)
     return (PositionOf(questIndex) - 1) % QuestsPerChapter + 1;
 }
 
+// The older quests use the number 0x00FF for "this quest is finished". In the story chain it's an ordinary quest.
+constexpr bool IsFinishedMarker(std::uint32_t questIndex)
+{
+    constexpr std::uint32_t FirstQuestMasterGroup = 100;
+    return NumberOf(questIndex) == 0x00FF && (questIndex >> 16) < FirstQuestMasterGroup;
+}
+
+// The list only shows the chapter which the counts above it are about. Returns the number of entries which are left.
+template <typename QuestIndex> int KeepCurrentChapter(QuestIndex* quests, int count)
+{
+    if (count <= 0)
+        return count;
+
+    const int chapter = (PositionOf(quests[0]) - 1) / QuestsPerChapter;
+    const auto end = std::remove_if(quests, quests + count, [chapter](QuestIndex quest)
+                                    { return (PositionOf(quest) - 1) / QuestsPerChapter != chapter; });
+    return static_cast<int>(end - quests);
+}
+
 // The chain is done in order, so all of it before the next quest is done.
 constexpr Progress ProgressAt(std::uint32_t nextQuest)
 {

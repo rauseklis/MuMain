@@ -67,3 +67,9 @@ TEST_CASE("five rewards of a story quest stay above the button")
     const auto table = Detail::RewardsRect(1, 4, 1);
     CHECK(table.y + table.height <= Detail::ActionRect().y);
 }
+
+TEST_CASE("the quest log reads an event goal like the quest window")
+{
+    CHECK(Detail::EventProgressText(L"Blood Castle", 1, 0, 2) == L"Win Blood Castle: 0/2");
+    CHECK(Detail::EventProgressText(L"Devil Square", 3, 5, 2) == L"Win Devil Square 3+: 2/2");
+}

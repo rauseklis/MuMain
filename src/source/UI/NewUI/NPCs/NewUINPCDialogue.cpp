@@ -575,6 +575,7 @@ void CNewUINPCDialogue::SetQuestListText(DWORD* adwSrcQuestIndex, int nIndexCoun
     ::memcpy(m_adwQuestIndex, adwSrcQuestIndex, sizeof(DWORD) * nIndexCount);
     if (IsQuestBoard())
     {
+        nIndexCount = UI::Quests::Board::KeepCurrentChapter(m_adwQuestIndex, nIndexCount);
         m_nQuestCount = nIndexCount;
     }
 

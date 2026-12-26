@@ -48,6 +48,13 @@ inline std::wstring EventText(const wchar_t* eventName, int level)
     return text;
 }
 
+// The same goal as one line of the quest log, with how far it is.
+inline std::wstring EventProgressText(const wchar_t* eventName, int level, unsigned long current, unsigned long required)
+{
+    return EventText(eventName, level) + L": " + std::to_wstring(current < required ? current : required) + L"/" +
+           std::to_wstring(required);
+}
+
 constexpr bool IsMet(unsigned long current, unsigned long required)
 {
     return current >= required;
