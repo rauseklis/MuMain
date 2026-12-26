@@ -48,6 +48,7 @@
 #include "GameLogic/Items/ItemCategories.h"
 #include "Render/Items/ItemDisplay.h"
 #include "Render/Items/ItemGlow.h"
+#include "GameLogic/Quests/QuestItems.h"
 
 // DevEditor function declarations
 #ifdef _EDITOR
@@ -8274,6 +8275,18 @@ void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int 
     if (g_pOption->GetRenderLevel() < 4)
     {
         Level = std::min<int>(Level, g_pOption->GetRenderLevel() * 2 + 5);
+    }
+
+    // A slow turquoise shimmer sets the quest items of the story chain apart.
+    if (GameLogic::Quests::Items::IsStoryItem(Type - MODEL_ITEM))
+    {
+        VectorCopy(Light, b->BodyLight);
+        RenderPartObjectBody(b, o, Type, Alpha, RenderType);
+        const float pulse = 0.75f + 0.25f * sinf(WorldTime * 0.004f);
+        Vector(0.15f * pulse, pulse, 0.8f * pulse, b->BodyLight);
+        b->RenderBody(RENDER_CHROME | RENDER_BRIGHT | (RenderType & RENDER_EXTRA), Alpha, -1, 1.f,
+                      o->BlendMeshTexCoordU, o->BlendMeshTexCoordV, -1, BITMAP_CHROME);
+        return;
     }
 
     if (o->Type == MODEL_BILL_OF_BALROG)

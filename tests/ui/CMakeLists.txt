@@ -199,6 +199,12 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME quest_items_tests
+    SOURCES test_quest_items.cpp
+ test_stack_pickup.cpp
+)
+
+mu_add_test(
     NAME quest_detail_tests
     SOURCES test_quest_detail.cpp
 )

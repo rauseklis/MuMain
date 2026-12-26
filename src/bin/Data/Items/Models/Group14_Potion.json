@@ -1867,21 +1867,23 @@
     },
     {
       "number": 200,
-      "file": "Data/Item/Quest00.bmd",
+      "file": "Data/Item/QuestIceShard.bmd",
       "textureFolders": ["Item"],
       "inventory": {
-        "anchor": [0.5, 0.95]
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
       },
       "ground": {
-        "rotation": [0, 45, 45]
+        "rotation": [0, 0, 45]
       }
     },
     {
       "number": 201,
-      "file": "Data/Item/Quest01.bmd",
+      "file": "Data/Item/QuestAssassinSDagger.bmd",
       "textureFolders": ["Item"],
       "inventory": {
-        "anchor": [0.5, 0.95]
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
       },
       "ground": {
         "rotation": [0, 0, 45]
@@ -1889,34 +1891,1898 @@
     },
     {
       "number": 202,
-      "file": "Data/Item/Quest02.bmd",
+      "file": "Data/Item/QuestYetiClaw.bmd",
       "textureFolders": ["Item"],
       "inventory": {
         "anchor": [0.5, 0.9],
-        "scale": 0.0028
+        "scale": 0.0021
       },
       "ground": {
         "rotation": [0, 0, 45]
-      },
-      "glow": {
-        "level": 8,
-        "color": "blue"
       }
     },
     {
       "number": 203,
-      "file": "Data/Item/Quest03.bmd",
+      "file": "Data/Item/QuestCyclopsEye.bmd",
       "textureFolders": ["Item"],
       "inventory": {
         "anchor": [0.5, 0.9],
-        "scale": 0.0028
+        "scale": 0.0021
       },
       "ground": {
         "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 204,
+      "file": "Data/Item/QuestHoundFang.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
       },
-      "glow": {
-        "level": 8,
-        "color": "blue"
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 205,
+      "file": "Data/Item/QuestSkeletonBone.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 206,
+      "file": "Data/Item/QuestBullHorn.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 207,
+      "file": "Data/Item/QuestDarkCrest.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 208,
+      "file": "Data/Item/QuestVeparPearl.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 209,
+      "file": "Data/Item/QuestValkyrieFeather.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 210,
+      "file": "Data/Item/QuestSilverScalePlate.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 211,
+      "file": "Data/Item/QuestLizardTail.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 212,
+      "file": "Data/Item/QuestCursedRune.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 213,
+      "file": "Data/Item/QuestCowHide.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 214,
+      "file": "Data/Item/QuestDevilHorns.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 215,
+      "file": "Data/Item/QuestDeathKnightHelm.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 216,
+      "file": "Data/Item/QuestMutantClaw.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 217,
+      "file": "Data/Item/QuestBloodyWolfPelt.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 218,
+      "file": "Data/Item/QuestIronWheelCog.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 219,
+      "file": "Data/Item/QuestTantallosTusks.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 220,
+      "file": "Data/Item/QuestBeamLens.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 221,
+      "file": "Data/Item/QuestAlquamosFeather.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 222,
+      "file": "Data/Item/QuestAegisShieldShard.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 223,
+      "file": "Data/Item/QuestRogueCenturionBlade.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 224,
+      "file": "Data/Item/QuestZaikanMask.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 225,
+      "file": "Data/Item/QuestDeathBeamCore.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 226,
+      "file": "Data/Item/QuestMegaCrustShell.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 227,
+      "file": "Data/Item/QuestRainerCrown.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 228,
+      "file": "Data/Item/QuestBloodSoldierGauntlet.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 229,
+      "file": "Data/Item/QuestDeathAngelWing.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 230,
+      "file": "Data/Item/QuestNecronSkull.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 231,
+      "file": "Data/Item/QuestAlphaCrustPincer.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 232,
+      "file": "Data/Item/QuestDrakanScale.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 233,
+      "file": "Data/Item/QuestPhantomVisor.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 234,
+      "file": "Data/Item/QuestCenturionMedal.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 235,
+      "file": "Data/Item/QuestSchrikerHeart.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 236,
+      "file": "Data/Item/QuestGreatDrakanWing.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 237,
+      "file": "Data/Item/QuestDeathTreeRoot.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 238,
+      "file": "Data/Item/QuestForestOrcTooth.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 239,
+      "file": "Data/Item/QuestDeathRiderLanceTip.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 240,
+      "file": "Data/Item/QuestBlueGolemStone.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 241,
+      "file": "Data/Item/QuestWitchQueenStaffGem.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 242,
+      "file": "Data/Item/QuestHellMaineHorns.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 243,
+      "file": "Data/Item/QuestPhoenixPlume.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 244,
+      "file": "Data/Item/QuestDeathTreeLeaf.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 245,
+      "file": "Data/Item/QuestOrcAxeHead.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 246,
+      "file": "Data/Item/QuestGolemCore.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 247,
+      "file": "Data/Item/QuestKundunSigil.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 248,
+      "file": "Data/Item/QuestBloodyOrcFang.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 249,
+      "file": "Data/Item/QuestBloodyRiderSpur.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 250,
+      "file": "Data/Item/QuestBloodyGolemHeart.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 251,
+      "file": "Data/Item/QuestWitchQueenVial.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 252,
+      "file": "Data/Item/QuestDrakanClaw.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 253,
+      "file": "Data/Item/QuestRainerSting.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 254,
+      "file": "Data/Item/QuestMegaCrustEgg.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 255,
+      "file": "Data/Item/QuestPhantomBlade.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 256,
+      "file": "Data/Item/QuestSplinterWolfFang.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 257,
+      "file": "Data/Item/QuestIronRiderBolt.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 258,
+      "file": "Data/Item/QuestSatyrosHoof.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 259,
+      "file": "Data/Item/QuestBladeHunterClaw.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 260,
+      "file": "Data/Item/QuestKentaurosBowCharm.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 261,
+      "file": "Data/Item/QuestGigantisKnuckle.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 262,
+      "file": "Data/Item/QuestBerserkerCleaver.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 263,
+      "file": "Data/Item/QuestGenociderGear.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 264,
+      "file": "Data/Item/QuestPersonaMask.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 265,
+      "file": "Data/Item/QuestTwinTaleStinger.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 266,
+      "file": "Data/Item/QuestDreadfearScale.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 267,
+      "file": "Data/Item/QuestSplinterWolfMane.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 268,
+      "file": "Data/Item/QuestSatyrosHorns.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 269,
+      "file": "Data/Item/QuestKentaurosTail.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 270,
+      "file": "Data/Item/QuestGigantisHorn.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 271,
+      "file": "Data/Item/QuestPersonaRing.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 272,
+      "file": "Data/Item/QuestVenomSac.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 273,
+      "file": "Data/Item/QuestScorpionStinger.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 274,
+      "file": "Data/Item/QuestOrcusPlate.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 275,
+      "file": "Data/Item/QuestCryptaOrb.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 276,
+      "file": "Data/Item/QuestCryposPincer.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 277,
+      "file": "Data/Item/QuestGollockGear.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 278,
+      "file": "Data/Item/QuestCondraStone.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 279,
+      "file": "Data/Item/QuestNarcondraCrown.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 280,
+      "file": "Data/Item/QuestSapiUnusLeaf.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 281,
+      "file": "Data/Item/QuestSapiDuoRoot.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 282,
+      "file": "Data/Item/QuestThunderNapinSeed.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 283,
+      "file": "Data/Item/QuestShadowPawnRing.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 284,
+      "file": "Data/Item/QuestShadowKnightBlade.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 285,
+      "file": "Data/Item/QuestSapiTresBloom.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 286,
+      "file": "Data/Item/QuestShadowLookEye.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 287,
+      "file": "Data/Item/QuestGhostNapinLantern.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 288,
+      "file": "Data/Item/QuestBlazeNapinEmber.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 289,
+      "file": "Data/Item/QuestSapiUnusThorn.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 290,
+      "file": "Data/Item/QuestSapiDuoSeed.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 291,
+      "file": "Data/Item/QuestThunderNapinBark.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 292,
+      "file": "Data/Item/QuestShadowKnightCrest.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 293,
+      "file": "Data/Item/QuestShadowLookCloak.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 294,
+      "file": "Data/Item/QuestGhostNapinWisp.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 295,
+      "file": "Data/Item/QuestShadowPawnDagger.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 296,
+      "file": "Data/Item/QuestSapiQueenCrown.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 297,
+      "file": "Data/Item/QuestIceNapinCrystal.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 298,
+      "file": "Data/Item/QuestShadowMasterSigil.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 299,
+      "file": "Data/Item/QuestSapiTresRoot.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 300,
+      "file": "Data/Item/QuestBlazeNapinBranch.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 301,
+      "file": "Data/Item/QuestSapiQueenBloom.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 302,
+      "file": "Data/Item/QuestIceNapinSeed.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 303,
+      "file": "Data/Item/QuestShadowMasterGauntlet.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 304,
+      "file": "Data/Item/QuestIceWalkerClaw.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 305,
+      "file": "Data/Item/QuestMammothTusks.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 306,
+      "file": "Data/Item/QuestIceGiantHeart.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 307,
+      "file": "Data/Item/QuestCoolutinScale.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 308,
+      "file": "Data/Item/QuestIronKnightHelm.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 309,
+      "file": "Data/Item/QuestZombieHand.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 310,
+      "file": "Data/Item/QuestGladiatorBuckle.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 311,
+      "file": "Data/Item/QuestSlaughtererCleaver.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 312,
+      "file": "Data/Item/QuestBloodAssassinDagger.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 313,
+      "file": "Data/Item/QuestLavaGiantEmber.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 314,
+      "file": "Data/Item/QuestIceWalkerShard.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 315,
+      "file": "Data/Item/QuestMammothPelt.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 316,
+      "file": "Data/Item/QuestIceGiantHammer.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 317,
+      "file": "Data/Item/QuestCoolutinFin.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 318,
+      "file": "Data/Item/QuestZombieSkull.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 319,
+      "file": "Data/Item/QuestGladiatorSword.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 320,
+      "file": "Data/Item/QuestIronKnightGauntlet.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 321,
+      "file": "Data/Item/QuestSlaughtererChain.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 322,
+      "file": "Data/Item/QuestAssassinSMask.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 323,
+      "file": "Data/Item/QuestLavaStone.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 324,
+      "file": "Data/Item/QuestMammothMolar.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 325,
+      "file": "Data/Item/QuestGiantSRune.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 326,
+      "file": "Data/Item/QuestCoolutinEye.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 327,
+      "file": "Data/Item/QuestIronKnightShield.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 328,
+      "file": "Data/Item/QuestZombieRibCage.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 329,
+      "file": "Data/Item/QuestGladiatorHelm.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 330,
+      "file": "Data/Item/QuestSlaughtererHook.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 331,
+      "file": "Data/Item/QuestBloodVial.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 332,
+      "file": "Data/Item/QuestLavaCore.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 333,
+      "file": "Data/Item/QuestIceWalkerTail.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 334,
+      "file": "Data/Item/QuestMammothBone.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 335,
+      "file": "Data/Item/QuestIronKnightLance.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 336,
+      "file": "Data/Item/QuestSelupanEgg.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 337,
+      "file": "Data/Item/QuestSelupanFang.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 338,
+      "file": "Data/Item/QuestMayaSEye.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 339,
+      "file": "Data/Item/QuestNightmareCrown.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 340,
+      "file": "Data/Item/QuestDeathBeamHorn.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 341,
+      "file": "Data/Item/QuestPhoenixEgg.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 342,
+      "file": "Data/Item/QuestHellMaineHeart.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 343,
+      "file": "Data/Item/QuestBalrogHorns.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 344,
+      "file": "Data/Item/QuestNightmareBlade.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 345,
+      "file": "Data/Item/QuestMayaSHand.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 346,
+      "file": "Data/Item/QuestSelupanWing.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 347,
+      "file": "Data/Item/QuestBalrogTail.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 348,
+      "file": "Data/Item/QuestHydraHeadScale.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 349,
+      "file": "Data/Item/QuestGorgonSHorn.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 350,
+      "file": "Data/Item/QuestIceQueenSceptre.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 351,
+      "file": "Data/Item/QuestGorgonEye.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 352,
+      "file": "Data/Item/QuestIllusionMask.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 353,
+      "file": "Data/Item/QuestPhoenixHeart.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 354,
+      "file": "Data/Item/QuestBalrogSkull.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 355,
+      "file": "Data/Item/QuestNightmareChain.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 356,
+      "file": "Data/Item/QuestMayaSTear.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 357,
+      "file": "Data/Item/QuestSelupanCrystal.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 358,
+      "file": "Data/Item/QuestHellMaineMedal.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 359,
+      "file": "Data/Item/QuestHydraFang.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0021
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
       }
     }
   ]

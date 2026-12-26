@@ -102,3 +102,31 @@ TEST_CASE("the list ends with the chapter of the next quest")
     CHECK(list[2] == Quest(147));
     CHECK(KeepCurrentChapter(list, 0) == 0);
 }
+
+TEST_CASE("each tab lists its own line")
+{
+    namespace Board = UI::Quests::Board;
+    constexpr std::uint32_t chain = 102u << 16;
+    constexpr std::uint32_t events = 103u << 16;
+    const std::uint32_t received[] = {chain | 148, chain | 151, events | 1, events | 4};
+
+    std::uint32_t shown[4] = {received[0], received[1], received[2], received[3]};
+    REQUIRE(Board::KeepTab(shown, 4, Board::Tab::Events) == 2);
+    CHECK(shown[0] == (events | 1));
+    CHECK(shown[1] == (events | 4));
+
+    std::uint32_t chapter[4] = {received[0], received[1], received[2], received[3]};
+    // quest 50 closes chapter 1, quest 51 already belongs to chapter 2
+    REQUIRE(Board::KeepTab(chapter, 4, Board::Tab::Chain) == 1);
+    CHECK(chapter[0] == (chain | 148));
+}
+
+TEST_CASE("the tabs can be clicked, also when a tab is empty")
+{
+    namespace Board = UI::Quests::Board;
+    const auto chain = Board::TabRect(Board::Tab::Chain);
+    const auto events = Board::TabRect(Board::Tab::Events);
+    CHECK(Board::HitTest(0, 0, chain.x, chain.y) == Board::Target::ChainTab);
+    CHECK(Board::HitTest(0, 9, events.x, events.y) == Board::Target::EventsTab);
+    CHECK(chain.x + chain.width <= events.x);
+}

@@ -11,6 +11,7 @@ struct State
     int questCount;
     const DWORD* quests; // the open quests in the order they are done
     POINT window;
+    Board::Tab tab;
 };
 
 void Render(const State& state);

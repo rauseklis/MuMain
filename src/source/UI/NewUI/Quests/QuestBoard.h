@@ -12,6 +12,8 @@ inline constexpr int QuestMasterNpc = 385;
 inline constexpr int ChainGroup = 102; // the story chain, the only one he offers
 inline constexpr int QuestsPerChapter = 50;
 inline constexpr int ChainLength = 1000;
+inline constexpr int EventGroup = 103; // the event quests, apart from the chain
+inline constexpr int EventLength = 16;
 inline constexpr int RowsPerPage = 9;
 
 // A quest of a chain uses three numbers: offered, running and refused.
@@ -26,6 +28,15 @@ enum class Target
     PreviousPage,
     NextPage,
     Farewell,
+    ChainTab,
+    EventsTab,
+};
+
+// The window shows one line of quests at a time.
+enum class Tab
+{
+    Chain,
+    Events,
 };
 
 struct Rect
@@ -100,6 +111,18 @@ template <typename QuestIndex> int KeepCurrentChapter(QuestIndex* quests, int co
     return static_cast<int>(end - quests);
 }
 
+// Leaves the quests of one tab; of the chain only the current chapter. Returns the number of entries which are left.
+template <typename QuestIndex> int KeepTab(QuestIndex* quests, int count, Tab tab)
+{
+    if (count <= 0)
+        return count;
+
+    const auto end = std::remove_if(quests, quests + count, [tab](QuestIndex quest)
+                                    { return ((quest >> 16) == EventGroup) != (tab == Tab::Events); });
+    const int kept = static_cast<int>(end - quests);
+    return tab == Tab::Events ? kept : KeepCurrentChapter(quests, kept);
+}
+
 // The chain is done in order, so all of it before the next quest is done.
 constexpr Progress ProgressAt(std::uint32_t nextQuest)
 {
@@ -137,6 +160,11 @@ constexpr Rect NextPageRect()
     return {130, 357, 30, 18};
 }
 
+constexpr Rect TabRect(Tab tab)
+{
+    return {tab == Tab::Chain ? 19 : 97, 60, 74, 19};
+}
+
 constexpr Rect FarewellRect()
 {
     return {41, 388, 108, 26};
@@ -147,6 +175,10 @@ inline Target HitTest(int page, int questCount, int x, int y)
 {
     if (FarewellRect().Contains(x, y))
         return Target::Farewell;
+    if (TabRect(Tab::Chain).Contains(x, y))
+        return Target::ChainTab;
+    if (TabRect(Tab::Events).Contains(x, y))
+        return Target::EventsTab;
     if (page > 0 && PreviousPageRect().Contains(x, y))
         return Target::PreviousPage;
     if (page + 1 < PageCount(questCount) && NextPageRect().Contains(x, y))

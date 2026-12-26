@@ -3,6 +3,7 @@
 //*****************************************************************************
 #pragma once
 
+#include "GameLogic/Quests/QuestItems.h"
 #include "Network/Server/WSclient.h"
 
 #define QM_MAX_ND_ANSWER 10
@@ -139,10 +140,21 @@ public:
 
     // Quest markers above npcs: 1 = a quest is available (yellow ?), 2 = a quest can be handed in (green !).
     void SetNpcMarkers(const std::map<WORD, BYTE>& markers);
+
+    void SetHonorPoints(std::uint32_t points) { m_honorPoints = points; }
+    std::uint32_t GetHonorPoints() const { return m_honorPoints; }
+    void SetItemGoals(const std::map<int, int>& goals) { m_itemGoals = goals; }
+    int GetItemGoal(int itemType) const
+    {
+        const auto goal = m_itemGoals.find(itemType);
+        return goal != m_itemGoals.end() ? goal->second : 0;
+    }
     BYTE GetNpcMarker(WORD npcNumber) const;
 
 protected:
     std::map<WORD, BYTE> m_mapNpcMarker;
+    std::uint32_t m_honorPoints = 0;
+    std::map<int, int> m_itemGoals;
 
     void LoadNPCDialogueScript();
     void LoadQuestProgressScript();

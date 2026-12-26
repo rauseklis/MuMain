@@ -110,6 +110,15 @@ bool CNewUINPCDialogue::UpdateQuestBoard()
     case Board::Target::NextPage:
         ++m_nBoardPage;
         break;
+    case Board::Target::ChainTab:
+    case Board::Target::EventsTab:
+        m_boardTab = target == Board::Target::ChainTab ? Board::Tab::Chain : Board::Tab::Events;
+        if (m_nQuestCount >= 0) // not while the list is on its way
+        {
+            m_nBoardPage = 0;
+            SetQuestListText(m_adwBoardQuests, m_nBoardQuests);
+        }
+        break;
     case Board::Target::Farewell:
         g_pNewUISystem->Hide(SEASON3B::INTERFACE_NPC_DIALOGUE);
         break;
@@ -284,7 +293,7 @@ bool CNewUINPCDialogue::Render()
     if (IsQuestBoard())
     {
         RenderTitle();
-        UI::Quests::BoardView::Render({m_nBoardPage, m_nQuestCount, m_adwQuestIndex, m_Pos});
+        UI::Quests::BoardView::Render({m_nBoardPage, m_nQuestCount, m_adwQuestIndex, m_Pos, m_boardTab});
         ::DisableAlphaBlend();
         return true;
     }
@@ -444,6 +453,7 @@ void CNewUINPCDialogue::ProcessOpening()
         // The Quest Master has no menu: his quest list opens right away.
         m_bQuestListMode = true;
         m_nQuestCount = -1;
+        m_nBoardQuests = 0;
         m_nBoardPage = 0;
         SocketClient->ToGameServer()->SendAvailableQuestsRequest();
     }
@@ -571,11 +581,18 @@ void CNewUINPCDialogue::SetQuestListText(DWORD* adwSrcQuestIndex, int nIndexCoun
     // The count comes from the server; more than the list can hold would be written past its end.
     nIndexCount = std::clamp(nIndexCount, 0, ND_QUEST_INDEX_MAX_COUNT);
 
+    // The whole list is kept, so that the other tab can be shown without asking again.
+    if (IsQuestBoard() && adwSrcQuestIndex != m_adwBoardQuests)
+    {
+        m_nBoardQuests = nIndexCount;
+        ::memcpy(m_adwBoardQuests, adwSrcQuestIndex, sizeof(DWORD) * nIndexCount);
+    }
+
     ::memset(m_adwQuestIndex, 0, sizeof(DWORD) * ND_QUEST_INDEX_MAX_COUNT);
     ::memcpy(m_adwQuestIndex, adwSrcQuestIndex, sizeof(DWORD) * nIndexCount);
     if (IsQuestBoard())
     {
-        nIndexCount = UI::Quests::Board::KeepCurrentChapter(m_adwQuestIndex, nIndexCount);
+        nIndexCount = UI::Quests::Board::KeepTab(m_adwQuestIndex, nIndexCount, m_boardTab);
         m_nQuestCount = nIndexCount;
     }
 

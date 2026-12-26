@@ -14,8 +14,8 @@ namespace
 {
 constexpr int ChapterY = 46;
 constexpr int DividerY = 55;
-constexpr int GreetingY = 77;
-constexpr int LineHeight = 12;
+constexpr int HonorBoxY = 83;
+constexpr int TabTextY = 5;
 constexpr int StageBoxY = 104;
 constexpr int TotalBoxY = 125;
 
@@ -48,10 +48,19 @@ void RenderHeader(const BoardView::State& state)
     Art::Centered(state.window, ChapterY, I18N::Game::QuestBoardChapter);
     Art::Divider(state.window, DividerY);
 
-    g_pRenderText->SetFont(g_hFont);
-    Art::PlainText();
-    Art::Centered(state.window, GreetingY, I18N::Game::QuestBoardGreetingFirst);
-    Art::Centered(state.window, GreetingY + LineHeight, I18N::Game::QuestBoardGreetingSecond);
+}
+
+// The chain and the event quests each have a tab.
+void RenderTab(const BoardView::State& state, Board::Tab tab, const wchar_t* label)
+{
+    const Rect rect = Board::TabRect(tab);
+    const bool selected = state.tab == tab;
+    Art::SmallButtonFace(state.window, rect,
+                         selected || Art::IsHovered(state.window, rect) ? Art::Face::Over : Art::Face::Normal);
+    g_pRenderText->SetFont(g_hFontBold);
+    selected ? Art::BrightText() : Art::QuietText();
+    g_pRenderText->RenderText(state.window.x + rect.x, state.window.y + rect.y + TabTextY, label, rect.width, 0,
+                              RT3_SORT_CENTER);
 }
 
 void RenderCount(const POINT& window, int y, const wchar_t* label, int done, int total)
@@ -64,10 +73,24 @@ void RenderCount(const POINT& window, int y, const wchar_t* label, int done, int
 void RenderProgress(const BoardView::State& state)
 {
     const Board::Progress progress = Board::ProgressAt(state.quests[0]);
+    if (state.tab == Board::Tab::Events)
+    {
+        RenderCount(state.window, StageBoxY, I18N::Game::QuestBoardTabEvents, progress.done, Board::EventLength);
+        return;
+    }
+
     wchar_t chapter[32];
     ::mu_swprintf(chapter, I18N::Game::QuestBoardStage, progress.chapter);
     RenderCount(state.window, StageBoxY, chapter, progress.doneInChapter, Board::QuestsPerChapter);
     RenderCount(state.window, TotalBoxY, I18N::Game::QuestBoardDone, progress.done, Board::ChainLength);
+}
+
+// What the character can spend at Roland.
+void RenderHonor(const POINT& window)
+{
+    wchar_t value[32];
+    ::mu_swprintf(value, L"%u", g_QuestMng.GetHonorPoints());
+    Art::ValueBox(window, HonorBoxY, I18N::Game::QuestRewardHonorPoints, value, Art::GoldText);
 }
 
 void RenderScrollIcon(const POINT& window, const Rect& row, bool isNext, bool isTaken)
@@ -168,6 +191,9 @@ void UI::Quests::BoardView::Render(const State& state)
 {
     g_pRenderText->SetBgColor(0);
     RenderHeader(state);
+    RenderTab(state, Board::Tab::Chain, I18N::Game::QuestBoardTabChain);
+    RenderTab(state, Board::Tab::Events, I18N::Game::QuestBoardTabEvents);
+    RenderHonor(state.window);
 
     if (state.questCount == 0)
     {
