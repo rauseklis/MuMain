@@ -2,6 +2,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Scenes/ItemViewerScene.h"
 #include <cstdint>
 #include <cmath>
 #include <cassert>
@@ -830,7 +831,8 @@ bool BMD::PlayAnimation(float* AnimationFrame, float* PriorAnimationFrame, unsig
 
         float fTemp;
 
-        if (SceneFlag == CHARACTER_SCENE)
+        // The item viewer plays the actions to their end, as the game does.
+        if (SceneFlag == CHARACTER_SCENE && !Scenes::ItemViewer::IsEnabled())
         {
             fTemp = *AnimationFrame + 2;
         }

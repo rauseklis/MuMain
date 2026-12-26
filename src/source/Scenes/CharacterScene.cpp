@@ -343,7 +343,7 @@ static void ApplySelectedCharacterLighting()
 /**
  * @brief Renders all 3D elements for the character selection scene.
  */
-static void RenderCharacterScene3D()
+void RenderCharacterScene3D()
 {
     // DXP-16 increment 1: terrain has a real D3D11 path now -- call unconditionally.
     // DXP-16 increment 2: RenderObjects() (BMD static world meshes) joins it.

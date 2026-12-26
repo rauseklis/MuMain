@@ -27,6 +27,7 @@ FrameTimingState g_frameTiming;
 #include "WebzenScene.h"
 #include "LoginScene.h"
 #include "CharacterScene.h"
+#include "ItemViewerScene.h"
 #include "MainScene.h"
 #include "LoadingScene.h"
 #include "ScreenshotCaptureState.h"
@@ -457,6 +458,16 @@ static void HandleScreenshotCapture()
  */
 static void UpdateActiveScene()
 {
+    // The item viewer takes over once the game data is loaded (it then stays in the character scene).
+    if (Scenes::ItemViewer::IsEnabled())
+    {
+        if (SceneFlag == CHARACTER_SCENE)
+        {
+            Scenes::ItemViewer::Move();
+        }
+        return;
+    }
+
     switch (SceneFlag)
     {
     case LOG_IN_SCENE:
@@ -500,6 +511,12 @@ static void UpdateLoginAndCharacterScenes()
     dDeltaTick = MIN(dDeltaTick, 200.0 * FPS_ANIMATION_FACTOR);
 
     CInput::Instance().Update();
+
+    // The item viewer shows none of the login and character windows.
+    if (Scenes::ItemViewer::IsEnabled())
+    {
+        return;
+    }
     CUIMng::Instance().Update(dDeltaTick);
 }
 
@@ -599,7 +616,11 @@ static bool RenderCurrentScene(HDC hDC)
 {
     bool Success = false;
 
-    if (SceneFlag == LOG_IN_SCENE)
+    if (Scenes::ItemViewer::IsEnabled())
+    {
+        Success = Scenes::ItemViewer::Render();
+    }
+    else if (SceneFlag == LOG_IN_SCENE)
     {
         Success = NewRenderLogInScene(hDC);
     }
@@ -983,6 +1004,12 @@ static void RenderFpsCounter()
 static void CheckServerConnection()
 {
     if (SocketClient != nullptr && SocketClient->IsConnected())
+    {
+        return;
+    }
+
+    // The item viewer never connects.
+    if (Scenes::ItemViewer::IsEnabled())
     {
         return;
     }
