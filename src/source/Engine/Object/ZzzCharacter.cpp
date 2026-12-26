@@ -5755,7 +5755,8 @@ void MoveCharacterVisual(CHARACTER* c, OBJECT* o)
                          c->Weapon[j].Type == MODEL_DIVINE_CB_OF_ARCHANGEL ||
                          c->Weapon[j].Type == MODEL_DIVINE_STAFF_OF_ARCHANGEL ||
                          c->Weapon[j].Type == MODEL_DIVINE_SCEPTER_OF_ARCHANGEL ||
-                         c->Weapon[j].Type == MODEL_DIVINE_STICK_OF_ARCHANGEL)
+                         c->Weapon[j].Type == MODEL_DIVINE_STICK_OF_ARCHANGEL ||
+                         c->Weapon[j].Type == MODEL_DIVINE_CLAWS)
                 {
                     Vector(Luminosity * 0.8f, Luminosity * 0.5f, Luminosity * 0.3f, Light);
                     AddTerrainLight(o->Position[0], o->Position[1], Light, 2, PrimaryTerrainLight);
@@ -9058,6 +9059,32 @@ void Render(OBJECT* owner, CPhysicsCloth* cloth, int texture, bool emperor)
 } // namespace LordPonytail
 } // namespace
 
+namespace
+{
+// The orange Divine Archangel glow around the claws on a character's hands.
+void RenderClawGlow(OBJECT* o, const PART_t* w, int hand)
+{
+    if (w->Type != MODEL_DIVINE_CLAWS || g_isCharacterBuff(o, eBuff_Cloaking))
+    {
+        return;
+    }
+
+    BMD* body = &Models[o->Type];
+    vec3_t glow, offset, position;
+    Vector(0.75f, 0.34f, 0.08f, glow);
+    Vector(0.f, 0.f, 0.f, offset);
+    VectorCopy(o->Position, body->BodyOrigin);
+
+    // The forearm and the weapon's own link bone: the claw model hides most of a single sprite.
+    const int bones[] = {hand ? 37 : 28, w->LinkBone};
+    for (const int bone : bones)
+    {
+        body->TransformPosition(o->BoneTransform[bone], offset, position, true);
+        CreateSprite(BITMAP_LIGHT, position, 2.8f, glow, o);
+    }
+}
+} // namespace
+
 void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
 {
     if (g_isCharacterBuff(o, eBuff_CrywolfNPCHide))
@@ -10844,6 +10871,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                     g_CMonkSystem.RenderSwordformGloves(c, w->Type, i, o->Alpha, Translate, Select);
                 else
                     RenderLinkObject(0.f, 0.f, 0.f, c, w, w->Type, w->Level, w->ExcellentFlags, false, Translate);
+
+                RenderClawGlow(o, w, i);
 
                 if (w->Level >= 7)
                 {
@@ -16141,7 +16170,11 @@ bool RenderCharacterBackItem(CHARACTER* c, OBJECT* o, bool bTranslate)
                     pWeapon->LinkBone = byTempLinkBone;
                 }
                 else if (g_CMonkSystem.IsSwordformGloves(iType))
+                {
                     g_CMonkSystem.RenderSwordformGloves(c, iType, i, o->Alpha, bTranslate);
+                    // w is the wing slot here; the glow belongs to the weapon.
+                    RenderClawGlow(o, &c->Weapon[i], i);
+                }
                 else
                 {
                     bool bRightHandItem = false;
