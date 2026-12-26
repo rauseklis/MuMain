@@ -6,6 +6,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Scenes/ItemViewerScene.h"
 #include "Render/Effects/WeaponTrailTiming.h"
 #include "Render/Effects/SkillEffectTiming.h"
 #include "GameLogic/NPCs/MonsterDash.h"
@@ -9837,7 +9838,8 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
         }
     }
 
-    if (SceneFlag == CHARACTER_SCENE)
+    // The item viewer uses the character selection world as its stage but lights its item as in the game.
+    if (SceneFlag == CHARACTER_SCENE && !Scenes::ItemViewer::IsEnabled())
     {
         Vector(0.4f, 0.4f, 0.4f, Light);
     }

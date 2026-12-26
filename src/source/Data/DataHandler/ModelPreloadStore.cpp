@@ -7,6 +7,7 @@
 
 #include "Data/DataHandler/LoadData.h"
 #include "Engine/Object/ZzzOpenData.h"
+#include "Scenes/ItemViewerScene.h"
 
 namespace Data::Models
 {
@@ -43,6 +44,12 @@ void SaveList()
 
 void RememberModelForMap(int map, PreloadEntry entry)
 {
+    // The item viewer reads a game folder but must leave it as it is.
+    if (Scenes::ItemViewer::IsEnabled())
+    {
+        return;
+    }
+
     if (map < 0 || !IsKnownId(entry) || !List().Add(map, entry))
     {
         return;
