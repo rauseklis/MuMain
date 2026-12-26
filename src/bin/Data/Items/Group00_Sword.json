@@ -960,7 +960,7 @@
       "durability": 100,
       "damageMin": 130,
       "damageMax": 138,
-      "attackSpeed": 50,
+      "attackSpeed": 40,
       "requirements": {
         "strength": 224,
         "dexterity": 89

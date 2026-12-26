@@ -6056,6 +6056,14 @@ void RenderPartObjectBody(BMD* b, OBJECT* o, int Type, float Alpha, int RenderTy
         b->RenderMesh(0, RENDER_LIGHTMAP | RENDER_TEXTURE, 1.f, 0, o->BlendMeshLight, o->BlendMeshTexCoordU, -WorldTime * 0.0001f, BITMAP_CHROME);
         b->RenderMesh(1, RENDER_TEXTURE, Alpha, -1, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV);
     }
+    else if (Type == MODEL_DIVINE_CLAWS || Type == MODEL_SWORD_56_LEFT || Type == MODEL_SWORD_56_RIGHT)
+    {
+        // The moving shine of the Divine Archangel weapons.
+        b->RenderBody(RENDER_TEXTURE, Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU,
+                      o->BlendMeshTexCoordV, o->HiddenMesh);
+        b->RenderMesh(0, RENDER_LIGHTMAP | RENDER_TEXTURE, Alpha, 0, o->BlendMeshLight, o->BlendMeshTexCoordU,
+                      -WorldTime * 0.0001f, BITMAP_CHROME);
+    }
     else if (Type == MODEL_DIVINE_SCEPTER_OF_ARCHANGEL)
     {
         b->RenderMesh(0, RENDER_TEXTURE, Alpha, -1, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV);

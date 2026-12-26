@@ -485,8 +485,8 @@
       "inventory": {
         "anchor": [0.55, 0.6],
         "offset": [-0.005, 0.015],
-        "rotation": [0, 0, 0],
-        "scale": 0.003
+        "rotation": [-90, 0, 0],
+        "scale": 0.0032
       },
       "ground": {
         "rotation": [60, 0, -45]
