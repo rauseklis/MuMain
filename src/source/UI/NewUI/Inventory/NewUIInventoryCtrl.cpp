@@ -1862,17 +1862,19 @@ void SEASON3B::CNewUIInventoryCtrl::Render3D()
 
                     if (excellent)
                     {
-                        auto toByte = [](float f) -> unsigned int {
+                        auto toByte = [](float f) -> unsigned int
+                        {
                             int iv = static_cast<int>(f * 255.0f + 0.5f);
-                            if (iv < 0) iv = 0;
-                            if (iv > 255) iv = 255;
+                            if (iv < 0)
+                                iv = 0;
+                            if (iv > 255)
+                                iv = 255;
                             return static_cast<unsigned int>(iv);
                         };
                         // Vertex colour byte order is ABGR (0xAABBGGRR): red is the LOW byte, blue
                         // the high colour byte. Build colours as (A<<24)|(B<<16)|(G<<8)|R.
-                        auto abgr = [&toByte](float rr, float gg, float bb, float aa) -> unsigned int {
-                            return (toByte(aa) << 24) | (toByte(bb) << 16) | (toByte(gg) << 8) | toByte(rr);
-                        };
+                        auto abgr = [&toByte](float rr, float gg, float bb, float aa) -> unsigned int
+                        { return (toByte(aa) << 24) | (toByte(bb) << 16) | (toByte(gg) << 8) | toByte(rr); };
 
                         // Excellent pieces have no 3D model, so the usual in-world glow never shows
                         // in the bag. Mark them with a light green tint (modulate) plus a gentle
