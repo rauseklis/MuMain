@@ -14,7 +14,6 @@
       "platform": "windows & x64"
     },
     "openssl",
-    "cryptopp",
     {
       "name": "glslang",
       "features": ["tools"]

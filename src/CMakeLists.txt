@@ -238,18 +238,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND MU_LINK_SDL_PLATFORM_BACKENDS)
   find_package(Vulkan REQUIRED)
 endif()
 target_link_libraries(MuClient PUBLIC OpenSSL::Crypto)
-
-# Crypto++ decrypts the version 14 (and best-effort version 15) BMD models of later-season clients.
-# Windows/MSVC gets it from vcpkg (config target); Linux/macOS from the system package via pkg-config.
-find_package(cryptopp CONFIG QUIET)
-if(TARGET cryptopp::cryptopp)
-  target_link_libraries(MuClient PUBLIC cryptopp::cryptopp)
-else()
-  find_package(PkgConfig REQUIRED)
-  pkg_check_modules(CRYPTOPP REQUIRED IMPORTED_TARGET libcrypto++)
-  target_link_libraries(MuClient PUBLIC PkgConfig::CRYPTOPP)
-endif()
-
 if(TARGET SDL3_ttf::SDL3_ttf)
   target_link_libraries(MuClient PUBLIC SDL3_ttf::SDL3_ttf)
 endif()

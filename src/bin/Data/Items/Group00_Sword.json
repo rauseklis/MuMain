@@ -951,10 +951,7 @@
         "es": "Garras Divinas del Arcángel",
         "pt": "Garras Divinas do Arcanjo"
       },
-      "tags": [
-        "divineArchangelWeapon",
-        "valuable"
-      ],
+      "tags": ["divineArchangelWeapon", "valuable"],
       "width": 1,
       "height": 2,
       "slot": "mainHand",
