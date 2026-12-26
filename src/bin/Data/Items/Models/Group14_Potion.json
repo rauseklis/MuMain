@@ -1864,6 +1864,60 @@
         "rotation": [90, 0, -45],
         "scale": 0.2
       }
+    },
+    {
+      "number": 200,
+      "file": "Data/Item/Quest00.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.95]
+      },
+      "ground": {
+        "rotation": [0, 45, 45]
+      }
+    },
+    {
+      "number": 201,
+      "file": "Data/Item/Quest01.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.95]
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      }
+    },
+    {
+      "number": 202,
+      "file": "Data/Item/Quest02.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0028
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      },
+      "glow": {
+        "level": 8,
+        "color": "blue"
+      }
+    },
+    {
+      "number": 203,
+      "file": "Data/Item/Quest03.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.5, 0.9],
+        "scale": 0.0028
+      },
+      "ground": {
+        "rotation": [0, 0, 45]
+      },
+      "glow": {
+        "level": 8,
+        "color": "blue"
+      }
     }
   ]
 }

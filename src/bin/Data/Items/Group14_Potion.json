@@ -2233,6 +2233,62 @@
       "height": 1,
       "droppable": false,
       "repairable": false
+    },
+    {
+      "number": 200,
+      "name": {
+        "en": "Roland's Scroll",
+        "es": "Rollo de Roland",
+        "pt": "Pergaminho de Roland"
+      },
+      "width": 1,
+      "height": 1,
+      "tradable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false
+    },
+    {
+      "number": 201,
+      "name": {
+        "en": "Roland's Blade",
+        "es": "Hoja de Roland",
+        "pt": "Lâmina de Roland"
+      },
+      "width": 1,
+      "height": 1,
+      "tradable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false
+    },
+    {
+      "number": 202,
+      "name": {
+        "en": "Roland's Tear",
+        "es": "Lágrima de Roland",
+        "pt": "Lágrima de Roland"
+      },
+      "width": 1,
+      "height": 1,
+      "tradable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false
+    },
+    {
+      "number": 203,
+      "name": {
+        "en": "Roland's Shard",
+        "es": "Fragmento de Roland",
+        "pt": "Fragmento de Roland"
+      },
+      "width": 1,
+      "height": 1,
+      "tradable": false,
+      "storable": false,
+      "personalShopSellable": false,
+      "repairable": false
     }
   ]
 }
