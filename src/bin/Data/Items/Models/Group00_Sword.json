@@ -477,6 +477,23 @@
       "glow": {
         "color": "ice"
       }
+    },
+    {
+      "number": 56,
+      "file": "Data/Item/Sword57.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.55, 0.6],
+        "offset": [-0.005, 0.015],
+        "rotation": [0, 0, 0],
+        "scale": 0.003
+      },
+      "ground": {
+        "rotation": [60, 0, -45]
+      },
+      "glow": {
+        "color": "gold"
+      }
     }
   ]
 }

@@ -943,6 +943,31 @@
       "classRequirements": {
         "rageFighter": 1
       }
+    },
+    {
+      "number": 56,
+      "name": {
+        "en": "Divine Claws of the Archangel",
+        "es": "Garras Divinas del Arcángel",
+        "pt": "Garras Divinas do Arcanjo"
+      },
+      "tags": ["divineArchangelWeapon", "valuable"],
+      "width": 1,
+      "height": 2,
+      "slot": "mainHand",
+      "skill": 270,
+      "level": 138,
+      "durability": 100,
+      "damageMin": 130,
+      "damageMax": 138,
+      "attackSpeed": 50,
+      "requirements": {
+        "strength": 224,
+        "dexterity": 89
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
     }
   ]
 }
