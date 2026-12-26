@@ -13268,4 +13268,22 @@
   <data name="QuestDetailBack" xml:space="preserve">
     <value>Back</value>
   </data>
+  <data name="BattleSetOptions" xml:space="preserve">
+    <value>Battle Set Options</value>
+  </data>
+  <data name="BattleSetStripBuff" xml:space="preserve">
+    <value>Buff Strip (PvP hits: 10% to remove a buff)</value>
+  </data>
+  <data name="BattleSetEmeraldSoul" xml:space="preserve">
+    <value>Mana Guard (PvP damage: 10% paid with Mana)</value>
+  </data>
+  <data name="BattleSetAdaptiveArmor" xml:space="preserve">
+    <value>Adaptive Armor (PvP: after 3 hits, -15% for 3s)</value>
+  </data>
+  <data name="BattleSetCriticalGuard" xml:space="preserve">
+    <value>Critical Guard (PvP critical/exc damage -20%)</value>
+  </data>
+  <data name="BattleSetShieldAndAbility" xml:space="preserve">
+    <value>Reserves (maximum SD and AG +15%)</value>
+  </data>
 </root>

@@ -6,6 +6,7 @@
 #include "Core/Globals/_enum.h"
 #include "Data/GameData/ItemData/ItemModelDatabase.h"
 #include "Data/GameData/ItemData/ItemType.h"
+#include "GameLogic/Items/BattleSet.h"
 
 #include <algorithm>
 
@@ -107,6 +108,7 @@ struct ArmorInventoryModel
 // item model files.
 constexpr ArmorInventoryModel ArmorInventoryModels[] = {
     {ITEM_SACRED_ARMOR, MODEL_ARMORINVEN_60},
+    {ITEM_ARMOR + GameLogic::Items::BattleSet::SacredNumber, MODEL_ARMORINVEN_60},
     {ITEM_STORM_HARD_ARMOR, MODEL_ARMORINVEN_61},
     {ITEM_PIERCING_ARMOR, MODEL_ARMORINVEN_62},
     {ITEM_PHOENIX_SOUL_ARMOR, MODEL_ARMORINVEN_74},
