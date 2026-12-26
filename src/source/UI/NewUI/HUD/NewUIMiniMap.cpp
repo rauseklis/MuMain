@@ -5,6 +5,7 @@
 #include "I18N/All.h"
 
 #include "UI/NewUI/HUD/NewUIMiniMap.h"
+#include "UI/NewUI/HUD/FarmSpots.h"
 #include "UI/NewUI/NewUISystem.h"
 #include "UI/NewUI/Dialogs/NewUICommonMessageBox.h"
 #include "UI/NewUI/Dialogs/NewUICustomMessageBox.h"
@@ -19,6 +20,18 @@
 extern BYTE m_OccupationState;
 
 using namespace SEASON3B;
+
+namespace
+{
+// RenderPointRotate reports each icon's place back through SetBtnPos: below NpcButtonRange for
+// NPC and gate icons, and from FirstSpotButton (minus that range) for farm spots.
+constexpr int NpcButtonRange = 100;
+constexpr int FirstSpotButton = 200;
+
+constexpr float SpotIconSize = 14.f;
+// The icon is an 18x18 picture inside a 32x32 texture.
+constexpr float SpotIconUv = 17.5f / 32.f;
+} // namespace
 
 SEASON3B::CNewUIMiniMap::CNewUIMiniMap()
 {
@@ -45,6 +58,7 @@ bool SEASON3B::CNewUIMiniMap::Create(CNewUIManager* pNewUIMng, int x, int y)
     LoadBitmap(L"Interface\\mini_map_ui_portal.tga", IMAGE_MINIMAP_INTERFACE + 4, GL_LINEAR);
     LoadBitmap(L"Interface\\mini_map_ui_npc.tga", IMAGE_MINIMAP_INTERFACE + 5, GL_LINEAR);
     LoadBitmap(L"Interface\\mini_map_ui_cancel.tga", IMAGE_MINIMAP_INTERFACE + 6, GL_LINEAR);
+    LoadBitmap(L"Interface\\mini_map_ui_spot.tga", IMAGE_MINIMAP_INTERFACE + 7, GL_LINEAR);
 
     m_BtnExit.ChangeButtonImgState(true, IMAGE_MINIMAP_INTERFACE + 6, false);
     m_BtnExit.ChangeButtonInfo(m_Pos.x + 610, 3, 85, 85);
@@ -109,7 +123,7 @@ void SEASON3B::CNewUIMiniMap::Release()
 {
     UnloadImages();
 
-    for (int i = 1; i < 7; i++)
+    for (int i = 1; i < 8; i++)
     {
         DeleteBitmap(IMAGE_MINIMAP_INTERFACE + i);
     }
@@ -128,6 +142,16 @@ void SEASON3B::CNewUIMiniMap::SetPos(int x, int y)
 
 void SEASON3B::CNewUIMiniMap::SetBtnPos(int Num, float x, float y, float nx, float ny)
 {
+    if (Num >= FirstSpotButton - NpcButtonRange)
+    {
+        auto& area = m_Spot_Loc[Num - (FirstSpotButton - NpcButtonRange)];
+        area[0] = x;
+        area[1] = y;
+        area[2] = nx;
+        area[3] = ny;
+        return;
+    }
+
     m_Btn_Loc[Num][0] = x;
     m_Btn_Loc[Num][1] = y;
     m_Btn_Loc[Num][2] = nx;
@@ -195,6 +219,8 @@ bool SEASON3B::CNewUIMiniMap::Render()
         else
             break;
     }
+
+    RenderFarmSpots(m_Lenth[m_MiniPos].x - Tx, m_Lenth[m_MiniPos].y - Ty, Rot);
 
     float Ch_wid = 12;
     RenderImage(IMAGE_MINIMAP_INTERFACE + 3, 325, 230, Ch_wid, Ch_wid, 0.f, 0.f, 17.5f / 32.f, 17.5f / 32.f);
@@ -353,25 +379,7 @@ bool SEASON3B::CNewUIMiniMap::Check_Btn(int mx, int my)
         {
             if (mx > m_Btn_Loc[i][0] && mx < (m_Btn_Loc[i][0] + m_Btn_Loc[i][2]) && my > m_Btn_Loc[i][1] && my < (m_Btn_Loc[i][1] + m_Btn_Loc[i][3]))
             {
-                m_TooltipText = (std::wstring)m_Mini_Map_Data[i].Name;
-                g_pRenderText->SetFont(g_hFont);
-                const SIZE Fontsize = g_pRenderText->MeasureText(
-                    m_TooltipText.c_str(), static_cast<int>(m_TooltipText.size()));
-
-                int x = m_Btn_Loc[i][0] + ((m_Btn_Loc[i][2] / 2) - (Fontsize.cx / 2));
-                int y = m_Btn_Loc[i][1] + m_Btn_Loc[i][3] + 2;
-
-                y = m_Btn_Loc[i][1] - (Fontsize.cy + 2);
-
-                DWORD backuptextcolor = g_pRenderText->GetTextColor();
-                DWORD backuptextbackcolor = g_pRenderText->GetBgColor();
-
-                g_pRenderText->SetTextColor(RGBA(255, 255, 255, 255));
-                g_pRenderText->SetBgColor(RGBA(0, 0, 0, 180));
-                g_pRenderText->RenderText(x, y, m_TooltipText.c_str(), Fontsize.cx + 6, 0, RT3_SORT_CENTER);
-
-                g_pRenderText->SetTextColor(backuptextcolor);
-                g_pRenderText->SetBgColor(backuptextbackcolor);
+                RenderTooltip(m_Mini_Map_Data[i].Name, m_Btn_Loc[i]);
 
                 return true;
             }
@@ -379,5 +387,55 @@ bool SEASON3B::CNewUIMiniMap::Check_Btn(int mx, int my)
         else
             break;
     }
+    return CheckFarmSpotTooltip(mx, my);
+}
+
+void SEASON3B::CNewUIMiniMap::RenderFarmSpots(float scrollX, float scrollY, float rotation)
+{
+    const auto spots = UI::MiniMap::FarmSpots::OfMap(gMapManager.WorldActive);
+    const int count = std::min(static_cast<int>(spots.size()), MAX_MINI_MAP_DATA);
+    const POINT& size = m_Lenth[m_MiniPos];
+    for (int i = 0; i < count; ++i)
+    {
+        const float spotY = (spots[i].X / static_cast<float>(TERRAIN_SIZE)) * size.y;
+        const float spotX = (spots[i].Y / static_cast<float>(TERRAIN_SIZE)) * size.x;
+        RenderPointRotate(IMAGE_MINIMAP_INTERFACE + 7, spotX, spotY, SpotIconSize, SpotIconSize, scrollX, scrollY,
+                          size.x, size.y, rotation, 0.f, SpotIconUv, SpotIconUv, FirstSpotButton + i);
+    }
+}
+
+bool SEASON3B::CNewUIMiniMap::CheckFarmSpotTooltip(int mx, int my)
+{
+    const auto spots = UI::MiniMap::FarmSpots::OfMap(gMapManager.WorldActive);
+    const int count = std::min(static_cast<int>(spots.size()), MAX_MINI_MAP_DATA);
+    for (int i = 0; i < count; ++i)
+    {
+        const auto& area = m_Spot_Loc[i];
+        if (mx > area[0] && mx < area[0] + area[2] && my > area[1] && my < area[1] + area[3])
+        {
+            RenderTooltip(spots[i].Label, area);
+            return true;
+        }
+    }
     return false;
+}
+
+void SEASON3B::CNewUIMiniMap::RenderTooltip(const wchar_t* text, const float (&area)[4])
+{
+    m_TooltipText = text;
+    g_pRenderText->SetFont(g_hFont);
+    const SIZE fontSize = g_pRenderText->MeasureText(m_TooltipText.c_str(), static_cast<int>(m_TooltipText.size()));
+
+    const int x = area[0] + ((area[2] / 2) - (fontSize.cx / 2));
+    const int y = area[1] - (fontSize.cy + 2);
+
+    const DWORD previousTextColor = g_pRenderText->GetTextColor();
+    const DWORD previousBackColor = g_pRenderText->GetBgColor();
+
+    g_pRenderText->SetTextColor(RGBA(255, 255, 255, 255));
+    g_pRenderText->SetBgColor(RGBA(0, 0, 0, 180));
+    g_pRenderText->RenderText(x, y, m_TooltipText.c_str(), fontSize.cx + 6, 0, RT3_SORT_CENTER);
+
+    g_pRenderText->SetTextColor(previousTextColor);
+    g_pRenderText->SetBgColor(previousBackColor);
 }
