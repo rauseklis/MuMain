@@ -441,6 +441,8 @@ bool CQuestMng::IsRequestRewardQS(DWORD dwQuestIndex)
 
 namespace
 {
+} // namespace
+
 const wchar_t* GetQuestEventName(DWORD type)
 {
     switch (type)
@@ -463,7 +465,6 @@ const wchar_t* GetQuestEventName(DWORD type)
         return L"event";
     }
 }
-} // namespace
 
 bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, DWORD dwQuestIndex)
 {
@@ -797,6 +798,10 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
 
             case QUEST_REWARD_LEVELUP_POINTS:
                 ::mu_swprintf(aDest[nLine].m_szText, L"Stat points: %lu", pRewardInfo->m_dwValue);
+                break;
+
+            case QUEST_REWARD_HONOR_POINTS:
+                ::mu_swprintf(aDest[nLine].m_szText, L"Honour Points: %lu", pRewardInfo->m_dwValue);
                 break;
 
             case QUEST_REWARD_LEVELS:

@@ -149,4 +149,7 @@ protected:
     void LoadQuestWordsScript();
 };
 
+// The name of the event of an event request, e.g. "Blood Castle".
+const wchar_t* GetQuestEventName(DWORD type);
+
 extern CQuestMng g_QuestMng;

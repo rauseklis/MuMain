@@ -5,7 +5,6 @@
 #include "I18N/All.h"
 #include "UI/NewUI/NewUISystem.h"
 #include "UI/NewUI/Quests/QuestArt.h"
-#include "World/MapInfra/MapManager.h"
 
 using namespace SEASON3B;
 using namespace UI::Quests;
@@ -62,34 +61,13 @@ void RenderCount(const POINT& window, int y, const wchar_t* label, int done, int
     Art::ValueBox(window, y, label, value, Art::PlainText);
 }
 
-// The seven Kalimas share one name, so their level is added.
-std::wstring MapNameOfBlock(int block)
-{
-    const int world = Board::WorldOfBlock(block);
-    if (world < 0)
-    {
-        return L"";
-    }
-
-    std::wstring name = gMapManager.GetMapName(world);
-    if (Board::Blocks[block].isKalima)
-    {
-        const int level = world == WD_24HELLAS_7 ? 7 : world - WD_24HELLAS + 1;
-        name += L" " + std::to_wstring(level);
-    }
-
-    return name;
-}
-
 void RenderProgress(const BoardView::State& state)
 {
-    // The bonus is on top as long as it hasn't been done, with the next quest of the chain below it.
-    const bool isBonusOpen = Board::IsBonus(state.quests[0]);
-    const DWORD next = isBonusOpen && state.questCount > 1 ? state.quests[1] : state.quests[0];
-    const Board::Progress progress = Board::ProgressAt(next, static_cast<int>(CharacterAttribute->Resets), isBonusOpen);
-    RenderCount(state.window, StageBoxY, MapNameOfBlock(progress.block).c_str(), progress.doneInBlock,
-                progress.inBlock);
-    RenderCount(state.window, TotalBoxY, I18N::Game::QuestBoardDone, progress.done, progress.total);
+    const Board::Progress progress = Board::ProgressAt(state.quests[0]);
+    wchar_t chapter[32];
+    ::mu_swprintf(chapter, I18N::Game::QuestBoardStage, progress.chapter);
+    RenderCount(state.window, StageBoxY, chapter, progress.doneInChapter, Board::QuestsPerChapter);
+    RenderCount(state.window, TotalBoxY, I18N::Game::QuestBoardDone, progress.done, Board::ChainLength);
 }
 
 void RenderScrollIcon(const POINT& window, const Rect& row, bool isNext, bool isTaken)
@@ -111,13 +89,12 @@ void RenderRowState(const POINT& window, const Rect& row, DWORD quest)
                               RowStateWidth, 0, RT3_SORT_RIGHT);
 }
 
-// One row of the list; only the next quest of the chain and the bonus can be taken, so they look like buttons.
+// One row of the list; only the next quest of the chain can be taken, so it looks like a button.
 void RenderRow(const BoardView::State& state, int entry, int row)
 {
     const Rect rect = Board::RowRect(row);
     const DWORD quest = state.quests[entry];
-    const bool isBonus = Board::IsBonus(quest);
-    const bool isNext = entry == 0 || (entry == 1 && Board::IsBonus(state.quests[0]));
+    const bool isNext = entry == 0;
     const bool isTaken = isNext && (Board::IsRunning(quest) || Board::IsComplete(quest));
     if (isNext)
     {
@@ -138,14 +115,7 @@ void RenderRow(const BoardView::State& state, int entry, int row)
     }
 
     wchar_t text[64];
-    if (isBonus)
-    {
-        ::mu_swprintf(text, L"%ls", title.c_str());
-    }
-    else
-    {
-        ::mu_swprintf(text, L"%d. %ls", Board::InBlock(quest) + 1, title.c_str());
-    }
+    ::mu_swprintf(text, L"%d. %ls", Board::PlaceInChapter(quest), title.c_str());
 
     g_pRenderText->SetFont(isNext ? g_hFontBold : g_hFont);
     isNext ? Art::BrightText() : Art::QuietText();

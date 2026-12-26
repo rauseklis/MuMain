@@ -8,7 +8,7 @@ namespace
 {
     constexpr std::uint32_t Quest(int number)
     {
-        return (100u << 16) | static_cast<std::uint32_t>(number);
+        return (102u << 16) | static_cast<std::uint32_t>(number);
     }
 
     Detail::Target HitCentre(Detail::Status status, const Board::Rect& rect)
@@ -46,4 +46,24 @@ TEST_CASE("large reward values are grouped")
     CHECK(Detail::Grouped(400) == L"400");
     CHECK(Detail::Grouped(4800) == L"4,800");
     CHECK(Detail::Grouped(1270900) == L"1,270,900");
+}
+
+TEST_CASE("an event goal reads as that level or higher")
+{
+    CHECK(Detail::EventText(L"Blood Castle", 0) == L"Win Blood Castle");
+    CHECK(Detail::EventText(L"Blood Castle", 1) == L"Win Blood Castle");
+    CHECK(Detail::EventText(L"Devil Square", 3) == L"Win Devil Square 3+");
+}
+
+TEST_CASE("a goal is met once the required number is reached")
+{
+    CHECK_FALSE(Detail::IsMet(2, 3));
+    CHECK(Detail::IsMet(3, 3));
+    CHECK(Detail::IsMet(4, 3));
+}
+
+TEST_CASE("five rewards of a story quest stay above the button")
+{
+    const auto table = Detail::RewardsRect(1, 4, 1);
+    CHECK(table.y + table.height <= Detail::ActionRect().y);
 }
