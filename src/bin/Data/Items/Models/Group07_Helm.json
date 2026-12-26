@@ -1008,6 +1008,119 @@
         "shineMeshes": [0],
         "excellentMesh": 0
       }
+    },
+    {
+      "number": 90,
+      "file": "Data/Player/HelmMale02.bmd",
+      "textureFolders": ["Player/Battle", "Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "scale": 0.0039,
+        "bodyHeight": -160
+      },
+      "ground": {
+        "bodyHeight": -160
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 91,
+      "file": "Data/Player/HelmMale04.bmd",
+      "textureFolders": ["Player/Battle", "Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "scale": 0.0039,
+        "bodyHeight": -160
+      },
+      "ground": {
+        "bodyHeight": -160
+      },
+      "glow": {
+        "color": "battleGold",
+        "ancientColor": "gold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 92,
+      "file": "Data/Player/HelmElf05.bmd",
+      "textureFolders": ["Player/Battle", "Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "scale": 0.0039,
+        "bodyHeight": -160
+      },
+      "ground": {
+        "bodyHeight": -160
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 93,
+      "file": "Data/Player/HelmMale41.bmd",
+      "textureFolders": ["Player/Battle", "Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "offset": [0, -0.05],
+        "rotation": [-90, 25, 0],
+        "scale": 0.007,
+        "bodyHeight": -160
+      },
+      "ground": {
+        "rotation": [0, 0, 45],
+        "scale": 1.5,
+        "bodyHeight": -160
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold",
+        "excellentMeshWithoutSkin": 1
+      }
+    },
+    {
+      "number": 94,
+      "file": "Data/Player/HelmMale26.bmd",
+      "textureFolders": ["Player/Battle", "Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "scale": 0.0039,
+        "bodyHeight": -160
+      },
+      "ground": {
+        "bodyHeight": -160
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 95,
+      "file": "Data/Player/HelmMale60.bmd",
+      "textureFolders": ["Player/Battle", "Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "offset": [0, 0.04],
+        "rotation": [-90, 25, 0],
+        "scale": 0.0039,
+        "bodyHeight": -160
+      },
+      "ground": {
+        "bodyHeight": -160
+      },
+      "glow": {
+        "color": "battleGold",
+        "meshes": [1],
+        "shineMeshes": [1],
+        "excellentMesh": 1,
+        "shineColor": "battleGold"
+      }
     }
   ]
 }

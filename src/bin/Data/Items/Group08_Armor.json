@@ -1699,6 +1699,202 @@
       "classRequirements": {
         "rageFighter": 1
       }
+    },
+    {
+      "number": 90,
+      "name": {
+        "en": "Battle Dragon Armor",
+        "es": "Armadura Dragón de Batalla",
+        "pt": "Armadura do dragão de Batalha"
+      },
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 91,
+      "name": {
+        "en": "Battle Legendary Armor",
+        "es": "Armadura Legendaria de Batalla",
+        "pt": "Armadura lendária de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 92,
+      "name": {
+        "en": "Battle Guardian Armor",
+        "es": "Armadura Guardián de Batalla",
+        "pt": "Armadura do guardião de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 93,
+      "name": {
+        "en": "Battle Red Wing Armor",
+        "es": "Armadura Ala Roja de Batalla",
+        "pt": "Armadura da asa vermelha de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 94,
+      "name": {
+        "en": "Battle Light Plate Armor",
+        "es": "Armadura Plata de Luz de Batalla",
+        "pt": "Armadura de placa leve de Batalha"
+      },
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 95,
+      "name": {
+        "en": "Battle Sacred Fire Armor",
+        "es": "Armadura de Fuego Sagrado de Batalla",
+        "pt": "Armadura de Fogo Sagrado de Batalha"
+      },
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 198,
+      "attackType": 1,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 96,
+      "name": {
+        "en": "Battle Storm Crow Armor",
+        "es": "Armadura Cuervo de Tormenta de Batalla",
+        "pt": "Arm. do Corvo da Tempestade de Batalha"
+      },
+      "width": 2,
+      "height": 3,
+      "slot": "armor",
+      "level": 56,
+      "durability": 255,
+      "defense": 198,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
     }
   ]
 }

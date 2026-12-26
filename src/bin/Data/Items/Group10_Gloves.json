@@ -1627,6 +1627,180 @@
       "classRequirements": {
         "summoner": 1
       }
+    },
+    {
+      "number": 90,
+      "name": {
+        "en": "Battle Dragon Gloves",
+        "es": "Guantes Dragón de Batalla",
+        "pt": "Luvas do dragão de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "gloves",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackSpeed": 40,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 91,
+      "name": {
+        "en": "Battle Legendary Gloves",
+        "es": "Guantes Legendarios de Batalla",
+        "pt": "Luvas lendárias de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "gloves",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackSpeed": 60,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 92,
+      "name": {
+        "en": "Battle Guardian Gloves",
+        "es": "Guantes Guardián de Batalla",
+        "pt": "Luvas do guardião de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "gloves",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackSpeed": 30,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 93,
+      "name": {
+        "en": "Battle Red Wing Gloves",
+        "es": "Guantes Ala Roja de Batalla",
+        "pt": "Luvas da asa vermelha de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "gloves",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackSpeed": 50,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 94,
+      "name": {
+        "en": "Battle Light Plate Gloves",
+        "es": "Guantes Plata de Luz de Batalla",
+        "pt": "Luvas de placa leve de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "gloves",
+      "level": 56,
+      "durability": 255,
+      "defense": 148,
+      "attackSpeed": 40,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 96,
+      "name": {
+        "en": "Battle Storm Crow Gloves",
+        "es": "Guantes Cuervo de Tormenta de Batalla",
+        "pt": "Luvas do corvo da tempestade de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "gloves",
+      "level": 56,
+      "durability": 255,
+      "defense": 198,
+      "attackSpeed": 50,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 174,
+        "dexterity": 180,
+        "vitality": 180
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
     }
   ]
 }

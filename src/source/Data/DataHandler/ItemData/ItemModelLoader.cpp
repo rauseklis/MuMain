@@ -1,5 +1,6 @@
 #include "stdafx.h"
 
+#include "GameLogic/Items/BattleSet.h"
 #include "ItemModelLoader.h"
 #include "ItemModelProblem.h"
 
@@ -154,7 +155,9 @@ void OpenModelTextures(int itemType, const ItemModelDefinition& model)
     }
 
     std::vector<TextureProblem> textureProblems;
-    gLoadData.OpenTexture(MODEL_ITEM + itemType, folders, textureProblems);
+    const bool smoothed = GameLogic::Items::BattleSet::IsBattlePiece(itemType, MAX_ITEM_INDEX);
+    gLoadData.OpenTexture(MODEL_ITEM + itemType, folders, textureProblems, GL_REPEAT,
+                          smoothed ? GL_LINEAR : GL_NEAREST);
     for (const TextureProblem& textureProblem : textureProblems)
     {
         AddTextureProblem(model, textureProblem);

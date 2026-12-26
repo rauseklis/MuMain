@@ -6,6 +6,7 @@
 #include "Render/Textures/ZzzOpenglUtil.h"
 #include "Render/Models/ZzzBMD.h"
 #include "Render/Renderer/RenderUtils.h"   // mu::PackABGR
+#include "GameLogic/Items/BattleSet.h"
 #ifdef _EDITOR
 #include "UI/MapEditor/ObjectThumbnail.h"
 #endif
@@ -5960,7 +5961,10 @@ void RenderPartObjectBody(BMD* b, OBJECT* o, int Type, float Alpha, int RenderTy
 
     BOOL bIsNotRendered = FALSE;
 
-    if ((Type == MODEL_STORM_CROW_ARMOR || Type == MODEL_STORM_CROW_GLOVES || Type == MODEL_STORM_CROW_PANTS || Type == MODEL_STORM_CROW_BOOTS))
+    // The Battle pieces are drawn like their originals.
+    const int setType = MODEL_ITEM + GameLogic::Items::BattleSet::GetOriginalType(Type - MODEL_ITEM, MAX_ITEM_INDEX);
+
+    if ((setType == MODEL_STORM_CROW_ARMOR || setType == MODEL_STORM_CROW_GLOVES || setType == MODEL_STORM_CROW_PANTS || setType == MODEL_STORM_CROW_BOOTS))
     {
         b->RenderBody(RENDER_TEXTURE, o->Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV, o->HiddenMesh);
         b->RenderBody(RENDER_TEXTURE | RENDER_CHROME | RENDER_BRIGHT, o->Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV, o->HiddenMesh, BITMAP_CHROME + 1);
@@ -7898,7 +7902,7 @@ void RenderPartObjectBody(BMD* b, OBJECT* o, int Type, float Alpha, int RenderTy
             b->RenderMesh(0, RENDER_TEXTURE, o->Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV);
         }
     }
-    else if (Type == MODEL_SACRED_HELM || Type == MODEL_STORM_HARD_HELM)
+    else if (setType == MODEL_SACRED_HELM || Type == MODEL_STORM_HARD_HELM)
     {
         if (b->HideSkin)
         {
@@ -8217,6 +8221,36 @@ void NextGradeObjectRender(CHARACTER* c)
 }
 
 extern float g_Luminosity;
+
+namespace
+{
+    // The glow of the Battle pieces from +7 on. Their textures are black lacquer with gold trim, so the plates
+    // stay dark: the trim breathes like molten gold, a gold shine wanders over the armor and a bright
+    // glint flashes over it now and then.
+    void RenderBattleGlow(BMD* b, OBJECT* o, int Type, vec3_t Light, float Alpha, int RenderType)
+    {
+        const Render::Items::Glow::Color& gold = Render::Items::Glow::GetColors(Type).color;
+        const Render::Items::Glow::Color paleGold{1.0f, 0.88f, 0.55f};
+        const float breath = sinf(WorldTime * 0.0025f) * 0.5f + 0.5f;
+        const float glint = powf(sinf(WorldTime * 0.0013f) * 0.5f + 0.5f, 10.f);
+
+        VectorCopy(Light, b->BodyLight);
+        RenderPartObjectBody(b, o, Type, Alpha, RenderType);
+
+        const auto renderLayer = [&](const Render::Items::Glow::Color& color, float bright, int mode)
+        {
+            Vector(color[0] * bright, color[1] * bright, color[2] * bright, b->BodyLight);
+            Render::Items::Glow::RenderGlow(b, o, Type, mode | RENDER_BRIGHT, Alpha, -1);
+        };
+
+        // Adding the texture to itself lights only the trim: the black plates add next to nothing.
+        renderLayer(paleGold, 0.55f + 0.45f * breath, RENDER_TEXTURE);
+        // The moving shine of a +11 item, in gold.
+        renderLayer(gold, 0.80f, RENDER_CHROME2);
+        renderLayer(paleGold, 0.40f, RENDER_METAL);
+        renderLayer(gold, 0.35f + 0.65f * glint, RENDER_CHROME);
+    }
+}
 
 void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int ItemLevel, int ExcellentFlags, int ancientDiscriminator, int Select, int RenderType)
 {
@@ -8887,6 +8921,10 @@ void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int 
         {
             Vector(Luminosity * 0.3f, Luminosity * 0.5f, Luminosity * 1.f, b->BodyLight);
             RenderPartObjectBody(b, o, Type, Alpha, RenderType);
+        }
+        else if (Level >= 7 && GameLogic::Items::BattleSet::IsBattlePiece(Type - MODEL_ITEM, MAX_ITEM_INDEX))
+        {
+            RenderBattleGlow(b, o, Type, Light, Alpha, RenderType);
         }
         else if (Level < 3 || o->Type == MODEL_ZEN)
         {
