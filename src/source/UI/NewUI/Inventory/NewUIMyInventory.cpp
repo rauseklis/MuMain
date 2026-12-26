@@ -23,6 +23,7 @@ extern bool SelectFlag;
 #include "Guild/UIGuildInfo.h"
 #include "UI/Legacy/UIManager.h"
 #include "GameLogic/Items/CSItemOption.h"
+#include "GameLogic/Items/InvisibleEquipment.h"
 #include "World/MapInfra/MapManager.h"
 #include "Network/Server/SocketSystem.h"
 #include "World/MapInfra/PortalMgr.h"
@@ -1282,6 +1283,15 @@ void CNewUIMyInventory::RenderFrame() const
 
 void CNewUIMyInventory::RenderEquippedItem()
 {
+    // Highlight the equipment slot(s) a bag item under the cursor could be equipped into,
+    // but only while merely hovering (not dragging) and only where the item actually fits:
+    // IsEquipable() checks class, step-class level and the strength/dexterity/etc. requirements.
+    ITEM* pHoverBagItem = nullptr;
+    if (m_pNewInventoryCtrl != nullptr && CNewUIInventoryCtrl::GetPickedItem() == nullptr)
+    {
+        pHoverBagItem = m_pNewInventoryCtrl->FindItemPointedSquareIndex();
+    }
+
     for (int i = 0; i < MAX_EQUIPMENT_INDEX; i++)
     {
         if (i == EQUIPMENT_HELM)
@@ -1296,8 +1306,22 @@ void CNewUIMyInventory::RenderEquippedItem()
 
         EnableAlphaTest();
 
-        RenderImage(m_EquipmentSlots[i].dwBgImage, m_EquipmentSlots[i].x, m_EquipmentSlots[i].y,
-            m_EquipmentSlots[i].width, m_EquipmentSlots[i].height);
+        const ITEM* pSlotItem = &CharacterMachine->Equipment[i];
+        const bool bHoverFits = (pHoverBagItem != nullptr && IsEquipable(i, pHoverBagItem));
+        const bool bInvisibleEquipped = (pSlotItem->Type != -1
+            && GameLogic::Items::InvisibleEquipment::IsInvisiblePiece(pSlotItem->Type, MAX_ITEM_INDEX));
+        if (bHoverFits || bInvisibleEquipped)
+        {
+            // Darken the slot silhouette: a hovered bag item can be equipped here, or an Invisible-set
+            // piece is equipped here (it has no visible model, so the slot would otherwise look empty).
+            RenderImage(m_EquipmentSlots[i].dwBgImage, m_EquipmentSlots[i].x, m_EquipmentSlots[i].y,
+                m_EquipmentSlots[i].width, m_EquipmentSlots[i].height, 0.f, 0.f, 0xFF585858);
+        }
+        else
+        {
+            RenderImage(m_EquipmentSlots[i].dwBgImage, m_EquipmentSlots[i].x, m_EquipmentSlots[i].y,
+                m_EquipmentSlots[i].width, m_EquipmentSlots[i].height);
+        }
         DisableAlphaBlend();
 
         ITEM* pEquipmentItemSlot = &CharacterMachine->Equipment[i];

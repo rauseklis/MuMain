@@ -19,6 +19,10 @@
 #include "GameLogic/Items/ItemCategories.h"
 #include "GameLogic/Items/PotionStacking.h"
 #include "GameLogic/Items/CherryBlossomBranches.h"
+#include "GameLogic/Items/InvisibleEquipment.h"
+#include "UI/NewUI/Inventory/NewUIMyInventory.h"
+#include "Render/Sprites/GlobalBitmap.h"
+#include "Render/Textures/ZzzOpenglUtil.h"
 using namespace SEASON3B;
 
 namespace
@@ -1800,6 +1804,69 @@ void SEASON3B::CNewUIInventoryCtrl::Render3D()
         const float y = m_Pos.y + (pItem->y * INVENTORY_SQUARE_HEIGHT);
         const float width = pItemAttr->Width * INVENTORY_SQUARE_WIDTH;
         const float height = pItemAttr->Height * INVENTORY_SQUARE_HEIGHT;
+
+        // Invisible-set pieces have no 3D item model, so the bag cell would render empty.
+        // Draw a dedicated borderless bag icon for the matching body slot instead.
+        namespace Invisible = GameLogic::Items::InvisibleEquipment;
+        if (Invisible::IsInvisiblePiece(pItem->Type, MAX_ITEM_INDEX))
+        {
+            // Fallback to the empty equipment-slot silhouettes if the custom icons fail to load.
+            static const int kFallbackImage[5] = {
+                CNewUIMyInventory::IMAGE_INVENTORY_ITEM_HELM,
+                CNewUIMyInventory::IMAGE_INVENTORY_ITEM_ARMOR,
+                CNewUIMyInventory::IMAGE_INVENTORY_ITEM_PANTS,
+                CNewUIMyInventory::IMAGE_INVENTORY_ITEM_GLOVES,
+                CNewUIMyInventory::IMAGE_INVENTORY_ITEM_BOOT,
+            };
+            // Dedicated high-res icons for the Invisible set (no baked border), loaded once; the
+            // loader assigns a free texture index. kIconReal* is each icon's authored (non-padded)
+            // pixel size, used to build the UV so the whole image maps onto the cell:
+            // helm/pants/gloves/boots are square, armor is a taller 2x3 (160x240).
+            static const float kIconRealW[5] = { 160.f, 160.f, 160.f, 160.f, 160.f };
+            static const float kIconRealH[5] = { 160.f, 240.f, 160.f, 160.f, 160.f };
+            static int s_InvisIcon[5] = { -1, -1, -1, -1, -1 };
+            static bool s_InvisIconLoaded = false;
+            if (!s_InvisIconLoaded)
+            {
+                s_InvisIconLoaded = true;
+                static const wchar_t* const kIconFile[5] = {
+                    L"Data\\Interface\\newui_invis_helm.tga",
+                    L"Data\\Interface\\newui_invis_armor.tga",
+                    L"Data\\Interface\\newui_invis_pants.tga",
+                    L"Data\\Interface\\newui_invis_gloves.tga",
+                    L"Data\\Interface\\newui_invis_boots.tga",
+                };
+                for (int k = 0; k < 5; ++k)
+                {
+                    const GLuint idx = Bitmaps.LoadImage(kIconFile[k], GL_LINEAR, GL_CLAMP_TO_EDGE);
+                    s_InvisIcon[k] = (idx == BITMAP_UNKNOWN) ? -1 : static_cast<int>(idx);
+                }
+            }
+            const int bodySlot = Invisible::GetBodySlot(pItem->Type, MAX_ITEM_INDEX);
+            if (bodySlot >= 0 && bodySlot < 5)
+            {
+                EnableAlphaTest();
+                if (s_InvisIcon[bodySlot] > 0)
+                {
+                    // Map the whole high-res icon onto the cell (the loaded texture is padded to a
+                    // power of two, so build the UV from the authored size to avoid the padding).
+                    const int img = s_InvisIcon[bodySlot];
+                    const float texW = Bitmaps[img].Width;
+                    const float texH = Bitmaps[img].Height;
+                    const float u = 0.5f / texW;
+                    const float v = 0.5f / texH;
+                    const float uw = (kIconRealW[bodySlot] - 1.0f) / texW;
+                    const float vh = (kIconRealH[bodySlot] - 1.0f) / texH;
+                    RenderBitmap(img, x, y, width, height, u, v, uw, vh);
+                }
+                else
+                {
+                    RenderImage(kFallbackImage[bodySlot], x, y, width, height);
+                }
+                DisableAlphaBlend();
+                continue;
+            }
+        }
 
         RenderItem3D(x, y, width, height, pItem->Type, pItem->Level, pItem->ExcellentFlags, pItem->AncientDiscriminator,
                      false);
