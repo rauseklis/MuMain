@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include <algorithm>
+#include <cmath>
 #include "Core/Utilities/Log/MuLogger.h"
 #include "UI/NewUI/Inventory/NewUIInventoryCtrl.h"
 #include "UI/NewUI/Inventory/NewUIItemMng.h"
@@ -1857,7 +1858,40 @@ void SEASON3B::CNewUIInventoryCtrl::Render3D()
                     const float v = 0.5f / texH;
                     const float uw = (kIconRealW[bodySlot] - 1.0f) / texW;
                     const float vh = (kIconRealH[bodySlot] - 1.0f) / texH;
-                    RenderBitmap(img, x, y, width, height, u, v, uw, vh);
+                    const bool excellent = (pItem->ExcellentFlags != 0);
+
+                    if (excellent)
+                    {
+                        auto toByte = [](float f) -> unsigned int {
+                            int iv = static_cast<int>(f * 255.0f + 0.5f);
+                            if (iv < 0) iv = 0;
+                            if (iv > 255) iv = 255;
+                            return static_cast<unsigned int>(iv);
+                        };
+                        // Vertex colour byte order is ABGR (0xAABBGGRR): red is the LOW byte, blue
+                        // the high colour byte. Build colours as (A<<24)|(B<<16)|(G<<8)|R.
+                        auto abgr = [&toByte](float rr, float gg, float bb, float aa) -> unsigned int {
+                            return (toByte(aa) << 24) | (toByte(bb) << 16) | (toByte(gg) << 8) | toByte(rr);
+                        };
+
+                        // Excellent pieces have no 3D model, so the usual in-world glow never shows
+                        // in the bag. Mark them with a light green tint (modulate) plus a gentle
+                        // pulsing green shine on top. Only excellent is treated specially; plain
+                        // pieces render exactly as before. The draws reuse the same x/y/width/height
+                        // and UV, so nothing moves or resizes.
+                        RenderColorBitmap(img, x, y, width, height, u, v, uw, vh,
+                                          abgr(0.66f, 1.0f, 0.72f, 1.0f)); // light green metal
+
+                        const float t = static_cast<float>(GetTickCount() % 1600u) / 1600.0f;
+                        const float pulse = 0.35f + 0.65f * (0.5f + 0.5f * sinf(t * 6.2831853f));
+                        EnableAlphaBlend(); // additive Glow blend mode
+                        RenderColorBitmap(img, x, y, width, height, u, v, uw, vh,
+                                          abgr(0.14f * pulse, 0.42f * pulse, 0.18f * pulse, 1.0f)); // green shine
+                    }
+                    else
+                    {
+                        RenderBitmap(img, x, y, width, height, u, v, uw, vh); // normal, unchanged
+                    }
                 }
                 else
                 {
