@@ -8912,8 +8912,7 @@ void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int 
             Vector(Luminosity * 0.3f, Luminosity * 0.5f, Luminosity * 1.f, b->BodyLight);
             RenderPartObjectBody(b, o, Type, Alpha, RenderType);
         }
-        else if (Level >= 7 &&
-                 GameLogic::Items::BattleSet::IsBattlePiece(
+        else if (GameLogic::Items::BattleSet::IsBattlePiece(
                      (UI::Items::BattleLook::DrawnFor >= 0 ? UI::Items::BattleLook::DrawnFor : Type) - MODEL_ITEM,
                      MAX_ITEM_INDEX))
         {

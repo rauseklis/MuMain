@@ -1638,9 +1638,9 @@
       "width": 2,
       "height": 2,
       "slot": "gloves",
-      "level": 56,
+      "level": 40,
       "durability": 255,
-      "defense": 148,
+      "defense": 200,
       "attackSpeed": 40,
       "attackType": 4,
       "tradable": false,
@@ -1649,9 +1649,9 @@
       "personalShopSellable": false,
       "requirements": {
         "level": 200,
-        "strength": 174,
-        "dexterity": 180,
-        "vitality": 180
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
       },
       "classRequirements": {
         "darkKnight": 2
@@ -1667,9 +1667,9 @@
       "width": 2,
       "height": 2,
       "slot": "gloves",
-      "level": 56,
+      "level": 40,
       "durability": 255,
-      "defense": 148,
+      "defense": 200,
       "attackSpeed": 60,
       "attackType": 4,
       "tradable": false,
@@ -1678,9 +1678,9 @@
       "personalShopSellable": false,
       "requirements": {
         "level": 200,
-        "strength": 174,
-        "dexterity": 180,
-        "vitality": 180
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
       },
       "classRequirements": {
         "darkWizard": 2
@@ -1696,9 +1696,9 @@
       "width": 2,
       "height": 2,
       "slot": "gloves",
-      "level": 56,
+      "level": 40,
       "durability": 255,
-      "defense": 148,
+      "defense": 200,
       "attackSpeed": 30,
       "attackType": 4,
       "tradable": false,
@@ -1707,9 +1707,9 @@
       "personalShopSellable": false,
       "requirements": {
         "level": 200,
-        "strength": 174,
-        "dexterity": 180,
-        "vitality": 180
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
       },
       "classRequirements": {
         "fairyElf": 2
@@ -1725,9 +1725,9 @@
       "width": 2,
       "height": 2,
       "slot": "gloves",
-      "level": 56,
+      "level": 40,
       "durability": 255,
-      "defense": 148,
+      "defense": 200,
       "attackSpeed": 50,
       "attackType": 4,
       "tradable": false,
@@ -1736,9 +1736,9 @@
       "personalShopSellable": false,
       "requirements": {
         "level": 200,
-        "strength": 174,
-        "dexterity": 180,
-        "vitality": 180
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
       },
       "classRequirements": {
         "summoner": 2
@@ -1754,9 +1754,9 @@
       "width": 2,
       "height": 2,
       "slot": "gloves",
-      "level": 56,
+      "level": 40,
       "durability": 255,
-      "defense": 148,
+      "defense": 200,
       "attackSpeed": 40,
       "attackType": 4,
       "tradable": false,
@@ -1765,9 +1765,9 @@
       "personalShopSellable": false,
       "requirements": {
         "level": 200,
-        "strength": 174,
-        "dexterity": 180,
-        "vitality": 180
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
       },
       "classRequirements": {
         "darkLord": 1
@@ -1783,9 +1783,9 @@
       "width": 2,
       "height": 2,
       "slot": "gloves",
-      "level": 56,
+      "level": 40,
       "durability": 255,
-      "defense": 198,
+      "defense": 250,
       "attackSpeed": 50,
       "attackType": 4,
       "tradable": false,
@@ -1794,9 +1794,9 @@
       "personalShopSellable": false,
       "requirements": {
         "level": 200,
-        "strength": 174,
-        "dexterity": 180,
-        "vitality": 180
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
       },
       "classRequirements": {
         "magicGladiator": 1

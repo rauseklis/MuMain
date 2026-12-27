@@ -25,6 +25,7 @@
 #include "GameLogic/Items/ShopRestrictions.h"
 #include "GameLogic/Items/TradeRestrictions.h"
 #include "GameLogic/Items/QuickDrop.h"
+#include "GameLogic/Items/BattleSet.h"
 
 namespace
 {
@@ -636,6 +637,12 @@ bool CNewUIInventoryActionController::ApplyJewels(CNewUIInventoryCtrl* targetCon
     const int iDurability = pItem->Durability;
 
     bool bSuccess = true;
+
+    // No jewel can be used on a Battle piece.
+    if (GameLogic::Items::BattleSet::IsBattlePiece(iType, MAX_ITEM_INDEX))
+    {
+        bSuccess = false;
+    }
 
     if (iType > ITEM_WINGS_OF_DARKNESS && !GameLogic::Items::IsWingItem(pItem))
     {

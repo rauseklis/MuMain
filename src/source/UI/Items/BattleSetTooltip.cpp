@@ -7,6 +7,9 @@
 #include "GameLogic/Items/BattleSet.h"
 #include "I18N/All.h"
 
+#include <string>
+#include <string_view>
+
 namespace BattleSet = GameLogic::Items::BattleSet;
 
 namespace
@@ -33,6 +36,19 @@ void AppendLine(const wchar_t* text, int color, int& textNum, bool bold)
     TextListColor[textNum] = color;
     TextBold[textNum] = bold;
     ++textNum;
+}
+
+// An option which is too long for one line is split by '|' in its text.
+void AppendOption(const wchar_t* text, int color, int& textNum)
+{
+    std::wstring_view rest = text;
+    while (!rest.empty())
+    {
+        const std::size_t end = rest.find(L'|');
+        const std::wstring line{rest.substr(0, end)};
+        AppendLine(line.c_str(), color, textNum, false);
+        rest = end == std::wstring_view::npos ? std::wstring_view{} : rest.substr(end + 1);
+    }
 }
 
 void AppendSpacer(int& textNum)
@@ -67,7 +83,7 @@ int AppendBattleSetOptions(int itemType, int textNum)
                                 I18N::Game::BattleSetShieldAndAbility};
     for (const wchar_t* option : options)
     {
-        AppendLine(option, optionColor, textNum, false);
+        AppendOption(option, optionColor, textNum);
     }
 
     AppendSpacer(textNum);

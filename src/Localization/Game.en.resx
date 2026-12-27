@@ -13269,21 +13269,21 @@
     <value>Back</value>
   </data>
   <data name="BattleSetOptions" xml:space="preserve">
-    <value>Battle Set Options</value>
+    <value>PVP Set Options</value>
   </data>
   <data name="BattleSetStripBuff" xml:space="preserve">
-    <value>Buff Strip (PvP hits: 10% to remove a buff)</value>
+    <value>Your hits have a 10% chance to remove one enemy skill buff</value>
   </data>
   <data name="BattleSetEmeraldSoul" xml:space="preserve">
-    <value>Mana Guard (PvP damage: 10% paid with Mana)</value>
+    <value>10% of the damage you take comes out of your Mana instead</value>
   </data>
   <data name="BattleSetAdaptiveArmor" xml:space="preserve">
-    <value>Adaptive Armor (PvP: after 3 hits, -15% for 3s)</value>
+    <value>After 3 physical or 3 magic hits on you, your armor adapts:|you take 15% less of that kind of damage for 3 seconds</value>
   </data>
   <data name="BattleSetCriticalGuard" xml:space="preserve">
-    <value>Critical Guard (PvP critical/exc damage -20%)</value>
+    <value>Enemy critical and excellent hits do 20% less damage to you</value>
   </data>
   <data name="BattleSetShieldAndAbility" xml:space="preserve">
-    <value>Reserves (maximum SD and AG +15%)</value>
+    <value>Your maximum SD and AG are 15% higher</value>
   </data>
 </root>

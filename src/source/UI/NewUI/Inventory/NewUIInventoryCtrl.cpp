@@ -19,6 +19,7 @@
 #include "GameLogic/Items/ItemCategories.h"
 #include "GameLogic/Items/PotionStacking.h"
 #include "GameLogic/Items/CherryBlossomBranches.h"
+#include "GameLogic/Items/BattleSet.h"
 using namespace SEASON3B;
 
 namespace
@@ -1959,6 +1960,11 @@ bool SEASON3B::CNewUIInventoryCtrl::CanPushItem()
 bool SEASON3B::CNewUIInventoryCtrl::CanUpgradeItem(ITEM* pSourceItem, ITEM* pTargetItem)
 {
     const int iTargetLevel = pTargetItem->Level;
+
+    if (GameLogic::Items::BattleSet::IsBattlePiece(pTargetItem->Type, MAX_ITEM_INDEX))
+    {
+        return false;
+    }
 
     if (((pTargetItem->Type >= ITEM_SWORD && pTargetItem->Type < ITEM_WING) && !GameLogic::Items::IsAmmunition(pTargetItem)) ||
         (pTargetItem->Type >= ITEM_WING && pTargetItem->Type <= ITEM_WINGS_OF_DARKNESS) ||
