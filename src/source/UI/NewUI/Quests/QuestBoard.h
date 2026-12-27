@@ -13,7 +13,7 @@ inline constexpr int ChainGroup = 102; // the story chain, the only one he offer
 inline constexpr int QuestsPerChapter = 50;
 inline constexpr int ChainLength = 1000;
 inline constexpr int EventGroup = 103; // the event quests, apart from the chain
-inline constexpr int EventLength = 16;
+inline constexpr int EventLength = 30;
 inline constexpr int RowsPerPage = 9;
 
 // A quest of a chain uses three numbers: offered, running and refused.
