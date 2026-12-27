@@ -275,10 +275,10 @@
       "slot": "mainHand",
       "level": 104,
       "magicDurability": 182,
-      "damageMin": 153,
-      "damageMax": 165,
+      "damageMin": 72,
+      "damageMax": 78,
       "attackSpeed": 50,
-      "magicPower": 156,
+      "magicPower": 120,
       "requirements": {
         "strength": 36,
         "dexterity": 4
@@ -714,10 +714,10 @@
       "slot": "mainHand",
       "level": 104,
       "magicDurability": 182,
-      "damageMin": 153,
-      "damageMax": 165,
+      "damageMin": 64,
+      "damageMax": 66,
       "attackSpeed": 50,
-      "magicPower": 146,
+      "magicPower": 102,
       "requirements": {
         "strength": 55,
         "dexterity": 13
@@ -793,6 +793,57 @@
       "requirements": {
         "dexterity": 25,
         "energy": 168
+      },
+      "classRequirements": {
+        "summoner": 1
+      }
+    },
+    {
+      "number": 49,
+      "name": {
+        "en": "Blessed Divine Staff of Archangel",
+        "es": "Blessed Divine Staff of Archangel",
+        "pt": "Blessed Divine Staff of Archangel"
+      },
+      "tags": ["divineArchangelWeapon", "valuable"],
+      "width": 1,
+      "height": 4,
+      "slot": "mainHand",
+      "level": 120,
+      "magicDurability": 200,
+      "damageMin": 78,
+      "damageMax": 84,
+      "attackSpeed": 30,
+      "magicPower": 126,
+      "requirements": {
+        "strength": 40,
+        "dexterity": 5
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
+      "number": 50,
+      "name": {
+        "en": "Blessed Divine Stick of the Archangel",
+        "es": "Blessed Divine Stick of the Archangel",
+        "pt": "Blessed Divine Stick of the Archangel"
+      },
+      "tags": ["divineArchangelWeapon", "valuable"],
+      "width": 1,
+      "height": 4,
+      "slot": "mainHand",
+      "level": 120,
+      "magicDurability": 200,
+      "damageMin": 69,
+      "damageMax": 71,
+      "attackSpeed": 30,
+      "magicPower": 108,
+      "requirements": {
+        "strength": 60,
+        "dexterity": 15
       },
       "classRequirements": {
         "summoner": 1

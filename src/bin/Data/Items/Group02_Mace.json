@@ -361,10 +361,10 @@
       "skill": 66,
       "level": 150,
       "durability": 90,
-      "damageMin": 200,
-      "damageMax": 223,
+      "damageMin": 115,
+      "damageMax": 126,
       "attackSpeed": 50,
-      "magicPower": 138,
+      "magicPower": 80,
       "attackType": 1,
       "requirements": {
         "strength": 75,
@@ -571,6 +571,33 @@
       "classRequirements": {
         "darkKnight": 1,
         "magicGladiator": 1,
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 25,
+      "name": {
+        "en": "Blessed Divine Scepter of Archangel",
+        "es": "Blessed Divine Scepter of Archangel",
+        "pt": "Blessed Divine Scepter of Archangel"
+      },
+      "tags": ["divineArchangelWeapon", "valuable"],
+      "width": 1,
+      "height": 4,
+      "slot": "mainHand",
+      "skill": 66,
+      "level": 165,
+      "durability": 100,
+      "damageMin": 124,
+      "damageMax": 136,
+      "attackSpeed": 30,
+      "magicPower": 100,
+      "attackType": 1,
+      "requirements": {
+        "strength": 85,
+        "dexterity": 18
+      },
+      "classRequirements": {
         "darkLord": 1
       }
     }

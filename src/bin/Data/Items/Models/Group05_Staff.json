@@ -460,6 +460,38 @@
       "ground": {
         "rotation": [0, 270, -45]
       }
+    },
+    {
+      "number": 49,
+      "file": "Data/Item/absolute02_staff.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.6, 0.55],
+        "rotation": [180, 270, 15],
+        "scale": 0.0019
+      },
+      "ground": {
+        "rotation": [0, 270, -45]
+      },
+      "glow": {
+        "color": "gold"
+      }
+    },
+    {
+      "number": 50,
+      "file": "Data/Item/absolute_stick.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.6, 0.55],
+        "rotation": [180, 270, 15],
+        "scale": 0.0022
+      },
+      "ground": {
+        "rotation": [0, 270, -45]
+      },
+      "glow": {
+        "color": "gold"
+      }
     }
   ]
 }
