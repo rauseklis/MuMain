@@ -2472,7 +2472,9 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
     // A quest item has nothing but its quest lines, which belong right under the name.
     if (!GameLogic::Quests::Items::IsStoryItem(ip->Type))
     {
-        mu_swprintf(TextList[TextNum], L"\n"); TextNum++; SkipNum++;
+        mu_swprintf(TextList[TextNum], L"\n");
+        TextNum++;
+        SkipNum++;
     }
 
     if (ip->Type == ITEM_WEAPON_OF_ARCHANGEL)
@@ -5417,8 +5419,8 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         {
             TextBold[TextNum] = false;
             TextListColor[TextNum] = TEXT_COLOR_WHITE;
-            mu_swprintf(TextList[TextNum], I18N::Game::QuestItemCollected,
-                        ip->Durability > 0 ? ip->Durability : 1, required);
+            mu_swprintf(TextList[TextNum], I18N::Game::QuestItemCollected, ip->Durability > 0 ? ip->Durability : 1,
+                        required);
             TextNum++;
         }
     }

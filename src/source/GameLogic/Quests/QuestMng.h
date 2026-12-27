@@ -141,9 +141,18 @@ public:
     // Quest markers above npcs: 1 = a quest is available (yellow ?), 2 = a quest can be handed in (green !).
     void SetNpcMarkers(const std::map<WORD, BYTE>& markers);
 
-    void SetHonorPoints(std::uint32_t points) { m_honorPoints = points; }
-    std::uint32_t GetHonorPoints() const { return m_honorPoints; }
-    void SetItemGoals(const std::map<int, int>& goals) { m_itemGoals = goals; }
+    void SetHonorPoints(std::uint32_t points)
+    {
+        m_honorPoints = points;
+    }
+    std::uint32_t GetHonorPoints() const
+    {
+        return m_honorPoints;
+    }
+    void SetItemGoals(const std::map<int, int>& goals)
+    {
+        m_itemGoals = goals;
+    }
     int GetItemGoal(int itemType) const
     {
         const auto goal = m_itemGoals.find(itemType);

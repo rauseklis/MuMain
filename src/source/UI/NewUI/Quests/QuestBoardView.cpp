@@ -47,7 +47,6 @@ void RenderHeader(const BoardView::State& state)
     Art::GoldText();
     Art::Centered(state.window, ChapterY, I18N::Game::QuestBoardChapter);
     Art::Divider(state.window, DividerY);
-
 }
 
 // The chain and the event quests each have a tab.

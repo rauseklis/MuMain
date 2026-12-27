@@ -7,7 +7,10 @@ namespace GameLogic::Items
 class StackPickupNotice
 {
 public:
-    void Expect() { m_expected = true; }
+    void Expect()
+    {
+        m_expected = true;
+    }
 
     // Whether this change of a stack's count is the pickup to announce. Using up a potion in between is not it.
     bool Take(int oldCount, int newCount)

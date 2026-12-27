@@ -182,8 +182,7 @@ void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
             sRequestReward.m_aRequest[i].m_wCurValue = pRequestPacket->m_wCurValue;
 #endif	// ASG_ADD_TIME_LIMIT_QUEST
             if (pRequestPacket->m_dwType == QUEST_REQUEST_ITEM)
-                sRequestReward.m_aRequest[i].m_pItem
-                = g_pNewItemMng->CreateItem(pRequestPacket->m_byItemInfo);
+                sRequestReward.m_aRequest[i].m_pItem = g_pNewItemMng->CreateItem(pRequestPacket->m_byItemInfo);
             ++pRequestPacket;
         }
     }
@@ -213,8 +212,7 @@ void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
                 aTempRandReward[byRandCount].m_wIndex = pRewardPacket->m_wIndex;
                 aTempRandReward[byRandCount].m_dwValue = pRewardPacket->m_dwValue;
                 if (aTempRandReward[byRandCount].m_dwType == QUEST_REWARD_ITEM)
-                    aTempRandReward[byRandCount].m_pItem
-                    = g_pNewItemMng->CreateItem(pRewardPacket->m_byItemInfo);
+                    aTempRandReward[byRandCount].m_pItem = g_pNewItemMng->CreateItem(pRewardPacket->m_byItemInfo);
                 ++byRandCount;
             }
             else
@@ -223,7 +221,8 @@ void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
                 sRequestReward.m_aReward[byGeneralCount].m_wIndex = pRewardPacket->m_wIndex;
                 sRequestReward.m_aReward[byGeneralCount].m_dwValue = pRewardPacket->m_dwValue;
                 if (pRewardPacket->m_dwType == QUEST_REWARD_ITEM)
-                    sRequestReward.m_aReward[byGeneralCount].m_pItem = g_pNewItemMng->CreateItem(pRewardPacket->m_byItemInfo);
+                    sRequestReward.m_aReward[byGeneralCount].m_pItem =
+                        g_pNewItemMng->CreateItem(pRewardPacket->m_byItemInfo);
                 ++byGeneralCount;
             }
 
@@ -726,10 +725,11 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
 
             const DWORD dwShown = MIN(dwCurrent, pRequestInfo->m_dwValue);
             const wchar_t* szEventName = GetQuestEventName(pRequestInfo->m_dwType);
-            if (HIWORD(dwQuestIndex) == UI::Quests::Board::ChainGroup || HIWORD(dwQuestIndex) == UI::Quests::Board::EventGroup)
+            if (HIWORD(dwQuestIndex) == UI::Quests::Board::ChainGroup ||
+                HIWORD(dwQuestIndex) == UI::Quests::Board::EventGroup)
             {
-                const std::wstring goal = UI::Quests::Detail::EventProgressText(
-                    szEventName, pRequestInfo->m_wIndex, dwCurrent, pRequestInfo->m_dwValue);
+                const std::wstring goal = UI::Quests::Detail::EventProgressText(szEventName, pRequestInfo->m_wIndex,
+                                                                                dwCurrent, pRequestInfo->m_dwValue);
                 mu_swprintf(aDest[nLine].m_szText, L"%ls", goal.c_str());
             }
             // Level 0 means that any level of the event counts.

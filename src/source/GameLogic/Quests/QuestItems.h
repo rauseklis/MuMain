@@ -20,8 +20,7 @@ inline constexpr int StoryItemCount = 160; // eight gather quests in each of the
 // The items which the gather quests of the story chain ask for.
 constexpr bool IsStoryItem(int type)
 {
-    return type >= ItemType(14, FirstStoryItemNumber) &&
-           type < ItemType(14, FirstStoryItemNumber + StoryItemCount);
+    return type >= ItemType(14, FirstStoryItemNumber) && type < ItemType(14, FirstStoryItemNumber + StoryItemCount);
 }
 
 // "1/3" on a quest item. A single item carries no count, and without a goal only the count is shown.
