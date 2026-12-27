@@ -13268,4 +13268,22 @@
   <data name="QuestDetailBack" xml:space="preserve">
     <value>Back</value>
   </data>
+  <data name="BattleSetOptions" xml:space="preserve">
+    <value>PVP Set Options</value>
+  </data>
+  <data name="BattleSetStripBuff" xml:space="preserve">
+    <value>Your hits have a 10% chance to remove one enemy skill buff</value>
+  </data>
+  <data name="BattleSetEmeraldSoul" xml:space="preserve">
+    <value>10% of the damage you take comes out of your Mana instead</value>
+  </data>
+  <data name="BattleSetAdaptiveArmor" xml:space="preserve">
+    <value>After 3 physical or 3 magic hits on you, your armor adapts:|you take 15% less of that kind of damage for 3 seconds</value>
+  </data>
+  <data name="BattleSetCriticalGuard" xml:space="preserve">
+    <value>Enemy critical and excellent hits do 20% less damage to you</value>
+  </data>
+  <data name="BattleSetShieldAndAbility" xml:space="preserve">
+    <value>Your maximum SD and AG are 15% higher</value>
+  </data>
 </root>

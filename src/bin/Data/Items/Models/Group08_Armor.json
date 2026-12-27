@@ -1185,6 +1185,140 @@
         "shineMeshes": [2],
         "excellentMesh": 2
       }
+    },
+    {
+      "number": 90,
+      "file": "Data/Player/ArmorMale02.bmd",
+      "textureFolders": ["Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [270, 0, -45],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 91,
+      "file": "Data/Player/ArmorMale04.bmd",
+      "textureFolders": ["Player"],
+      "inventory": {
+        "anchor": [0.5, 1.1],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [270, 0, -45],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "battleGold",
+        "ancientColor": "gold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 92,
+      "file": "Data/Player/ArmorElf05.bmd",
+      "textureFolders": ["Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [270, 0, -45],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 93,
+      "file": "Data/Player/ArmorMale41.bmd",
+      "textureFolders": ["Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "offset": [0, -0.08],
+        "rotation": [-90, 0, 0],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [270, 0, -45],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 94,
+      "file": "Data/Player/ArmorMale26.bmd",
+      "textureFolders": ["Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [270, 0, -45],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 95,
+      "file": "Data/Player/ArmorMale60.bmd",
+      "textureFolders": ["Player"],
+      "inventory": {
+        "anchor": [0.5, 0.8],
+        "offset": [0.01, 0.08],
+        "rotation": [0, 0, 0],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [270, 0, -45],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "battleGold",
+        "meshes": [1],
+        "shineMeshes": [1],
+        "excellentMesh": 1,
+        "shineColor": "battleGold"
+      }
+    },
+    {
+      "number": 96,
+      "file": "Data/Player/ArmorMale16.bmd",
+      "textureFolders": ["Player"],
+      "inventory": {
+        "anchor": [0.5, 1],
+        "scale": 0.0039,
+        "bodyHeight": -100
+      },
+      "ground": {
+        "rotation": [270, 0, -45],
+        "bodyHeight": -100
+      },
+      "glow": {
+        "color": "battleGold",
+        "shineColor": "battleGold"
+      }
     }
   ]
 }

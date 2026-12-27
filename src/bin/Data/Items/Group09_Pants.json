@@ -1699,6 +1699,202 @@
       "classRequirements": {
         "rageFighter": 1
       }
+    },
+    {
+      "number": 90,
+      "name": {
+        "en": "Battle Dragon Pants",
+        "es": "Pantalones Dragón de Batalla",
+        "pt": "Calças do dragão de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "pants",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 91,
+      "name": {
+        "en": "Battle Legendary Pants",
+        "es": "Pantalones Legendarios de Batalla",
+        "pt": "Calças lendárias de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "pants",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 92,
+      "name": {
+        "en": "Battle Guardian Pants",
+        "es": "Pantalones Guardián de Batalla",
+        "pt": "Calças do guardião de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "pants",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 93,
+      "name": {
+        "en": "Battle Red Wing Pants",
+        "es": "Pantalones Ala Roja de Batalla",
+        "pt": "Calças da asa vermelha de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "pants",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 94,
+      "name": {
+        "en": "Battle Light Plate Pants",
+        "es": "Pantalones Plata de Luz de Batalla",
+        "pt": "Calças de placa Leve de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "pants",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 95,
+      "name": {
+        "en": "Battle Sacred Fire Pants",
+        "es": "Pantalones de Fuego Sagrado de Batalla",
+        "pt": "Calças de Fogo Sagrado de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "pants",
+      "level": 40,
+      "durability": 255,
+      "defense": 250,
+      "attackType": 2,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 96,
+      "name": {
+        "en": "Battle Storm Crow Pants",
+        "es": "Pantalones Cuervo de Tormenta de Batalla",
+        "pt": "Calças do corvo da tempestade de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "pants",
+      "level": 40,
+      "durability": 255,
+      "defense": 250,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
     }
   ]
 }

@@ -40,6 +40,9 @@
 #include "Render/Items/ItemDisplay.h"
 #include "Render/Items/ItemPreviewBounds.h"
 #include "Render/Items/RoyalMaceFlames.h"
+#include "GameLogic/Items/BattleSet.h"
+#include "UI/Items/BattleSetTooltip.h"
+#include "UI/Items/BattleArmorLook.h"
 #include "UI/Items/KingMaceNameStyle.h"
 #include <set>
 #include "GameLogic/Items/ShopRestrictions.h"
@@ -229,6 +232,9 @@ int RenderTextList(int sx, int sy, int TextNum, int Tab, int iSort = RT3_SORT_CE
         case TEXT_COLOR_ORANGE: g_pRenderText->SetTextColor(UI::Items::KingMaceNameRed,
             UI::Items::KingMaceNameGreen, UI::Items::KingMaceNameBlue, 255); break;
         case TEXT_COLOR_GREEN: g_pRenderText->SetTextColor(26, 255, 128, 255); break;
+        case TEXT_COLOR_RUBY:
+            g_pRenderText->SetTextColor(230, 20, 60, 255);
+            break;
         case TEXT_COLOR_PURPLE: g_pRenderText->SetTextColor(255, 26, 255, 255); break;
         default: g_pRenderText->SetTextColor(255, 255, 255, 255); break;
         }
@@ -365,6 +371,9 @@ void RenderTipTextList(const int sx, const int sy, int TextNum, int Tab, int iSo
             case TEXT_COLOR_RED: g_pRenderText->SetTextColor(255, 51, 26, 255); break;
             case TEXT_COLOR_YELLOW: g_pRenderText->SetTextColor(255, 204, 26, 255); break;
             case TEXT_COLOR_GREEN: g_pRenderText->SetTextColor(26, 255, 128, 255); break;
+            case TEXT_COLOR_RUBY:
+                g_pRenderText->SetTextColor(230, 20, 60, 255);
+                break;
             case TEXT_COLOR_PURPLE: g_pRenderText->SetTextColor(255, 26, 255, 255); break;
             case TEXT_COLOR_REDPURPLE: g_pRenderText->SetTextColor(204, 128, 204, 255); break;
             case TEXT_COLOR_VIOLET: g_pRenderText->SetTextColor(179, 102, 255, 255); break;
@@ -1328,6 +1337,12 @@ WORD CalcMaxDurability(const ITEM* ip, ITEM_ATTRIBUTE* p, int Level)
 {
     WORD maxDurability = p->Durability;
 
+    // The Battle pieces have 255 at every level, like on the server.
+    if (GameLogic::Items::BattleSet::IsBattlePiece(ip->Type, MAX_ITEM_INDEX))
+    {
+        return maxDurability;
+    }
+
     if (ip->Type >= ITEM_STAFF && ip->Type < ITEM_STAFF + MAX_ITEM_INDEX)
     {
         maxDurability = p->MagicDur;
@@ -1875,6 +1890,11 @@ namespace
 {
     void FinishItemTooltipNameLine(int itemType, int color, int& textNum)
     {
+        if (GameLogic::Items::BattleSet::IsBattlePiece(itemType, MAX_ITEM_INDEX))
+        {
+            color = TEXT_COLOR_RUBY;
+        }
+
         TextListColor[textNum] = UI::Items::HasKingMaceNameStyle(itemType, MAX_ITEM_INDEX)
             ? TEXT_COLOR_ORANGE : color;
         TextBold[textNum] = true;
@@ -5390,6 +5410,8 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
 
         TextNum = g_csItemOption.RenderSetOptionListInItem(ip, TextNum, bThisisEquippedItem);
 
+        TextNum = UI::Items::AppendBattleSetOptions(ip->Type, TextNum);
+
         TextNum = g_SocketItemMgr.AttachToolTipForSocketItem(ip, TextNum);
 
         SIZE TextSize = { 0, 0 };
@@ -7061,8 +7083,15 @@ void RenderItem3D(float sx, float sy, float Width, float Height, int Type, int L
     }
     else
     {
+        // The Battle armour of the Rage Fighter is drawn with the inventory model of the original; this
+        // keeps its Battle look.
+        if (GameLogic::Items::BattleSet::IsBattlePiece(Type, MAX_ITEM_INDEX))
+        {
+            UI::Items::BattleLook::DrawnFor = MODEL_ITEM + Type;
+        }
         RenderObjectScreen(Render::Items::Display::GetInventoryModel(Type), Level, excellentFlags, ancientDiscriminator,
                            Position, Success, PickUp);
+        UI::Items::BattleLook::DrawnFor = -1;
     }
 }
 

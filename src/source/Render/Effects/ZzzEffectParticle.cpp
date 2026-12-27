@@ -1,4 +1,4 @@
-﻿///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
@@ -55,6 +55,11 @@ int CreateParticleFpsChecked(int Type, vec3_t Position, vec3_t Angle, vec3_t Lig
         return false;
     }
 }
+
+// The particles of the Battle set aura.
+static constexpr int SHADOW_SMOKE_SUBTYPE = 90;
+static constexpr float SHADOW_SMOKE_LIFETIME = 36.f;
+static constexpr int FLAME_EMBER_SUBTYPE = 90;
 
 int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int SubType, float Scale, OBJECT* Owner)
 {
@@ -1149,6 +1154,12 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
             case BITMAP_SMOKE:
                 switch (SubType)
                 {
+                case SHADOW_SMOKE_SUBTYPE:
+                    o->LifeTime = SHADOW_SMOKE_LIFETIME;
+                    o->Scale = Scale * (float)(rand() % 40 + 80) * 0.01f;
+                    o->Rotation = (float)(rand() % 360);
+                    o->Gravity = (float)(rand() % 10 + 10) * 0.1f;
+                    break;
                 case 0:
                 case 61:
                 case 4:
@@ -2016,6 +2027,16 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
                 }
                 break;
             case BITMAP_SPARK:
+                if (o->SubType == FLAME_EMBER_SUBTYPE)
+                {
+                    o->TexType = BITMAP_SPARK + 1;
+                    o->LifeTime = (float)(rand() % 20 + 28);
+                    o->Scale = Scale * (float)(rand() % 50 + 60) * 0.01f;
+                    o->Gravity = (float)(rand() % 16 + 10) * 0.1f;
+                    o->Rotation = (float)(rand() % 360);
+                    VectorCopy(o->Light, o->TurningForce);
+                    break;
+                }
                 o->Scale = (float)(rand() % 4 + 4) * 0.1f;
                 if (o->SubType == 0 || o->SubType == 2 || o->SubType == 3 || o->SubType == 4 || o->SubType == 6 || o->SubType == 11
                     || o->SubType == 13)
@@ -3375,6 +3396,29 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
                     o->Velocity[0] = (float)(rand() % 10 - 5) * 0.4f;
                     o->Velocity[1] = 0.f;
                     o->Velocity[2] = (float)(rand() % 10 + 5) * 0.2f;
+                }
+
+                // Flames on a wearer who is moving stream out behind instead of standing upright: a shorter
+                // tail, a push backwards (+Y of the wearer) and the sprite leaning away from the way it goes.
+                if (o->SubType == 11)
+                {
+                    o->LifeTime = 15;
+                    o->Velocity[0] *= 0.4f;
+                    o->Velocity[1] = 2.5f;
+                    o->Velocity[2] *= 0.4f;
+
+                    float facing[3][4];
+                    vec3_t ahead, world, view;
+                    Vector(0.f, -1.f, 0.f, ahead);
+                    AngleMatrix(o->Angle, facing);
+                    VectorRotate(ahead, facing, world);
+                    VectorRotate(world, g_Camera.Matrix, view);
+                    // Where the flame points on the screen: upwards, dragged back against the movement. It
+                    // never turns fully downwards, also when the wearer runs away from the camera.
+                    constexpr float Drag = 1.8f;
+                    const float right = -view[0] * Drag;
+                    const float up = std::max(0.35f, 1.f - view[1] * Drag);
+                    o->Rotation = atan2f(-right, up) * 180.f / Q_PI;
                 }
 
                 VectorCopy(o->Position, o->StartPosition);
@@ -5278,6 +5322,17 @@ void MoveParticles()
             case BITMAP_SMOKE:
                 switch (o->SubType)
                 {
+                case SHADOW_SMOKE_SUBTYPE:
+                {
+                    // Fades in and out; the color is what gets taken from the background.
+                    const float age = 1.f - o->LifeTime / SHADOW_SMOKE_LIFETIME;
+                    const float shade = sinf(std::clamp(age, 0.f, 1.f) * Q_PI) * 0.75f;
+                    Vector(shade, shade, shade, o->Light);
+                    o->Position[2] += o->Gravity * FPS_ANIMATION_FACTOR;
+                    o->Scale += 0.015f * FPS_ANIMATION_FACTOR;
+                    o->Rotation += 2.f * FPS_ANIMATION_FACTOR;
+                    break;
+                }
                 case 0:
                     Luminosity = (float)(o->LifeTime) / 8.f;
                     Vector(Luminosity, Luminosity, Luminosity, o->Light);
@@ -6561,6 +6616,17 @@ void MoveParticles()
                 VectorAddScaled(o->Position, o->Velocity, o->Position, FPS_ANIMATION_FACTOR);
                 break;
             case BITMAP_SPARK:
+                if (o->SubType == FLAME_EMBER_SUBTYPE)
+                {
+                    // Rises, sways and flickers until it burns out, in its own flame color.
+                    const float heat =
+                        std::min(1.f, o->LifeTime / 16.f) * (0.75f + 0.25f * sinf(WorldTime * 0.02f + o->Rotation));
+                    VectorScale(o->TurningForce, heat, o->Light);
+                    o->Position[0] += sinf(WorldTime * 0.003f + o->Rotation) * 0.8f * FPS_ANIMATION_FACTOR;
+                    o->Position[1] += cosf(WorldTime * 0.003f + o->Rotation) * 0.8f * FPS_ANIMATION_FACTOR;
+                    o->Position[2] += o->Gravity * FPS_ANIMATION_FACTOR;
+                    break;
+                }
                 Luminosity = (float)(o->LifeTime) / 16.f;
                 if (o->LifeTime < 0)
                 {
@@ -9090,7 +9156,7 @@ void RenderParticles(BYTE byRenderOneMore)
             case BITMAP_SMOKE:
                 if (o->SubType == 2 || o->SubType == 5 || o->SubType == 12 || o->SubType == 14 || o->SubType == 15 || o->SubType == 20 || o->SubType == 21 || o->SubType == 29)
                     EnableAlphaBlendMinus();
-                if (o->SubType == 37 || o->SubType == 38 || o->SubType == 59)
+                if (o->SubType == 37 || o->SubType == 38 || o->SubType == 59 || o->SubType == SHADOW_SMOKE_SUBTYPE)
                     EnableAlphaBlendMinus();
                 if (o->SubType == 6)
                 {

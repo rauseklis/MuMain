@@ -83,7 +83,7 @@ inline constexpr std::array<int, 4> SupportedMsaaSamples{8, 4, 2, 1};
     const std::size_t rootStart = dataPosition + 5u;
     const std::size_t rootEnd = normalized.find(L'/', rootStart);
     const std::size_t rootLength = rootEnd == std::wstring::npos ? normalized.size() - rootStart : rootEnd - rootStart;
-    const std::wstring_view root(normalized.data() + rootStart, rootLength);
+    const std::wstring_view root = std::wstring_view{normalized}.substr(rootStart, rootLength);
     if (root == L"player" || root == L"monster" || root == L"npc" || root == L"item" || root == L"items")
     {
         return true;

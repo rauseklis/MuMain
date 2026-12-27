@@ -22,6 +22,7 @@
 #include "I18N/All.h"
 #include "GameLogic/Items/ItemCategories.h"
 #include "Core/Time/Timer.h"
+#include "GameLogic/Items/BattleSet.h"
 
 using namespace SEASON3B;
 
@@ -914,7 +915,8 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
         int iType;
         if (iBaseClass == CLASS_DARK)
         {
-            iType = CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type;
+            iType = GameLogic::Items::BattleSet::GetOriginalType(CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type,
+                                                                 MAX_ITEM_INDEX);
 
             if (
                 (iType != ITEM_STORM_CROW_ARMOR)

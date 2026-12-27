@@ -1717,6 +1717,209 @@
       "classRequirements": {
         "rageFighter": 1
       }
+    },
+    {
+      "number": 90,
+      "name": {
+        "en": "Battle Dragon Boots",
+        "es": "Botas Dragón de Batalla",
+        "pt": "Botas do dragão de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "darkKnight": 2
+      }
+    },
+    {
+      "number": 91,
+      "name": {
+        "en": "Battle Legendary Boots",
+        "es": "Botas Legendarias de Batalla",
+        "pt": "Botas lendárias de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
+    },
+    {
+      "number": 92,
+      "name": {
+        "en": "Battle Guardian Boots",
+        "es": "Botas Guardián de Batalla",
+        "pt": "Botas do guardião de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "fairyElf": 2
+      }
+    },
+    {
+      "number": 93,
+      "name": {
+        "en": "Battle Red Wing Boots",
+        "es": "Botas Ala Roja de Batalla",
+        "pt": "Botas da asa vermelha de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "summoner": 2
+      }
+    },
+    {
+      "number": 94,
+      "name": {
+        "en": "Battle Light Plate Boots",
+        "es": "Botas Plata de Luz de Batalla",
+        "pt": "Botas de placa leve de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "level": 40,
+      "durability": 255,
+      "defense": 200,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
+    },
+    {
+      "number": 95,
+      "name": {
+        "en": "Battle Sacred Fire Boots",
+        "es": "Botas de Fuego Sagrado de Batalla",
+        "pt": "Botas de Fogo Sagrado de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "level": 40,
+      "durability": 255,
+      "defense": 250,
+      "walkSpeed": 2,
+      "attackType": 2,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 96,
+      "name": {
+        "en": "Battle Storm Crow Boots",
+        "es": "Botas Cuervo de Tormenta de Batalla",
+        "pt": "Botas do corvo da tempestade de Batalha"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "level": 40,
+      "durability": 255,
+      "defense": 250,
+      "walkSpeed": 2,
+      "attackType": 4,
+      "tradable": false,
+      "droppable": false,
+      "sellable": false,
+      "personalShopSellable": false,
+      "requirements": {
+        "level": 200,
+        "strength": 400,
+        "dexterity": 400,
+        "vitality": 400
+      },
+      "classRequirements": {
+        "magicGladiator": 1
+      }
     }
   ]
 }

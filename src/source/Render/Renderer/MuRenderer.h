@@ -124,6 +124,11 @@ struct SkinningParameters
     SkinningTextureCoordinates textureCoordinates = SkinningTextureCoordinates::Mesh;
     bool translate = false;
     bool lightEnabled = false;
+    // Battle armour: drawn with its own shaders where the backend has them (Direct3D 12).
+    bool battleMaterial = false;
+    float battleTime = 0.0f;
+    float battleCracks = 4.0f; // how many cells the molten cracks cut the texture into
+    float battlePaint = 1.0f;  // how much of the texture's own light and shade shows
 };
 
 struct RendererStats

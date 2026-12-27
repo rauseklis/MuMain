@@ -6,6 +6,8 @@
 #include "Render/Textures/ZzzOpenglUtil.h"
 #include "Render/Models/ZzzBMD.h"
 #include "Render/Renderer/RenderUtils.h"   // mu::PackABGR
+#include "GameLogic/Items/BattleSet.h"
+#include "UI/Items/BattleArmorLook.h"
 #ifdef _EDITOR
 #include "UI/MapEditor/ObjectThumbnail.h"
 #endif
@@ -5959,10 +5961,26 @@ void RenderPartObjectBody(BMD* b, OBJECT* o, int Type, float Alpha, int RenderTy
 
     BOOL bIsNotRendered = FALSE;
 
-    if ((Type == MODEL_STORM_CROW_ARMOR || Type == MODEL_STORM_CROW_GLOVES || Type == MODEL_STORM_CROW_PANTS || Type == MODEL_STORM_CROW_BOOTS))
+    // The Battle pieces are drawn like their originals.
+    const int setType = MODEL_ITEM + GameLogic::Items::BattleSet::GetOriginalType(Type - MODEL_ITEM, MAX_ITEM_INDEX);
+
+    // The Summoner's helm models carry a whole head with face and hair. Where skin is hidden (inventory,
+    // shop, tooltip) the Battle one shows its headpiece alone; worn, it needs the head.
+    if (Type != setType && setType == MODEL_RED_WING_HELM && b->HideSkin)
+    {
+        b->RenderMesh(1, RENDER_TEXTURE, o->Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU,
+                      o->BlendMeshTexCoordV);
+    }
+    else if ((setType == MODEL_STORM_CROW_ARMOR || setType == MODEL_STORM_CROW_GLOVES ||
+              setType == MODEL_STORM_CROW_PANTS || setType == MODEL_STORM_CROW_BOOTS))
     {
         b->RenderBody(RENDER_TEXTURE, o->Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV, o->HiddenMesh);
-        b->RenderBody(RENDER_TEXTURE | RENDER_CHROME | RENDER_BRIGHT, o->Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV, o->HiddenMesh, BITMAP_CHROME + 1);
+        // The chrome would cover the Battle signature, which paints the piece on its own.
+        if (!UI::Items::BattleLook::MaterialDraw)
+        {
+            b->RenderBody(RENDER_TEXTURE | RENDER_CHROME | RENDER_BRIGHT, o->Alpha, o->BlendMesh, o->BlendMeshLight,
+                          o->BlendMeshTexCoordU, o->BlendMeshTexCoordV, o->HiddenMesh, BITMAP_CHROME + 1);
+        }
     }
     else if (Type == MODEL_THUNDER_HAWK_ARMOR || Type == MODEL_THUNDER_HAWK_GLOVES || Type == MODEL_THUNDER_HAWK_PANTS || Type == MODEL_THUNDER_HAWK_BOOTS)
     {
@@ -7905,7 +7923,7 @@ void RenderPartObjectBody(BMD* b, OBJECT* o, int Type, float Alpha, int RenderTy
             b->RenderMesh(0, RENDER_TEXTURE, o->Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU, o->BlendMeshTexCoordV);
         }
     }
-    else if (Type == MODEL_SACRED_HELM || Type == MODEL_STORM_HARD_HELM)
+    else if (setType == MODEL_SACRED_HELM || Type == MODEL_STORM_HARD_HELM)
     {
         if (b->HideSkin)
         {
@@ -8224,6 +8242,25 @@ void NextGradeObjectRender(CHARACTER* c)
 }
 
 extern float g_Luminosity;
+
+namespace
+{
+// The Battle pieces from +7 on: their own shader paints them, whatever the original looks like.
+void RenderBattleArmor(BMD* b, OBJECT* o, int Type, vec3_t Light, float Alpha, int RenderType)
+{
+    namespace Look = UI::Items::BattleLook;
+    const int battleModel = Look::DrawnFor >= 0 ? Look::DrawnFor : Type;
+    const int set = (battleModel - MODEL_ITEM) % MAX_ITEM_INDEX - GameLogic::Items::BattleSet::FirstNumber;
+    const bool helm = battleModel >= MODEL_HELM && battleModel < MODEL_HELM + MAX_ITEM_INDEX;
+
+    VectorCopy(Light, b->BodyLight);
+    Look::CrackCells = helm ? Look::HelmCrackCells : Look::BodyCrackCells;
+    Look::Paint = Look::SetPaint[set];
+    Look::MaterialDraw = true;
+    RenderPartObjectBody(b, o, Type, Alpha, RenderType);
+    Look::MaterialDraw = false;
+}
+} // namespace
 
 void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int ItemLevel, int ExcellentFlags, int ancientDiscriminator, int Select, int RenderType)
 {
@@ -8883,6 +8920,12 @@ void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int 
             Vector(Luminosity * 0.3f, Luminosity * 0.5f, Luminosity * 1.f, b->BodyLight);
             RenderPartObjectBody(b, o, Type, Alpha, RenderType);
         }
+        else if (GameLogic::Items::BattleSet::IsBattlePiece(
+                     (UI::Items::BattleLook::DrawnFor >= 0 ? UI::Items::BattleLook::DrawnFor : Type) - MODEL_ITEM,
+                     MAX_ITEM_INDEX))
+        {
+            RenderBattleArmor(b, o, Type, Light, Alpha, RenderType);
+        }
         else if (Level < 3 || o->Type == MODEL_ZEN)
         {
             if (o->Type == MODEL_CURSED_CASTLE_WATER)
@@ -9052,9 +9095,12 @@ void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int 
             return;
         }
 
-        if (!g_isCharacterBuff(o, eDeBuff_Harden) && !g_isCharacterBuff(o, eBuff_Cloaking)
-            && !g_isCharacterBuff(o, eDeBuff_CursedTempleRestraint)
-            )
+        // The excellent and ancient glows would wash over the Battle signature; Battle pieces have neither.
+        const bool battlePiece = GameLogic::Items::BattleSet::IsBattlePiece(
+            (UI::Items::BattleLook::DrawnFor >= 0 ? UI::Items::BattleLook::DrawnFor : Type) - MODEL_ITEM,
+            MAX_ITEM_INDEX);
+        if (!battlePiece && !g_isCharacterBuff(o, eDeBuff_Harden) && !g_isCharacterBuff(o, eBuff_Cloaking) &&
+            !g_isCharacterBuff(o, eDeBuff_CursedTempleRestraint))
         {
             if ((ExcellentFlags & 63) > 0 && Render::Items::Glow::HasExcellentGlow(o->Type))
             {
@@ -9189,6 +9235,7 @@ void RenderPartObject(OBJECT* o, int Type, void* p2, vec3_t Light, float Alpha, 
 
     auto* p = (PART_t*)p2;
 
+    const int itemModel = Type;
     Type = Render::Items::Display::GetDrawnModel(Type, ItemLevel);
 
     BMD* b = &Models[Type];
@@ -9335,7 +9382,16 @@ void RenderPartObject(OBJECT* o, int Type, void* p2, vec3_t Light, float Alpha, 
     }
 
     if (!g_CMonkSystem.RageFighterEffect(o, Type))
+    {
+        // A Battle piece drawn with a stand-in model keeps its Battle look.
+        const int drawnForBefore = UI::Items::BattleLook::DrawnFor;
+        if (GameLogic::Items::BattleSet::IsBattlePiece(itemModel - MODEL_ITEM, MAX_ITEM_INDEX))
+        {
+            UI::Items::BattleLook::DrawnFor = itemModel;
+        }
         RenderPartObjectEffect(o, Type, Light, Alpha, ItemLevel, ExcellentFlags, ancientDiscriminator, Select, RenderType);
+        UI::Items::BattleLook::DrawnFor = drawnForBefore;
+    }
 }
 
 float AmbientShadowAngle = 180.f;

@@ -17,6 +17,7 @@
 #include "Engine/Object/DarkSkeletons.h"
 #include "Engine/Object/FallenAngels.h"
 #include "Core/Time/FrameTiming.h"
+#include "GameLogic/Items/BattleSet.h"
 #include <execution>
 #include <algorithm>
 #include <span>
@@ -5460,6 +5461,85 @@ void PlayWalkSound()
     }
 }
 
+namespace
+{
+// The Sacred armor or its Battle copy.
+bool IsSacredArmor(int modelType)
+{
+    return GameLogic::Items::BattleSet::GetOriginalType(modelType - MODEL_ITEM, MAX_ITEM_INDEX) == ITEM_SACRED_ARMOR;
+}
+
+// The aura of a complete Battle set: black lines circling the wearer, embers and black
+// smoke around the feet and flames on the body.
+void CreateBattleAura(OBJECT* o, bool moving)
+{
+    constexpr int ShadowSmokeSubType = 90;
+    // Fire particle kinds: 0 rises, 11 streams out behind a moving wearer.
+    const int flameKind = moving ? 11 : 0;
+    constexpr float EmberColors[][3] = {
+        {1.f, 0.40f, 0.04f}, {0.95f, 0.10f, 0.02f}, {1.f, 0.60f, 0.05f}, {1.f, 0.90f, 0.45f}};
+
+    vec3_t position, light;
+    const auto aroundFeet = [&](float nearest, int spread, int height)
+    {
+        const float angle = static_cast<float>(rand() % 360) * Q_PI / 180.f;
+        const float distance = static_cast<float>(rand() % spread) + nearest;
+        Vector(o->Position[0] + cosf(angle) * distance, o->Position[1] + sinf(angle) * distance,
+               o->Position[2] + static_cast<float>(rand() % height), position);
+    };
+
+    BMD* body = &Models[o->Type];
+    // Puts `position` on a random joint of the body; false for joints without a place.
+    const auto onRandomJoint = [&]()
+    {
+        if (o->BoneTransform == nullptr || body->NumBones <= 0)
+        {
+            return false;
+        }
+        const int bone = rand() % body->NumBones;
+        if (body->Bones[bone].Dummy)
+        {
+            return false;
+        }
+        vec3_t offset;
+        Vector(0.f, 0.f, 0.f, offset);
+        body->TransformPosition(o->BoneTransform[bone], offset, position, true);
+        return true;
+    };
+
+    if (rand_fps_check(22))
+    {
+        CreateJoint(BITMAP_FLARE, o->Position, o->Position, o->Angle, 0, o, 10.f, -1,
+                    GameLogic::Items::BattleSet::BlackAuraTrail);
+    }
+
+    if (rand_fps_check(5))
+    {
+        const float* ember = EmberColors[rand() % 4];
+        aroundFeet(20.f, 40, 100);
+        Vector(ember[0], ember[1], ember[2], light);
+        CreateParticle(BITMAP_SPARK, position, o->Angle, light, 90, 0.5f, o);
+    }
+
+    Vector(0.f, 0.f, 0.f, light);
+    if (rand_fps_check(2))
+    {
+        aroundFeet(25.f, 30, 40);
+        CreateParticle(BITMAP_SMOKE, position, o->Angle, light, ShadowSmokeSubType, 1.3f, o);
+    }
+    if (rand_fps_check(2) && onRandomJoint())
+    {
+        CreateParticle(BITMAP_SMOKE, position, o->Angle, light, ShadowSmokeSubType, 0.8f, o);
+    }
+
+    if (rand_fps_check(moving ? 1 : 2) && onRandomJoint())
+    {
+        Vector(0.95f, 0.10f, 0.02f, light);
+        CreateParticle(BITMAP_TRUE_FIRE, position, o->Angle, light, flameKind, 0.7f, o);
+    }
+}
+} // namespace
+
 bool CheckFullSet(CHARACTER* c)
 {
     int tmpLevel = 10;
@@ -5505,7 +5585,9 @@ bool CheckFullSet(CHARACTER* c)
                 if ((gCharacterManager.GetBaseClass(c->Class) == CLASS_RAGEFIGHTER) && (i == EQUIPMENT_GLOVES))
                     continue;
                 int Level = CharacterMachine->Equipment[i].Level;
-                if (Level < 9)
+                // Battle pieces are always +0 and count as a set without a level.
+                if (Level < 9 &&
+                    !GameLogic::Items::BattleSet::IsBattlePiece(CharacterMachine->Equipment[i].Type, MAX_ITEM_INDEX))
                 {
                     EquipmentLevelSet = 0;
                     Success = false;
@@ -5530,14 +5612,14 @@ bool CheckFullSet(CHARACTER* c)
 
         if (gCharacterManager.GetBaseClass(c->Class) == CLASS_DARK && Success)
         {
-            if (CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_STORM_CROW_ARMOR
-                && CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_THUNDER_HAWK_ARMOR
-                && CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_HURRICANE_ARMOR
-                && CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_VOLCANO_ARMOR
-                && CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_VALIANT_ARMOR
-                && CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_DESTORY_ARMOR
-                && CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_PHANTOM_ARMOR
-                )
+            if (GameLogic::Items::BattleSet::GetOriginalType(CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type,
+                                                             MAX_ITEM_INDEX) != ITEM_STORM_CROW_ARMOR &&
+                CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_THUNDER_HAWK_ARMOR &&
+                CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_HURRICANE_ARMOR &&
+                CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_VOLCANO_ARMOR &&
+                CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_VALIANT_ARMOR &&
+                CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_DESTORY_ARMOR &&
+                CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type != ITEM_PHANTOM_ARMOR)
             {
                 g_bAddDefense = false;
             }
@@ -5562,7 +5644,8 @@ bool CheckFullSet(CHARACTER* c)
             for (int i = 5; i >= end; i--)
             {
                 int Level = c->BodyPart[i].Level & 0xf;
-                if (Level < 9)
+                if (Level < 9 &&
+                    !GameLogic::Items::BattleSet::IsBattlePiece(c->BodyPart[i].Type - MODEL_ITEM, MAX_ITEM_INDEX))
                 {
                     EquipmentLevelSet = 0;
                     Success = false;
@@ -10355,10 +10438,10 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                 if (gCharacterManager.GetBaseClass(c->Class) == CLASS_RAGEFIGHTER)
                 {
                     vec3_t vPos;
-                    if (c->BodyPart[BODYPART_ARMOR].Type == MODEL_SACRED_ARMOR
-                        || c->BodyPart[BODYPART_ARMOR].Type == MODEL_STORM_HARD_ARMOR
-                        || c->BodyPart[BODYPART_ARMOR].Type == MODEL_PIERCING_ARMOR
-                        || c->BodyPart[BODYPART_ARMOR].Type == MODEL_PHOENIX_SOUL_ARMOR)
+                    if (IsSacredArmor(c->BodyPart[BODYPART_ARMOR].Type) ||
+                        c->BodyPart[BODYPART_ARMOR].Type == MODEL_STORM_HARD_ARMOR ||
+                        c->BodyPart[BODYPART_ARMOR].Type == MODEL_PIERCING_ARMOR ||
+                        c->BodyPart[BODYPART_ARMOR].Type == MODEL_PHOENIX_SOUL_ARMOR)
                     {
                         Vector(5.0f, 0.0f, -35.0f, vPos);
                     }
@@ -11688,7 +11771,14 @@ void RenderCharacter(CHARACTER* c, OBJECT* o, int Select)
                 c->ExtendStateTime++;
             }
 
-            if (fullset && g_pOption->GetRenderLevel() >= 2)
+            const bool battleSet = fullset && GameLogic::Items::BattleSet::IsBattlePiece(
+                                                  c->BodyPart[BODYPART_BOOTS].Type - MODEL_ITEM, MAX_ITEM_INDEX);
+            if (battleSet && !g_isCharacterBuff(o, eBuff_Cloaking))
+            {
+                CreateBattleAura(o, c->Movement);
+            }
+
+            if (fullset && !battleSet && g_pOption->GetRenderLevel() >= 2)
             {
                 PartObjectColor(c->BodyPart[5].Type, o->Alpha, 0.5f, Light);
 
@@ -16267,11 +16357,11 @@ bool RenderCharacterBackItem(CHARACTER* c, OBJECT* o, bool bTranslate)
                 w->PlaySpeed = 0.5f;
                 iOption1 = w->ExcellentFlags;
                 vec3_t vRelativePos;
-                if (gCharacterManager.GetBaseClass(c->Class) == CLASS_RAGEFIGHTER
-                    && (c->BodyPart[BODYPART_ARMOR].Type == MODEL_SACRED_ARMOR
-                        || c->BodyPart[BODYPART_ARMOR].Type == MODEL_STORM_HARD_ARMOR
-                        || c->BodyPart[BODYPART_ARMOR].Type == MODEL_PIERCING_ARMOR
-                        || c->BodyPart[BODYPART_ARMOR].Type == MODEL_PHOENIX_SOUL_ARMOR))
+                if (gCharacterManager.GetBaseClass(c->Class) == CLASS_RAGEFIGHTER &&
+                    (IsSacredArmor(c->BodyPart[BODYPART_ARMOR].Type) ||
+                     c->BodyPart[BODYPART_ARMOR].Type == MODEL_STORM_HARD_ARMOR ||
+                     c->BodyPart[BODYPART_ARMOR].Type == MODEL_PIERCING_ARMOR ||
+                     c->BodyPart[BODYPART_ARMOR].Type == MODEL_PHOENIX_SOUL_ARMOR))
                 {
                     RenderLinkObject(20.f, -5.f, 20.f, c, w, iType, iLevel, iOption1, false, bTranslate);
                     Vector(20.f, -5.f, 35.f, vRelativePos);

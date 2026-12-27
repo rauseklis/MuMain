@@ -2,6 +2,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "GameLogic/Items/BattleSet.h"
 #include <algorithm>
 #include <cstring>
 #include <SDL3/SDL.h>
@@ -1728,6 +1729,21 @@ void CreateJoint(int Type, vec3_t Position, vec3_t TargetPosition, vec3_t Angle,
                     }
 
                     VectorCopy(o->Target->Light, o->Light);
+
+                    // The trail around a complete Battle set is black: it takes color from what is behind it.
+                    if (o->SubType == 0 && o->Skill == GameLogic::Items::BattleSet::BlackAuraTrail)
+                    {
+                        o->RenderType = RENDER_TYPE_ALPHA_BLEND_MINUS;
+                        Vector(1.f, 1.f, 1.f, o->Light);
+                        // A grey copy of the flare: the orange one would leave a blue line behind.
+                        static const GLuint blackTrail =
+                            Bitmaps.LoadImage(L"Data\\Effect\\BattleAuraTrail.jpg", GL_LINEAR, GL_CLAMP_TO_EDGE);
+                        o->TexType = static_cast<int>(blackTrail);
+                        // A wider and longer circle than the one of a +11 set, a bit thicker.
+                        o->Scale = 16.f;
+                        o->Velocity = 55.f;
+                        o->MaxTails = 34;
+                    }
                 }
                 else if (o->SubType == 20)
                 {
@@ -7165,8 +7181,13 @@ void RenderJoints(BYTE bRenderOneMore)
             }
             BindTexture(o->TexType);
 
-            for (int j = 0; j < (int)o->NumTails; j++)
+            // The black aura trail is drawn twice: one pass only greys the background.
+            const bool isBlackTrail =
+                o->Type == BITMAP_FLARE && o->SubType == 0 && o->Skill == GameLogic::Items::BattleSet::BlackAuraTrail;
+            const int tailDraws = (int)o->NumTails * (isBlackTrail ? 2 : 1);
+            for (int draw = 0; draw < tailDraws; draw++)
             {
+                const int j = draw % (int)o->NumTails;
                 if (o->Type == BITMAP_SMOKE && o->SubType == 0 && j < 1)
                 {
                     continue;

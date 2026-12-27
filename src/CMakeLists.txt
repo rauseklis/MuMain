@@ -444,6 +444,12 @@ add_custom_command(TARGET Main POST_BUILD
   COMMAND "${CMAKE_COMMAND}" -E copy_directory
     "${MU_SHADER_OUTPUT_DIR}"
     "$<TARGET_FILE_DIR:Main>/shaders"
+  # The Battle armour shaders exist for Direct3D 12 only and are committed already built, apart from the
+  # shaders which must exist in every format.
+  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+    "${MU_SHADER_SOURCE_DIR}/d3d12/battle_armor.vert.dxil"
+    "${MU_SHADER_SOURCE_DIR}/d3d12/battle_armor.frag.dxil"
+    "$<TARGET_FILE_DIR:Main>/shaders"
   VERBATIM
 )
 
