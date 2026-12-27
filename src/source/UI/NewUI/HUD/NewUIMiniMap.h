@@ -50,6 +50,7 @@ namespace SEASON3B
         CNewUIButton			m_BtnExit;
         MINI_MAP				m_Mini_Map_Data[MAX_MINI_MAP_DATA];
         float					m_Btn_Loc[MAX_MINI_MAP_DATA][4];
+        float m_Spot_Loc[MAX_MINI_MAP_DATA][4];
 
     public:
         bool					m_bSuccess;
@@ -84,6 +85,9 @@ namespace SEASON3B
         void Render_Text();
         void Render_Icon();
         void Render_Scroll();
+        void RenderFarmSpots(float scrollX, float scrollY, float rotation);
+        bool CheckFarmSpotTooltip(int mx, int my);
+        void RenderTooltip(const wchar_t* text, const float (&area)[4]);
         bool Check_Mouse(int mx, int my);
         bool Check_Btn(int mx, int my);
     };
