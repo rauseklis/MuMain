@@ -23,11 +23,11 @@ item level; install the matching server update.
 
 The seven Battle sets (item numbers 90 to 96, groups 7 to 11; Sacred 95 has no gloves, Storm Crow 96 no
 helmet) are copies of the Dragon, Legendary, Guardian, Red Wing, Light Plate, Sacred and Storm Crow sets with a
-black-and-gold look. They cannot be traded, dropped, sold or put into a personal shop. The client draws
-them like their originals (`GameLogic/Items/BattleSet.h`) with black lacquer and gold trim textures from
-`Data/Player/Battle` (skin and hair still come from `Data/Player`) and, from +7, a glow of their own
-(`RenderBattleGlow`). A complete set of +10 or higher has black smoke with gold embers around it
-(`CreateBattleAura`).
+look of their own. They cannot be traded, dropped, sold or put into a personal shop. The client draws
+them like their originals (`GameLogic/Items/BattleSet.h`) with the original textures. From +7 the shader
+`battle_armor` (`src/shaders/d3d12`, `UI/Items/BattleArmorLook.h`) paints a piece as black stone split by
+molten cracks, with fewer cracks on helmets; without Direct3D 12 the pieces look like their originals. A
+complete set of +10 or higher has black lines circling it, smoke, embers and flames (`CreateBattleAura`).
 The name is ruby red; the five full set options are grey until the set is complete, then yellow. `Data/` below `bin/` is ignored by git, so add new textures with
 `git add -f`. Install the matching server update, which applies the options and binds a piece to its owner.
 

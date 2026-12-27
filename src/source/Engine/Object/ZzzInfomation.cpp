@@ -1223,7 +1223,8 @@ void SetItemAttributes(ITEM* ip)
                 ip->SpecialValue[ip->SpecialNum] = Option3 * 4;
                 ip->Special[ip->SpecialNum] = AT_IMPROVE_DEFENSE; ip->SpecialNum++;
                 // 4 per option level like the server, so that a Battle piece shows exactly 500.
-                ip->RequireStrength += Option3 * (GameLogic::Items::BattleSet::IsBattlePiece(ip->Type, MAX_ITEM_INDEX) ? 4 : 5);
+                ip->RequireStrength +=
+                    Option3 * (GameLogic::Items::BattleSet::IsBattlePiece(ip->Type, MAX_ITEM_INDEX) ? 4 : 5);
             }
             if (ip->Type >= ITEM_RING_OF_ICE && ip->Type < ITEM_HELPER + MAX_ITEM_INDEX && ip->Type != ITEM_CAPE_OF_LORD)
             {

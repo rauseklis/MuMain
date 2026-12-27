@@ -34,6 +34,7 @@
 #include "Render/Renderer/MuRenderer.h"
 #include "Render/Renderer/RenderUtils.h"
 #include "Core/Utilities/FrameProfiler.h"
+#include "UI/Items/BattleArmorLook.h"
 
 using mu::PackABGR;
 
@@ -1794,6 +1795,19 @@ void BMD::RenderMesh(int meshIndex, int renderFlags, float alpha, int blendMeshI
             .translate = m_LastTranslate,
             .lightEnabled = usesCpuLighting,
         };
+        namespace Battle = UI::Items::BattleLook;
+        // Skin and hair on a part keep their own look. Some armour textures are only named like skin
+        // ("Skinclass206_upper" of the Red Wing); those are painted like the rest of the armour.
+        const bool bareSkin = texture->IsSkin && wcsstr(texture->FileName, L"inclass") == nullptr;
+        if (Battle::MaterialDraw && textureCoordinates == mu::SkinningTextureCoordinates::Mesh && !bareSkin &&
+            !texture->IsHair)
+        {
+            skinning.battleMaterial = true;
+            // Wrapped so that the shader keeps its precision; 100 turns of the climbing wave.
+            skinning.battleTime = static_cast<float>(fmod(static_cast<double>(WorldTime) * 0.001, 241.6609));
+            skinning.battleCracks = Battle::CrackCells;
+            skinning.battlePaint = Battle::Paint;
+        }
         gpuSkinningSubmitted =
             mu::GetRenderer().RenderSkinnedTriangles(skinnedVertices.first(skinnedVertexCount),
                                                                  Render::Models::SelectSkinnedTextureId(

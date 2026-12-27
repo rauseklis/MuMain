@@ -1189,7 +1189,7 @@
     {
       "number": 90,
       "file": "Data/Player/ArmorMale02.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.8],
         "scale": 0.0039,
@@ -1207,7 +1207,7 @@
     {
       "number": 91,
       "file": "Data/Player/ArmorMale04.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 1.1],
         "scale": 0.0039,
@@ -1226,7 +1226,7 @@
     {
       "number": 92,
       "file": "Data/Player/ArmorElf05.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.8],
         "scale": 0.0039,
@@ -1244,7 +1244,7 @@
     {
       "number": 93,
       "file": "Data/Player/ArmorMale41.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.8],
         "offset": [0, -0.08],
@@ -1264,7 +1264,7 @@
     {
       "number": 94,
       "file": "Data/Player/ArmorMale26.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.8],
         "scale": 0.0039,
@@ -1282,7 +1282,7 @@
     {
       "number": 95,
       "file": "Data/Player/ArmorMale60.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.8],
         "offset": [0.01, 0.08],
@@ -1305,7 +1305,7 @@
     {
       "number": 96,
       "file": "Data/Player/ArmorMale16.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 1],
         "scale": 0.0039,

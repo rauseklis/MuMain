@@ -915,7 +915,8 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
         int iType;
         if (iBaseClass == CLASS_DARK)
         {
-            iType = GameLogic::Items::BattleSet::GetOriginalType(CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type, MAX_ITEM_INDEX);
+            iType = GameLogic::Items::BattleSet::GetOriginalType(CharacterMachine->Equipment[EQUIPMENT_ARMOR].Type,
+                                                                 MAX_ITEM_INDEX);
 
             if (
                 (iType != ITEM_STORM_CROW_ARMOR)

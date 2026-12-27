@@ -772,7 +772,7 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
             case BITMAP_FLARE:  //
                 o->LifeTime = 60;
                 if (o->SubType == 0 || o->SubType == 3 || o->SubType == 6
-                    || o->SubType == 10 || o->SubType == 90
+                    || o->SubType == 10
                     )
                 {
                     o->Gravity = ((rand() % 100) / 100.f) * 4.f + 1.f;
@@ -3398,6 +3398,29 @@ int CreateParticle(int Type, vec3_t Position, vec3_t Angle, vec3_t Light, int Su
                     o->Velocity[2] = (float)(rand() % 10 + 5) * 0.2f;
                 }
 
+                // Flames on a wearer who is moving stream out behind instead of standing upright: a shorter
+                // tail, a push backwards (+Y of the wearer) and the sprite leaning away from the way it goes.
+                if (o->SubType == 11)
+                {
+                    o->LifeTime = 15;
+                    o->Velocity[0] *= 0.4f;
+                    o->Velocity[1] = 2.5f;
+                    o->Velocity[2] *= 0.4f;
+
+                    float facing[3][4];
+                    vec3_t ahead, world, view;
+                    Vector(0.f, -1.f, 0.f, ahead);
+                    AngleMatrix(o->Angle, facing);
+                    VectorRotate(ahead, facing, world);
+                    VectorRotate(world, g_Camera.Matrix, view);
+                    // Where the flame points on the screen: upwards, dragged back against the movement. It
+                    // never turns fully downwards, also when the wearer runs away from the camera.
+                    constexpr float Drag = 1.8f;
+                    const float right = -view[0] * Drag;
+                    const float up = std::max(0.35f, 1.f - view[1] * Drag);
+                    o->Rotation = atan2f(-right, up) * 180.f / Q_PI;
+                }
+
                 VectorCopy(o->Position, o->StartPosition);
                 break;
 
@@ -5022,7 +5045,7 @@ void MoveParticles()
                 break;
             case BITMAP_FLARE:  //
                 if (o->SubType == 0 || o->SubType == 3 || o->SubType == 6
-                    || o->SubType == 10 || o->SubType == 90
+                    || o->SubType == 10
                     )
                 {
                     float count = (o->Velocity[0] + o->LifeTime) * 0.1f;
@@ -5033,9 +5056,8 @@ void MoveParticles()
                     }
                     else
                     {
-                        const float radius = o->SubType == 90 ? 55.f : 40.f;
-                        o->Position[0] = o->StartPosition[0] + sinf(count) * radius;
-                        o->Position[1] = o->StartPosition[1] - cosf(count) * radius;
+                        o->Position[0] = o->StartPosition[0] + sinf(count) * 40.f;
+                        o->Position[1] = o->StartPosition[1] - cosf(count) * 40.f;
                     }
                     o->Position[2] += o->Gravity * FPS_ANIMATION_FACTOR;
 
@@ -6597,8 +6619,8 @@ void MoveParticles()
                 if (o->SubType == FLAME_EMBER_SUBTYPE)
                 {
                     // Rises, sways and flickers until it burns out, in its own flame color.
-                    const float heat = std::min(1.f, o->LifeTime / 16.f)
-                        * (0.75f + 0.25f * sinf(WorldTime * 0.02f + o->Rotation));
+                    const float heat =
+                        std::min(1.f, o->LifeTime / 16.f) * (0.75f + 0.25f * sinf(WorldTime * 0.02f + o->Rotation));
                     VectorScale(o->TurningForce, heat, o->Light);
                     o->Position[0] += sinf(WorldTime * 0.003f + o->Rotation) * 0.8f * FPS_ANIMATION_FACTOR;
                     o->Position[1] += cosf(WorldTime * 0.003f + o->Rotation) * 0.8f * FPS_ANIMATION_FACTOR;

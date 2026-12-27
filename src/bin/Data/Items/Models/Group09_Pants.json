@@ -1143,7 +1143,7 @@
     {
       "number": 90,
       "file": "Data/Player/PantMale02.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0033,
@@ -1161,7 +1161,7 @@
     {
       "number": 91,
       "file": "Data/Player/PantMale04.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0033,
@@ -1180,7 +1180,7 @@
     {
       "number": 92,
       "file": "Data/Player/PantElf05.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0033,
@@ -1198,7 +1198,7 @@
     {
       "number": 93,
       "file": "Data/Player/PantMale41.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0033,
@@ -1216,7 +1216,7 @@
     {
       "number": 94,
       "file": "Data/Player/PantMale26.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0033,
@@ -1234,7 +1234,7 @@
     {
       "number": 95,
       "file": "Data/Player/PantMale60.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0033,
@@ -1252,7 +1252,7 @@
     {
       "number": 96,
       "file": "Data/Player/PantMale16.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0033,

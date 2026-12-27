@@ -109,8 +109,9 @@ struct SkinningVertexUniforms
     std::uint32_t textureCoordinates[4]{};
     float chromeParameters[4]{};
     float textureCoordinateParameters[4]{};
+    float battleSettings[4]{}; // time, crack cells, paint; read by battle_armor.vert only
 };
-static_assert(sizeof(SkinningVertexUniforms) == 192, "SkinningVertexUniforms must be 192 bytes");
+static_assert(sizeof(SkinningVertexUniforms) == 208, "SkinningVertexUniforms must be 208 bytes");
 
 } // anonymous namespace
 
@@ -504,6 +505,11 @@ static SDL_GPUGraphicsPipeline* s_pipelinesSkinned[k_PipelineCount] = {};
 static SDL_GPUGraphicsPipeline* s_pipelinesSkinnedNoCull[k_PipelineCount] = {};
 static SDL_GPUGraphicsPipeline* s_pipelinesSkinnedDepthOff[k_PipelineCount] = {};
 static SDL_GPUGraphicsPipeline* s_pipelinesSkinnedDepthReadOnly[k_PipelineCount] = {};
+// Battle armour material; optional, only where its shader blobs exist.
+static SDL_GPUShader* s_vertShaderBattle = nullptr;
+static SDL_GPUShader* s_fragShaderBattle = nullptr;
+static SDL_GPUGraphicsPipeline* s_pipelinesBattle[k_PipelineCount] = {};
+static SDL_GPUGraphicsPipeline* s_pipelinesBattleNoCull[k_PipelineCount] = {};
 
 // Story 4.3.2 (AC-7): Single pre-frame vertex upload.
 // Draws accumulate in growable CPU memory before one GPU upload.
@@ -3167,12 +3173,18 @@ public:
 
         const int pipelineIdx = GetActivePipelineIndex();
         const bool cullFaceEnabled = m_cullFaceEnabled && !s_disableD3D12Culling;
+        SDL_GPUGraphicsPipeline* battlePipeline =
+            cullFaceEnabled ? s_pipelinesBattle[pipelineIdx] : s_pipelinesBattleNoCull[pipelineIdx];
         SDL_GPUGraphicsPipeline* pipeline =
             m_depthTestEnabled
                 ? (m_depthMaskEnabled
                        ? (cullFaceEnabled ? s_pipelinesSkinned[pipelineIdx] : s_pipelinesSkinnedNoCull[pipelineIdx])
                        : s_pipelinesSkinnedDepthReadOnly[pipelineIdx])
                 : s_pipelinesSkinnedDepthOff[pipelineIdx];
+        if (parameters.battleMaterial && m_depthTestEnabled && m_depthMaskEnabled && battlePipeline)
+        {
+            pipeline = battlePipeline;
+        }
         if (!pipeline)
         {
             return false;
@@ -3223,6 +3235,9 @@ public:
         cmd.skinningVu.textureCoordinateParameters[0] = parameters.textureCoordinateOffset[0];
         cmd.skinningVu.textureCoordinateParameters[1] = parameters.textureCoordinateOffset[1];
         cmd.skinningVu.textureCoordinateParameters[2] = parameters.chromeTimeTerm;
+        cmd.skinningVu.battleSettings[0] = parameters.battleTime;
+        cmd.skinningVu.battleSettings[1] = parameters.battleCracks;
+        cmd.skinningVu.battleSettings[2] = parameters.battlePaint;
         cmd.fogUniform = m_fogUniform;
         s_renderCmds.push_back(cmd);
 
@@ -3793,6 +3808,14 @@ private:
             return false;
         }
 
+        if (fmt == SDL_GPU_SHADERFORMAT_DXIL)
+        {
+            s_vertShaderBattle =
+                createShader("battle_armor", "vert", SDL_GPU_SHADERSTAGE_VERTEX, 0, 1, 1, /*fatal=*/false);
+            s_fragShaderBattle =
+                createShader("battle_armor", "frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 0, 1, /*fatal=*/false);
+        }
+
         mu::log::Get("render")->info("SDL_gpu -- shaders loaded for driver: {}", driverName ? driverName : "unknown");
         return true;
     }
@@ -3856,6 +3879,7 @@ private:
         bool depthWriteEnabled;
         VertexLayout vertexLayout;
         bool cullFaceEnabled;
+        bool battle = false;
     };
 
     struct PipelineBuildResult
@@ -4015,6 +4039,11 @@ private:
         pipelineInfo.vertex_shader =
             description.vertexLayout == VertexLayout::Skinned ? s_vertShaderSkinned : s_vertShader2D;
         pipelineInfo.fragment_shader = s_fragShaderTex;
+        if (description.battle)
+        {
+            pipelineInfo.vertex_shader = s_vertShaderBattle;
+            pipelineInfo.fragment_shader = s_fragShaderBattle;
+        }
         pipelineInfo.vertex_input_state = vtxInputState;
         pipelineInfo.primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
         pipelineInfo.rasterizer_state = rasterState;
@@ -4183,6 +4212,20 @@ private:
             buildRequiredPipeline(
                 s_pipelinesSkinnedDepthReadOnly[i], blendState,
                 {"skinned-depth-read-only", table[i].name, i, true, false, VertexLayout::Skinned, false});
+
+            if (s_vertShaderBattle && s_fragShaderBattle)
+            {
+                for (const bool culled : {true, false})
+                {
+                    const PipelineBuildResult built = BuildBlendPipeline(
+                        blendState, {"battle", table[i].name, i, true, true, VertexLayout::Skinned, culled, true});
+                    (culled ? s_pipelinesBattle[i] : s_pipelinesBattleNoCull[i]) = built.pipeline;
+                    if (!built.pipeline)
+                    {
+                        mu::log::Get("render")->warn("SDL_gpu -- battle armour pipeline failed: {}", built.error);
+                    }
+                }
+            }
         }
 
         if (requiredFailureCount != 0)

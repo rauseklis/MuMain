@@ -7182,11 +7182,12 @@ void RenderJoints(BYTE bRenderOneMore)
             BindTexture(o->TexType);
 
             // The black aura trail is drawn twice: one pass only greys the background.
-            const bool isBlackTrail = o->Type == BITMAP_FLARE && o->SubType == 0
-                && o->Skill == GameLogic::Items::BattleSet::BlackAuraTrail;
-            for (int pass = 0; pass < (isBlackTrail ? 2 : 1); ++pass)
-            for (int j = 0; j < (int)o->NumTails; j++)
+            const bool isBlackTrail =
+                o->Type == BITMAP_FLARE && o->SubType == 0 && o->Skill == GameLogic::Items::BattleSet::BlackAuraTrail;
+            const int tailDraws = (int)o->NumTails * (isBlackTrail ? 2 : 1);
+            for (int draw = 0; draw < tailDraws; draw++)
             {
+                const int j = draw % (int)o->NumTails;
                 if (o->Type == BITMAP_SMOKE && o->SubType == 0 && j < 1)
                 {
                     continue;

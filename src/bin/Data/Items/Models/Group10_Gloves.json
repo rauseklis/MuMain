@@ -1057,7 +1057,7 @@
     {
       "number": 90,
       "file": "Data/Player/GloveMale02.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0038,
@@ -1075,7 +1075,7 @@
     {
       "number": 91,
       "file": "Data/Player/GloveMale04.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0038,
@@ -1094,7 +1094,7 @@
     {
       "number": 92,
       "file": "Data/Player/GloveElf05.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0038,
@@ -1112,7 +1112,7 @@
     {
       "number": 93,
       "file": "Data/Player/GloveMale41.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0038,
@@ -1130,7 +1130,7 @@
     {
       "number": 94,
       "file": "Data/Player/GloveMale26.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0038,
@@ -1148,7 +1148,7 @@
     {
       "number": 96,
       "file": "Data/Player/GloveMale16.bmd",
-      "textureFolders": ["Player/Battle", "Player"],
+      "textureFolders": ["Player"],
       "inventory": {
         "anchor": [0.5, 0.9],
         "scale": 0.0038,
