@@ -469,6 +469,8 @@ jobs:
           }
 
           $expectedShaders = @(
+            "battle_armor.frag.dxil"
+            "battle_armor.vert.dxil"
             "basic_colored.frag.dxil"
             "basic_colored.frag.msl"
             "basic_colored.frag.spv"
@@ -501,7 +503,7 @@ jobs:
           )
           if ($shaderDifference.Count -ne 0) {
             Write-Host ($shaderDifference | Format-Table -AutoSize | Out-String)
-            throw "Runtime shader manifest differs from the exact 18-file manifest."
+            throw "Runtime shader manifest differs from the exact 20-file manifest."
           }
 
           Write-Host "Validated native x64 runtime directory: $runtimeDirectory"
