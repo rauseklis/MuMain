@@ -38,6 +38,8 @@ MINGW_TOOLCHAINS = (
 )
 
 EXPECTED_SHADERS = {
+    "battle_armor.frag.dxil",
+    "battle_armor.vert.dxil",
     "basic_colored.frag.dxil",
     "basic_colored.frag.msl",
     "basic_colored.frag.spv",
@@ -331,8 +333,8 @@ for required in (
 check("14C machine" not in native_validation, "Main Windows validation must not retain x86 logic")
 native_shaders = manifest(native_validation, "$expectedShaders")
 check(
-    len(native_shaders) == 18 and set(native_shaders) == EXPECTED_SHADERS,
-    "Main Windows shader manifest must equal the reviewed 18-file set",
+    len(native_shaders) == 20 and set(native_shaders) == EXPECTED_SHADERS,
+    "Main Windows shader manifest must equal the reviewed 20-file set",
 )
 windows_os_dlls = manifest(native_validation, "$windowsOsDlls")
 check(
