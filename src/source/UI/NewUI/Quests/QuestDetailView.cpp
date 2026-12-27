@@ -41,13 +41,35 @@ DWORD CurrentValue(const SQuestRequest& request)
 #endif
 }
 
-// The requests of a quest which this screen knows: the monsters to kill.
+bool IsEventRequest(DWORD type)
+{
+    switch (type)
+    {
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_BLOOD:
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_CHAOS:
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_DEVIL:
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_ILLUSION:
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_DOPPELGANGER:
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_IMPERIAL_GUARDIAN:
+    case QUEST_REQUEST_EVENT_MAP_CLEAR_KANTURU:
+        return true;
+    default:
+        return false;
+    }
+}
+
+// The requests of a quest which this screen knows: monsters to kill, items to collect and events to win.
+bool IsObjective(DWORD type)
+{
+    return type == QUEST_REQUEST_MONSTER || type == QUEST_REQUEST_ITEM || IsEventRequest(type);
+}
+
 int ObjectiveCount(const SQuestRequestReward& details)
 {
     int count = 0;
     for (int i = 0; i < details.m_byRequestCount && count < Detail::MaximumObjectives; ++i)
     {
-        count += details.m_aRequest[i].m_dwType == QUEST_REQUEST_MONSTER ? 1 : 0;
+        count += IsObjective(details.m_aRequest[i].m_dwType) ? 1 : 0;
     }
 
     return count;
@@ -63,13 +85,34 @@ bool AreObjectivesMet(const SQuestRequestReward* details)
     for (int i = 0; i < details->m_byRequestCount; ++i)
     {
         const SQuestRequest& request = details->m_aRequest[i];
-        if (request.m_dwType == QUEST_REQUEST_MONSTER && CurrentValue(request) < request.m_dwValue)
+        if (IsObjective(request.m_dwType) && !Detail::IsMet(CurrentValue(request), request.m_dwValue))
         {
             return false;
         }
     }
 
     return true;
+}
+
+std::wstring ObjectiveName(const SQuestRequest& request)
+{
+    if (request.m_dwType == QUEST_REQUEST_MONSTER)
+    {
+        return ::getMonsterName(request.m_wIndex);
+    }
+
+    if (request.m_dwType == QUEST_REQUEST_ITEM)
+    {
+        wchar_t name[128] = {};
+        if (request.m_pItem != nullptr)
+        {
+            ::GetItemName(request.m_pItem->Type, request.m_pItem->Level, name);
+        }
+
+        return name;
+    }
+
+    return Detail::EventText(::GetQuestEventName(request.m_dwType), request.m_wIndex);
 }
 
 void RenderStory(const DetailView::State& state)
@@ -134,7 +177,7 @@ void RenderObjective(const POINT& window, int y, const SQuestRequest& request)
 
     g_pRenderText->SetFont(g_hFont);
     Art::PlainText();
-    g_pRenderText->RenderText(window.x + TableTextLeft, window.y + y, ::getMonsterName(request.m_wIndex), 0, 0,
+    g_pRenderText->RenderText(window.x + TableTextLeft, window.y + y, ObjectiveName(request).c_str(), 0, 0,
                               RT3_SORT_LEFT);
 
     wchar_t count[32];
@@ -163,7 +206,7 @@ void RenderObjectives(const DetailView::State& state, const SQuestRequestReward&
     int shown = 0;
     for (int i = 0; i < details.m_byRequestCount && shown < objectives; ++i)
     {
-        if (details.m_aRequest[i].m_dwType == QUEST_REQUEST_MONSTER)
+        if (IsObjective(details.m_aRequest[i].m_dwType))
         {
             RenderObjective(state.window, table.y + Detail::TableHeaderHeight + shown * Detail::ObjectiveHeight,
                             details.m_aRequest[i]);
@@ -184,6 +227,8 @@ const wchar_t* ValueRewardName(DWORD type)
         return I18N::Game::QuestRewardStatPoints;
     case QUEST_REWARD_LEVELS:
         return I18N::Game::QuestRewardLevels;
+    case QUEST_REWARD_HONOR_POINTS:
+        return I18N::Game::QuestRewardHonorPoints;
     default:
         return nullptr;
     }

@@ -1398,6 +1398,7 @@ enum QUEST_REWARD_TYPE : BYTE
     QUEST_REWARD_RANDOM = 0x0020,
     QUEST_REWARD_LEVELUP_POINTS = 0x0040,
     QUEST_REWARD_LEVELS = 0x0080,
+    QUEST_REWARD_HONOR_POINTS = 200, // a value of its own, all the flags are taken
 };
 
 typedef struct
