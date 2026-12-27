@@ -5586,8 +5586,8 @@ bool CheckFullSet(CHARACTER* c)
                     continue;
                 int Level = CharacterMachine->Equipment[i].Level;
                 // Battle pieces are always +0 and count as a set without a level.
-                if (Level < 9 && !GameLogic::Items::BattleSet::IsBattlePiece(CharacterMachine->Equipment[i].Type,
-                                                                            MAX_ITEM_INDEX))
+                if (Level < 9 &&
+                    !GameLogic::Items::BattleSet::IsBattlePiece(CharacterMachine->Equipment[i].Type, MAX_ITEM_INDEX))
                 {
                     EquipmentLevelSet = 0;
                     Success = false;
@@ -5644,8 +5644,8 @@ bool CheckFullSet(CHARACTER* c)
             for (int i = 5; i >= end; i--)
             {
                 int Level = c->BodyPart[i].Level & 0xf;
-                if (Level < 9 && !GameLogic::Items::BattleSet::IsBattlePiece(c->BodyPart[i].Type - MODEL_ITEM,
-                                                                            MAX_ITEM_INDEX))
+                if (Level < 9 &&
+                    !GameLogic::Items::BattleSet::IsBattlePiece(c->BodyPart[i].Type - MODEL_ITEM, MAX_ITEM_INDEX))
                 {
                     EquipmentLevelSet = 0;
                     Success = false;
