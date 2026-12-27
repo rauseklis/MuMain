@@ -1173,8 +1173,8 @@
       },
       "glow": {
         "color": "battleGold",
-        "ancientColor": "gold",
-        "shineColor": "battleGold"
+        "shineColor": "battleGold",
+        "ancientColor": "gold"
       }
     },
     {
