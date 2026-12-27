@@ -79,6 +79,9 @@ namespace SEASON3B
         bool	m_bCanClick;
         int m_nQuestCount = 0;
         int m_nBoardPage = 0;
+        UI::Quests::Board::Tab m_boardTab = UI::Quests::Board::Tab::Chain;
+        DWORD m_adwBoardQuests[ND_QUEST_INDEX_MAX_COUNT] = {}; // both tabs, as the server sent them
+        int m_nBoardQuests = 0;
         DWORD	m_dwContributePoint;
 
     public:

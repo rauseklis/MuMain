@@ -1219,8 +1219,8 @@
       },
       "glow": {
         "color": "battleGold",
-        "ancientColor": "gold",
-        "shineColor": "battleGold"
+        "shineColor": "battleGold",
+        "ancientColor": "gold"
       }
     },
     {
@@ -1297,9 +1297,9 @@
       "glow": {
         "color": "battleGold",
         "meshes": [1],
+        "shineColor": "battleGold",
         "shineMeshes": [1],
-        "excellentMesh": 1,
-        "shineColor": "battleGold"
+        "excellentMesh": 1
       }
     },
     {

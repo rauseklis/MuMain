@@ -23,6 +23,7 @@
 #include "Core/Utilities/Debouncer.h"
 #include "Core/Utilities/Log/MuLogger.h"
 #include "GameLogic/Quests/CSQuest.h"
+#include "GameLogic/Quests/QuestMng.h"
 #include "App/Platform/Windows/Local.h"
 #include "GameLogic/Items/PersonalShopTitleImp.h"
 #include "GameLogic/Items/InvisibleEquipment.h"
@@ -2468,7 +2469,13 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
     }
 
     FinishItemTooltipNameLine(ip->Type, Color, TextNum);
-    mu_swprintf(TextList[TextNum], L"\n"); TextNum++; SkipNum++;
+    // A quest item has nothing but its quest lines, which belong right under the name.
+    if (!GameLogic::Quests::Items::IsStoryItem(ip->Type))
+    {
+        mu_swprintf(TextList[TextNum], L"\n");
+        TextNum++;
+        SkipNum++;
+    }
 
     if (ip->Type == ITEM_WEAPON_OF_ARCHANGEL)
     {
@@ -5398,6 +5405,24 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         }
 
         TextNum++;
+    }
+
+    if (GameLogic::Quests::Items::IsStoryItem(ip->Type))
+    {
+        TextBold[TextNum] = true;
+        TextListColor[TextNum] = TEXT_COLOR_GREEN_BLUE;
+        mu_swprintf(TextList[TextNum], I18N::Game::QuestItemLabel);
+        TextNum++;
+
+        const int required = g_QuestMng.GetItemGoal(ip->Type);
+        if (required > 0)
+        {
+            TextBold[TextNum] = false;
+            TextListColor[TextNum] = TEXT_COLOR_WHITE;
+            mu_swprintf(TextList[TextNum], I18N::Game::QuestItemCollected, ip->Durability > 0 ? ip->Durability : 1,
+                        required);
+            TextNum++;
+        }
     }
 
     if (!bItemTextListBoxUse)

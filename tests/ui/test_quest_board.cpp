@@ -8,104 +8,35 @@ namespace
 {
     constexpr std::uint32_t Quest(int number)
     {
-        return (100u << 16) | static_cast<std::uint32_t>(number);
+        return (102u << 16) | static_cast<std::uint32_t>(number);
     }
 
-    constexpr std::uint32_t Bonus(int number)
+    Target HitCentre(int page, int questCount, const Rect& rect)
     {
-        return (101u << 16) | static_cast<std::uint32_t>(number);
+        return HitTest(page, questCount, rect.x + rect.width / 2, rect.y + rect.height / 2);
     }
 
-    Target HitCentre(int page, int questCount, const Rect& rect, std::uint32_t firstQuest = Quest(0))
+    void CheckProgress(int number, int chapter, int doneInChapter, int done)
     {
-        return HitTest(page, questCount, firstQuest, rect.x + rect.width / 2, rect.y + rect.height / 2);
+        const Progress progress = ProgressAt(Quest(number));
+        CHECK(progress.chapter == chapter);
+        CHECK(progress.doneInChapter == doneInChapter);
+        CHECK(progress.done == done);
     }
 }
 
-TEST_CASE("the number of a quest tells its map and its place on it")
+TEST_CASE("the next quest of the chain tells the chapter and what is done")
 {
-    CHECK(BlockOf(Quest(121)) == 4); // the first quest of Kalima 1
-    CHECK(InBlock(Quest(121)) == 0);
-    CHECK(InBlock(Quest(42)) == 4);
-    CHECK(WorldOfBlock(0) == 2);
-    CHECK(WorldOfBlock(22) == 57);
-    CHECK(WorldOfBlock(23) == -1);
+    CheckProgress(0, 1, 0, 0);      // quest 1
+    CheckProgress(147, 1, 49, 49);  // quest 50
+    CheckProgress(150, 2, 0, 50);   // quest 51
+    CheckProgress(297, 2, 49, 99);  // quest 100
 }
 
-TEST_CASE("the progress only counts the maps of the character's resets")
+TEST_CASE("a quest keeps its place while it runs and when it's ready")
 {
-    CHECK(ProgressAt(Quest(0), 0, true).done == 0);
-    CHECK(ProgressAt(Quest(0), 0, true).total == 60);
-    CHECK(ProgressAt(Quest(42), 0, true).done == 14);
-    CHECK(ProgressAt(Quest(42), 0, true).doneInBlock == 4);
-    CHECK(ProgressAt(Quest(42), 0, true).inBlock == 10);
-    // Reset 1 skips Kalima 1 and the weak half of Tarkan: after four maps comes Kalima 2.
-    CHECK(ProgressAt(Quest(180), 1, true).done == 40);
-    CHECK(ProgressAt(Quest(180), 1, true).total == 60);
-    CHECK(ProgressAt(Quest(180), 1, true).inBlock == 10);
-    CHECK(ProgressAt(Quest(210), 1, true).done == 49);
-    CHECK(ProgressAt(Quest(0), 20, true).total == 140);
-    CHECK(ProgressAt(Quest(0), 200, true).total == 140);
-}
-
-TEST_CASE("the bonus quest counts once it isn't offered anymore")
-{
-    // Done before the chain even started.
-    CHECK(ProgressAt(Quest(0), 0, false).done == 1);
-    CHECK(ProgressAt(Quest(0), 0, false).doneInBlock == 0);
-    // While on its map, and after it.
-    CHECK(ProgressAt(Quest(180), 1, false).doneInBlock == 1);
-    CHECK(ProgressAt(Quest(210), 1, false).done == 50);
-}
-
-TEST_CASE("with only the bonus left the chain is complete")
-{
-    const Progress progress = ProgressAt(Bonus(147), 0, true);
-    CHECK(progress.done == progress.total - 1);
-    CHECK(progress.inBlock == 10);
-    CHECK(progress.doneInBlock == 9);
-}
-
-TEST_CASE("the bonus is listed above the quest of the chain")
-{
-    std::uint32_t list[] = { Quest(0), Bonus(147), Quest(3) };
-    PutBonusFirst(list, 3);
-    CHECK(list[0] == Bonus(147));
-    CHECK(list[1] == Quest(0));
-    CHECK(list[2] == Quest(3));
-
-    std::uint32_t without[] = { Quest(0), Quest(3) };
-    PutBonusFirst(without, 2);
-    CHECK(without[0] == Quest(0));
-
-    std::uint32_t only[] = { Bonus(147), Quest(3) };
-    PutBonusFirst(only, 1);
-    CHECK(only[0] == Bonus(147));
-}
-
-TEST_CASE("the list only keeps the quests of the map of the next quest")
-{
-    // The last two of the first map, then two of the second; the bonus on top belongs to Kalima.
-    std::uint32_t list[] = { Bonus(147), Quest(24), Quest(27), Quest(30), Quest(33) };
-    CHECK(KeepCurrentMap(list, 5) == 3);
-    CHECK(list[0] == Bonus(147));
-    CHECK(list[1] == Quest(24));
-    CHECK(list[2] == Quest(27));
-
-    std::uint32_t without[] = { Quest(31), Quest(33), Quest(60) };
-    CHECK(KeepCurrentMap(without, 3) == 2);
-    CHECK(without[1] == Quest(33));
-
-    std::uint32_t only[] = { Bonus(147) };
-    CHECK(KeepCurrentMap(only, 1) == 1);
-    CHECK(KeepCurrentMap(only, 0) == 0);
-}
-
-TEST_CASE("below the bonus the quest of the chain can be clicked too")
-{
-    CHECK(HitCentre(0, 20, RowRect(1), Bonus(147)) == Target::SecondRow);
-    CHECK(HitCentre(1, 20, RowRect(1), Bonus(147)) == Target::None);
-    CHECK(HitCentre(0, 1, RowRect(1), Bonus(147)) == Target::None);
+    CheckProgress(148, 1, 49, 49);
+    CheckProgress(149, 1, 49, 49);
 }
 
 TEST_CASE("a quest with its active number is running")
@@ -150,4 +81,52 @@ TEST_CASE("the number of a listed quest tells its state")
     CHECK(StartOf(Quest(42)) == Quest(42));
     CHECK(StartOf(Quest(43)) == Quest(42));
     CHECK(StartOf(Quest(44)) == Quest(42));
+}
+
+TEST_CASE("no quest of the chain is taken for the finished marker")
+{
+    // Quest 86 is offered as number 255, which the older quests use for "finished".
+    for (int number = 0; number < ChainLength * NumbersPerQuest; ++number)
+    {
+        CHECK_FALSE(IsFinishedMarker(Quest(number)));
+    }
+
+    CHECK(IsFinishedMarker((1u << 16) | 0x00FFu));
+    CHECK_FALSE(IsFinishedMarker((1u << 16) | 3u));
+}
+
+TEST_CASE("the list ends with the chapter of the next quest")
+{
+    std::uint32_t list[] = { Quest(141), Quest(144), Quest(147), Quest(150), Quest(153) }; // 48 to 52
+    CHECK(KeepCurrentChapter(list, 5) == 3);
+    CHECK(list[2] == Quest(147));
+    CHECK(KeepCurrentChapter(list, 0) == 0);
+}
+
+TEST_CASE("each tab lists its own line")
+{
+    namespace Board = UI::Quests::Board;
+    constexpr std::uint32_t chain = 102u << 16;
+    constexpr std::uint32_t events = 103u << 16;
+    const std::uint32_t received[] = {chain | 148, chain | 151, events | 1, events | 4};
+
+    std::uint32_t shown[4] = {received[0], received[1], received[2], received[3]};
+    REQUIRE(Board::KeepTab(shown, 4, Board::Tab::Events) == 2);
+    CHECK(shown[0] == (events | 1));
+    CHECK(shown[1] == (events | 4));
+
+    std::uint32_t chapter[4] = {received[0], received[1], received[2], received[3]};
+    // quest 50 closes chapter 1, quest 51 already belongs to chapter 2
+    REQUIRE(Board::KeepTab(chapter, 4, Board::Tab::Chain) == 1);
+    CHECK(chapter[0] == (chain | 148));
+}
+
+TEST_CASE("the tabs can be clicked, also when a tab is empty")
+{
+    namespace Board = UI::Quests::Board;
+    const auto chain = Board::TabRect(Board::Tab::Chain);
+    const auto events = Board::TabRect(Board::Tab::Events);
+    CHECK(Board::HitTest(0, 0, chain.x, chain.y) == Board::Target::ChainTab);
+    CHECK(Board::HitTest(0, 9, events.x, events.y) == Board::Target::EventsTab);
+    CHECK(chain.x + chain.width <= events.x);
 }

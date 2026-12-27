@@ -2,6 +2,7 @@
 #include "UI/NewUI/HUD/KillNotice.h"
 #include "UI/NewUI/Quests/QuestBoard.h"
 #include "GameLogic/NPCs/MonsterDash.h"
+#include "GameLogic/Items/StackPickupNotice.h"
 #include "App/Control/ControlTaps.h"
 #include "Core/Utilities/Log/MuLogger.h"
 #include "UI/Chat/Chat.h"
@@ -6281,6 +6282,37 @@ void RequestInventorySync()
         SocketClient->ToGameServer()->SendInventoryRequest();
     }
 }
+
+GameLogic::Items::StackPickupNotice g_stackPickup;
+
+void AnnouncePickedUpItem(const ITEM& item)
+{
+    wchar_t szItem[64] = {
+        0,
+    };
+    int level = item.Level;
+    GetItemName(item.Type, level, szItem);
+
+    wchar_t szMessage[128];
+    if (item.Type == ITEM_ZEN)
+    {
+        // Zen picked up as an item carries the amount in its level; word it like the Zen counter message.
+        mu_swprintf(szMessage, L"%d %ls %ls", level, I18N::Game::Zen, I18N::Game::Obtained);
+    }
+    else
+    {
+        mu_swprintf(szMessage, L"%ls %ls", szItem, I18N::Game::Obtained);
+    }
+    g_pSystemLogBox->AddText(szMessage, SEASON3B::TYPE_SYSTEM_MESSAGE);
+
+    int Type = item.Type;
+    if (GameLogic::Items::IsJewelItem(&item) || Type == INDEX_COMPILED_CELE || Type == INDEX_COMPILED_SOUL)
+        PlayBuffer(SOUND_JEWEL01, &Hero->Object);
+    else if (Type == ITEM_GEMSTONE)
+        PlayBuffer(SOUND_JEWEL02, &Hero->Object);
+    else
+        PlayBuffer(SOUND_GET_ITEM01, &Hero->Object);
+}
 } // namespace
 
 extern int ItemKey;
@@ -6322,11 +6354,16 @@ void ReceiveGetItem(std::span<const BYTE> ReceiveBuffer)
         }
         else
         {
-            auto pickedItem = &Items[ItemKey].Item;
-            bool shouldResyncInventory = false;
             auto itemIndex = Data->Value;
-            if (itemIndex != GET_ITEM_MULTI)
+            if (itemIndex == GET_ITEM_MULTI)
             {
+                // The request behind this may have come from the helper or a pet, so Items[ItemKey] is not it.
+                g_stackPickup.Expect();
+            }
+            else
+            {
+                auto pickedItem = &Items[ItemKey].Item;
+                bool shouldResyncInventory = false;
                 if (safe_cast<PRECEIVE_GET_ITEM_EXTENDED>(ReceiveBuffer) == nullptr)
                 {
                     assert(false);
@@ -6360,38 +6397,14 @@ void ReceiveGetItem(std::span<const BYTE> ReceiveBuffer)
                         shouldResyncInventory = true;
                     }
                 }
-            }
 
-            if (shouldResyncInventory)
-            {
-                RequestInventorySync();
-            }
+                if (shouldResyncInventory)
+                {
+                    RequestInventorySync();
+                }
 
-            wchar_t szItem[64] = {
-                0,
-            };
-            int level = pickedItem->Level;
-            GetItemName(pickedItem->Type, level, szItem);
-
-            wchar_t szMessage[128];
-            if (pickedItem->Type == ITEM_ZEN)
-            {
-                // Zen picked up as an item carries the amount in its level; word it like the Zen counter message.
-                mu_swprintf(szMessage, L"%d %ls %ls", level, I18N::Game::Zen, I18N::Game::Obtained);
+                AnnouncePickedUpItem(*pickedItem);
             }
-            else
-            {
-                mu_swprintf(szMessage, L"%ls %ls", szItem, I18N::Game::Obtained);
-            }
-            g_pSystemLogBox->AddText(szMessage, SEASON3B::TYPE_SYSTEM_MESSAGE);
-
-            int Type = pickedItem->Type;
-            if (GameLogic::Items::IsJewelItem(pickedItem) || Type == INDEX_COMPILED_CELE || Type == INDEX_COMPILED_SOUL)
-                PlayBuffer(SOUND_JEWEL01, &Hero->Object);
-            else if (Type == ITEM_GEMSTONE)
-                PlayBuffer(SOUND_JEWEL02, &Hero->Object);
-            else
-                PlayBuffer(SOUND_GET_ITEM01, &Hero->Object);
         }
     }
     SendGetItem = -1;
@@ -7367,7 +7380,12 @@ void ReceiveDurability(const BYTE* ReceiveBuffer)
 
         if (pItem)
         {
+            const bool announce = g_stackPickup.Take(pItem->Durability, Data->KeyH);
             pItem->Durability = Data->KeyH;
+            if (announce)
+            {
+                AnnouncePickedUpItem(*pItem);
+            }
         }
     }
 
@@ -14450,6 +14468,12 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
             break;
         case 0x30:
             ReceiveQuestNpcMarkers(ReceiveBuffer, Size);
+            break;
+        case 0x31:
+            g_QuestMng.SetHonorPoints(GameLogic::Quests::Items::ReadHonorPoints(ReceiveBuffer, Size));
+            break;
+        case 0x32:
+            g_QuestMng.SetItemGoals(GameLogic::Quests::Items::ReadGoals(ReceiveBuffer, Size));
             break;
 #ifdef ASG_ADD_TIME_LIMIT_QUEST
         case 0x04:

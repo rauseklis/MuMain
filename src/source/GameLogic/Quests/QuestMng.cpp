@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include "QuestMng.h"
+#include "UI/NewUI/Quests/QuestDetail.h"
 #include "I18N/All.h"
 
 
@@ -181,8 +182,7 @@ void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
             sRequestReward.m_aRequest[i].m_wCurValue = pRequestPacket->m_wCurValue;
 #endif	// ASG_ADD_TIME_LIMIT_QUEST
             if (pRequestPacket->m_dwType == QUEST_REQUEST_ITEM)
-                sRequestReward.m_aRequest[i].m_pItem
-                = g_pNewItemMng->CreateItemOld(pRequestPacket->m_byItemInfo);
+                sRequestReward.m_aRequest[i].m_pItem = g_pNewItemMng->CreateItem(pRequestPacket->m_byItemInfo);
             ++pRequestPacket;
         }
     }
@@ -212,8 +212,7 @@ void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
                 aTempRandReward[byRandCount].m_wIndex = pRewardPacket->m_wIndex;
                 aTempRandReward[byRandCount].m_dwValue = pRewardPacket->m_dwValue;
                 if (aTempRandReward[byRandCount].m_dwType == QUEST_REWARD_ITEM)
-                    aTempRandReward[byRandCount].m_pItem
-                    = g_pNewItemMng->CreateItemOld(pRewardPacket->m_byItemInfo);
+                    aTempRandReward[byRandCount].m_pItem = g_pNewItemMng->CreateItem(pRewardPacket->m_byItemInfo);
                 ++byRandCount;
             }
             else
@@ -222,7 +221,8 @@ void CQuestMng::SetQuestRequestReward(const BYTE* pbyRequestRewardPacket)
                 sRequestReward.m_aReward[byGeneralCount].m_wIndex = pRewardPacket->m_wIndex;
                 sRequestReward.m_aReward[byGeneralCount].m_dwValue = pRewardPacket->m_dwValue;
                 if (pRewardPacket->m_dwType == QUEST_REWARD_ITEM)
-                    sRequestReward.m_aReward[byGeneralCount].m_pItem = g_pNewItemMng->CreateItemOld(pRewardPacket->m_byItemInfo);
+                    sRequestReward.m_aReward[byGeneralCount].m_pItem =
+                        g_pNewItemMng->CreateItem(pRewardPacket->m_byItemInfo);
                 ++byGeneralCount;
             }
 
@@ -268,7 +268,7 @@ void CQuestMng::SetCurQuestProgress(DWORD dwQuestIndex)
 {
     AddCurQuestIndexList(dwQuestIndex);
 
-    if (LOWORD(dwQuestIndex) == 0x00FF)
+    if (UI::Quests::Board::IsFinishedMarker(dwQuestIndex))
     {
         if (g_pNewUISystem->IsVisible(SEASON3B::INTERFACE_QUEST_PROGRESS))
             g_pNewUISystem->Hide(SEASON3B::INTERFACE_QUEST_PROGRESS);
@@ -439,8 +439,6 @@ bool CQuestMng::IsRequestRewardQS(DWORD dwQuestIndex)
         return false;
 }
 
-namespace
-{
 const wchar_t* GetQuestEventName(DWORD type)
 {
     switch (type)
@@ -463,7 +461,6 @@ const wchar_t* GetQuestEventName(DWORD type)
         return L"event";
     }
 }
-} // namespace
 
 bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, DWORD dwQuestIndex)
 {
@@ -728,8 +725,15 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
 
             const DWORD dwShown = MIN(dwCurrent, pRequestInfo->m_dwValue);
             const wchar_t* szEventName = GetQuestEventName(pRequestInfo->m_dwType);
+            if (HIWORD(dwQuestIndex) == UI::Quests::Board::ChainGroup ||
+                HIWORD(dwQuestIndex) == UI::Quests::Board::EventGroup)
+            {
+                const std::wstring goal = UI::Quests::Detail::EventProgressText(szEventName, pRequestInfo->m_wIndex,
+                                                                                dwCurrent, pRequestInfo->m_dwValue);
+                mu_swprintf(aDest[nLine].m_szText, L"%ls", goal.c_str());
+            }
             // Level 0 means that any level of the event counts.
-            if (pRequestInfo->m_wIndex == 0)
+            else if (pRequestInfo->m_wIndex == 0)
             {
                 mu_swprintf(aDest[nLine].m_szText, L"Win %ls: %lu/%lu", szEventName, dwShown, pRequestInfo->m_dwValue);
             }
@@ -797,6 +801,10 @@ bool CQuestMng::GetRequestRewardText(SRequestRewardText* aDest, int nDestCount, 
 
             case QUEST_REWARD_LEVELUP_POINTS:
                 ::mu_swprintf(aDest[nLine].m_szText, L"Stat points: %lu", pRewardInfo->m_dwValue);
+                break;
+
+            case QUEST_REWARD_HONOR_POINTS:
+                ::mu_swprintf(aDest[nLine].m_szText, L"Honour Points: %lu", pRewardInfo->m_dwValue);
                 break;
 
             case QUEST_REWARD_LEVELS:
@@ -917,7 +925,7 @@ void CQuestMng::AddCurQuestIndexList(DWORD dwQuestIndex)
     {
         if (wEP == HIWORD(*iter))
         {
-            if (wQS != 0x0000 && wQS != 0x00ff)
+            if (wQS != 0x0000 && !UI::Quests::Board::IsFinishedMarker(dwQuestIndex))
                 m_listCurQuestIndex.insert(iter, dwQuestIndex);
 
             m_listCurQuestIndex.erase(iter);
@@ -929,7 +937,7 @@ void CQuestMng::AddCurQuestIndexList(DWORD dwQuestIndex)
 
     if (bNotFound)
     {
-        if (wQS != 0x0000 && wQS != 0x00ff)
+        if (wQS != 0x0000 && !UI::Quests::Board::IsFinishedMarker(dwQuestIndex))
             m_listCurQuestIndex.push_back(dwQuestIndex);
     }
 

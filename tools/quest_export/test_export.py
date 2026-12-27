@@ -60,6 +60,16 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(len(keys), 7)
         self.assertEqual(keys[1:], [(100 << 16) | n for n in (0, 1, 2, 3, 4, 5)])
 
+    def test_the_story_chain_replaces_the_older_chapters(self):
+        with open(os.path.join(self.dir, "QuestProgress.bmd"), "ab") as f:
+            f.write(make_record(100, 1) + make_record(101, 1))
+        with open(self.texts, "w", encoding="utf-8") as f:
+            json.dump([dict(QUESTS[0], Group=102)], f)
+
+        ex.export_chapter(self.texts, self.dir)
+
+        self.assertEqual(self.records()[1:], [(102 << 16) | n for n in (0, 1, 2)])
+
     def test_is_idempotent(self):
         ex.export_chapter(self.texts, self.dir)
         first = {p: open(os.path.join(self.dir, p), "rb").read() for p in ("QuestProgress.bmd", "Eng/QuestWords_eng.bmd")}

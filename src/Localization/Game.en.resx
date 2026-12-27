@@ -13220,6 +13220,9 @@
   <data name="QuestBoardNothing" xml:space="preserve">
     <value>No quest awaits you.</value>
   </data>
+  <data name="QuestBoardStage" xml:space="preserve">
+    <value>Chapter %d</value>
+  </data>
   <data name="QuestBoardDone" xml:space="preserve">
     <value>Progress</value>
   </data>
@@ -13249,6 +13252,21 @@
   </data>
   <data name="QuestRewardExperience" xml:space="preserve">
     <value>Experience</value>
+  </data>
+  <data name="QuestRewardHonorPoints" xml:space="preserve">
+    <value>Honour Points</value>
+  </data>
+  <data name="QuestBoardTabChain" xml:space="preserve">
+    <value>Chain</value>
+  </data>
+  <data name="QuestBoardTabEvents" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="QuestItemLabel" xml:space="preserve">
+    <value>Quest item</value>
+  </data>
+  <data name="QuestItemCollected" xml:space="preserve">
+    <value>Collected %d / %d</value>
   </data>
   <data name="QuestRewardStatPoints" xml:space="preserve">
     <value>Stat points</value>

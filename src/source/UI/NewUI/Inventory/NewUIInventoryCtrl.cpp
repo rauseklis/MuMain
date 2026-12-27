@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "GameLogic/Quests/QuestMng.h"
 #include <algorithm>
 #include <cmath>
 #include "Core/Utilities/Log/MuLogger.h"
@@ -1631,7 +1632,16 @@ void SEASON3B::CNewUIInventoryCtrl::RenderNumberOfItem()
         const float width = pItemAttr->Width * INVENTORY_SQUARE_WIDTH;
         float height = pItemAttr->Height * INVENTORY_SQUARE_HEIGHT;
 
-        if (pItem->Type >= ITEM_POTION && pItem->Type <= ITEM_ANTIDOTE && pItem->Durability > 1)
+        if (GameLogic::Quests::Items::IsStoryItem(pItem->Type))
+        {
+            const std::wstring count =
+                GameLogic::Quests::Items::CountLabel(pItem->Durability, g_QuestMng.GetItemGoal(pItem->Type));
+            g_pRenderText->SetFont(g_hFont);
+            g_pRenderText->SetBgColor(0);
+            g_pRenderText->SetTextColor(255, 214, 90, 255);
+            g_pRenderText->RenderText(x, y + 1, count.c_str(), width, 0, RT3_SORT_RIGHT);
+        }
+        else if (pItem->Type >= ITEM_POTION && pItem->Type <= ITEM_ANTIDOTE && pItem->Durability > 1)
         {
             SEASON3B::RenderNumber(x + width - 6, y + 1, pItem->Durability);
         }
