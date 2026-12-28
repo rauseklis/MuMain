@@ -25,6 +25,7 @@ constexpr Spot AllSpots[] = {
     {1, 29, 96, L"Elite Skeleton x7"},
     {1, 42, 55, L"Thunder Lich x7"},
     {1, 87, 114, L"Skeleton Archer x7"},
+    {1, 112, 22, L"Hell Spider x6"},
     {1, 132, 115, L"Skeleton Archer x7"},
     {1, 163, 120, L"Hell Hound x7"},
     {1, 178, 120, L"Ghost x7"},
