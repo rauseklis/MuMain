@@ -655,6 +655,30 @@
       "classRequirements": {
         "fairyElf": 1
       }
+    },
+    {
+      "number": 30,
+      "name": {
+        "en": "Blessed Divine Crossbow of Archangel"
+      },
+      "tags": ["divineArchangelWeapon", "valuable"],
+      "width": 2,
+      "height": 3,
+      "slot": "mainHand",
+      "twoHanded": true,
+      "skill": 24,
+      "level": 120,
+      "durability": 220,
+      "damageMin": 250,
+      "damageMax": 255,
+      "attackSpeed": 45,
+      "requirements": {
+        "strength": 45,
+        "dexterity": 125
+      },
+      "classRequirements": {
+        "fairyElf": 1
+      }
     }
   ]
 }

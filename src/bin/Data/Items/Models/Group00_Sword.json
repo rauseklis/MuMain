@@ -479,8 +479,41 @@
       }
     },
     {
+      "number": 51,
+      "file": "Data/Item/absolute02_sword.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.8, 0.85],
+        "rotation": [180, 270, 15]
+      },
+      "ground": {
+        "rotation": [60, 0, -45],
+        "scale": 0.7
+      },
+      "glow": {
+        "color": "gold"
+      }
+    },
+    {
       "number": 56,
       "file": "Data/Item/Sword57.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.55, 0.6],
+        "offset": [-0.005, 0.015],
+        "rotation": [-90, 0, 0],
+        "scale": 0.0032
+      },
+      "ground": {
+        "rotation": [60, 0, -45]
+      },
+      "glow": {
+        "color": "gold"
+      }
+    },
+    {
+      "number": 61,
+      "file": "Data/Item/Sword61.bmd",
       "textureFolders": ["Item"],
       "inventory": {
         "anchor": [0.55, 0.6],

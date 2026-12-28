@@ -573,6 +573,31 @@
         "magicGladiator": 1,
         "darkLord": 1
       }
+    },
+    {
+      "number": 25,
+      "name": {
+        "en": "Blessed Divine Scepter of Archangel"
+      },
+      "tags": ["divineArchangelWeapon", "valuable"],
+      "width": 1,
+      "height": 4,
+      "slot": "mainHand",
+      "skill": 66,
+      "level": 165,
+      "durability": 100,
+      "damageMin": 225,
+      "damageMax": 250,
+      "attackSpeed": 45,
+      "magicPower": 155,
+      "attackType": 1,
+      "requirements": {
+        "strength": 85,
+        "dexterity": 18
+      },
+      "classRequirements": {
+        "darkLord": 1
+      }
     }
   ]
 }
