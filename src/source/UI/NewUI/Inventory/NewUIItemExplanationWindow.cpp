@@ -118,6 +118,7 @@ bool SEASON3B::CNewUIItemExplanationWindow::Render()
         iDataHeight = 40;
         break;
     case 1280:
+    default: // All other resolutions; a width of zero would be a division by zero below.
         iInfoWidth = 123;
         iLabelHeight = 22;
         iDataHeight = 32;
@@ -156,10 +157,10 @@ bool SEASON3B::CNewUIItemExplanationWindow::Render()
     {
         iType = 5;
 
-        if (WindowWidth == REFERENCE_WIDTH || WindowWidth == 1280)
-            TabSpace += int(5940 / iInfoWidth);
-        else if (WindowWidth == 800 || WindowWidth == 1024)
+        if (WindowWidth == 800 || WindowWidth == 1024)
             TabSpace += int(5200 / iInfoWidth);
+        else
+            TabSpace += int(5940 / iInfoWidth);
     }
     else
     {
