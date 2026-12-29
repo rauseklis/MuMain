@@ -93,6 +93,9 @@ void CMonkSystem::RegistItem()
     m_cItemEqualType.SetModelType(MODEL_DIVINE_CLAWS, MODEL_SWORD_56_LEFT, MODEL_SWORD_56_RIGHT);
     m_mapItemEqualType.insert(tm_ItemEqualType::value_type(m_cItemEqualType.GetModelType(), m_cItemEqualType));
 
+    m_cItemEqualType.SetModelType(MODEL_BLESSED_CLAWS, MODEL_SWORD_61_LEFT, MODEL_SWORD_61_RIGHT);
+    m_mapItemEqualType.insert(tm_ItemEqualType::value_type(m_cItemEqualType.GetModelType(), m_cItemEqualType));
+
     for (const auto& [modelType, equalType] : m_mapItemEqualType)
     {
         m_subItemModels.insert(equalType.GetSubLeftType());
@@ -122,6 +125,9 @@ void CMonkSystem::LoadModelItem()
     gLoadData.AccessModel(MODEL_SWORD_56_LEFT, L"Data\\Item\\", L"SwordL57");
     gLoadData.AccessModel(MODEL_SWORD_56_RIGHT, L"Data\\Item\\", L"SwordR57");
 
+    gLoadData.AccessModel(MODEL_SWORD_61_LEFT, L"Data\\Item\\", L"SwordL61");
+    gLoadData.AccessModel(MODEL_SWORD_61_RIGHT, L"Data\\Item\\", L"SwordR61");
+
     gLoadData.AccessModel(MODEL_ARMORINVEN_60, L"Data\\player\\", L"Armor_inventory60");
     gLoadData.AccessModel(MODEL_ARMORINVEN_61, L"Data\\player\\", L"ArmorMale61_inventory");
     gLoadData.AccessModel(MODEL_ARMORINVEN_62, L"Data\\player\\", L"ArmorMale62_inventory");
@@ -148,6 +154,9 @@ void CMonkSystem::LoadModelItemTexture()
     const std::wstring divineClawsFolders[] = {L"Item\\", L"Player\\"};
     gLoadData.OpenTexture(MODEL_SWORD_56_LEFT, divineClawsFolders);
     gLoadData.OpenTexture(MODEL_SWORD_56_RIGHT, divineClawsFolders);
+
+    gLoadData.OpenTexture(MODEL_SWORD_61_LEFT, divineClawsFolders);
+    gLoadData.OpenTexture(MODEL_SWORD_61_RIGHT, divineClawsFolders);
 
     gLoadData.OpenTexture(MODEL_ARMORINVEN_60, L"player\\");
     gLoadData.OpenTexture(MODEL_ARMORINVEN_61, L"player\\");

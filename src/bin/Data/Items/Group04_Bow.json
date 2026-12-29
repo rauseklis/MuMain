@@ -465,8 +465,8 @@
       "skill": 24,
       "level": 100,
       "durability": 200,
-      "damageMin": 224,
-      "damageMax": 246,
+      "damageMin": 180,
+      "damageMax": 203,
       "attackSpeed": 50,
       "requirements": {
         "strength": 40,
@@ -667,14 +667,14 @@
       "slot": "mainHand",
       "twoHanded": true,
       "skill": 24,
-      "level": 120,
-      "durability": 220,
-      "damageMin": 250,
-      "damageMax": 255,
-      "attackSpeed": 45,
+      "level": 100,
+      "durability": 200,
+      "damageMin": 204,
+      "damageMax": 224,
+      "attackSpeed": 30,
       "requirements": {
-        "strength": 45,
-        "dexterity": 125
+        "strength": 40,
+        "dexterity": 110
       },
       "classRequirements": {
         "fairyElf": 1
