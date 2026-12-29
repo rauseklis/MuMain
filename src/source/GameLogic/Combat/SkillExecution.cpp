@@ -47,7 +47,6 @@
 #include "UI/NewUI/Dialogs/NewUICommonMessageBox.h"
 #include "GameLogic/Skills/SummonSystem.h"
 #include "GameLogic/Skills/SkillManager.h"
-#include "GameLogic/Skills/WeaponRequirement.h"
 #include "World/MapInfra/w_MapHeaders.h"
 #include "GameLogic/Combat/DuelMgr.h"
 #include "GameLogic/Items/ChangeRingManager.h"
@@ -151,7 +150,7 @@ bool CanExecuteSkill(CHARACTER* c, ActionSkillType Skill, float Distance)
         }
     }
 
-    if (!gSkillManager.AreSkillAttributeRequirementsMet(Skill) || GameLogic::Skills::LacksWeaponFor(Skill))
+    if (!gSkillManager.AreSkillAttributeRequirementsMet(Skill))
     {
         return false;
     }

@@ -14,7 +14,6 @@
 #include "UI/Legacy/UIControls.h"
 #include "UI/NewUI/NewUISystem.h"
 #include "GameLogic/Skills/SkillManager.h"
-#include "GameLogic/Skills/WeaponRequirement.h"
 #include "GameLogic/Items/CSItemOption.h"
 #include "I18N/All.h"
 
@@ -651,11 +650,6 @@ bool CSItemOption::GetDefaultOptionText(const ITEM* ip, wchar_t* Text)
 
 bool CSItemOption::IsNonWeaponSkillOrIsSkillEquipped(ActionSkillType skill)
 {
-    if (GameLogic::Skills::LacksWeaponFor(skill))
-    {
-        return false;
-    }
-
     bool checkForWeaponSkill;
     auto baseSkill = gSkillManager.MasterSkillToBaseSkillIndex(skill);
     switch (baseSkill)
