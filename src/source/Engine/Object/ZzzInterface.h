@@ -92,6 +92,7 @@ void RenderTimes();
 void RenderPartyHP();
 
 void SendMove(CHARACTER* c, OBJECT* o);
+void NudgeHero(int offsetX, int offsetY);
 void SetCharacterPos(CHARACTER* c, BYTE posX, BYTE posY, vec3_t position);
 
 bool CheckAttack();

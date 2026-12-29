@@ -2200,6 +2200,14 @@ void ReceiveMovePosition(const BYTE* ReceiveBuffer)
     int Key = ((int)(Data->KeyH) << 8) + Data->KeyL;
     CHARACTER* c = &CharactersClient[FindCharacterIndex(Key)];
 
+    // Two more bytes (the offset plus one): a push which doesn't end the own walk.
+    constexpr int NudgeLength = sizeof(PRECEIVE_MOVE_POSITION) + 2;
+    if (c == Hero && ReceiveBuffer[1] >= NudgeLength)
+    {
+        NudgeHero(ReceiveBuffer[NudgeLength - 2] - 1, ReceiveBuffer[NudgeLength - 1] - 1);
+        return;
+    }
+
     OBJECT* o = &c->Object;
     if (o->Type == MODEL_BALL)
     {

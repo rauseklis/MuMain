@@ -1928,6 +1928,44 @@ void SendMove(CHARACTER* c, OBJECT* o)
     }
 }
 
+// A monster's lightning pushes the hero one tile aside. A running walk goes on from the new tile,
+// and the walk request tells the server where the hero is now.
+void NudgeHero(int offsetX, int offsetY)
+{
+    CHARACTER* c = Hero;
+    if (c->Dead > 0 || c->JumpTime > 0)
+    {
+        return;
+    }
+
+    const int x = c->PositionX + offsetX;
+    const int y = c->PositionY + offsetY;
+    if (TerrainWall[TERRAIN_INDEX_REPEAT(x, y)] >= TW_NOMOVE)
+    {
+        return;
+    }
+
+    const bool walking = c->Movement && c->Path.PathNum > 0;
+    const int fromX = walking ? x : c->PositionX;
+    const int fromY = walking ? y : c->PositionY;
+    const int toX = walking ? c->Path.PathX[c->Path.PathNum - 1] : x;
+    const int toY = walking ? c->Path.PathY[c->Path.PathNum - 1] : y;
+    if (!PathFinding2(fromX, fromY, toX, toY, &c->Path))
+    {
+        return;
+    }
+
+    if (walking)
+    {
+        c->PositionX = x;
+        c->PositionY = y;
+        c->Object.Position[0] = (static_cast<float>(x) + 0.5f) * TERRAIN_SCALE;
+        c->Object.Position[1] = (static_cast<float>(y) + 0.5f) * TERRAIN_SCALE;
+    }
+
+    SendMove(c, &c->Object);
+}
+
 int StandTime = 0;
 int HeroAngle = 0;
 
