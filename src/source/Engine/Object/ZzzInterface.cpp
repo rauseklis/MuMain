@@ -1325,7 +1325,7 @@ void Action(CHARACTER* c, OBJECT* o, bool Now)
         switch (iSkill)
         {
         case AT_SKILL_IMPALE:
-            if (Hero->Helper.Type != MODEL_HORN_OF_UNIRIA)
+            if (!GameLogic::Items::IsHornMountModel(Hero->Helper.Type))
             {
                 break;
             }
