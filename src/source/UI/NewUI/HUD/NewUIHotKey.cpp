@@ -216,6 +216,13 @@ bool SEASON3B::CNewUIHotKey::UpdateKeyEvent()
         PlayBuffer(SOUND_CLICK01);
         return false;
     }
+    else if (SEASON3B::IsPress('H'))
+    {
+        // The server answers with the running events and the time until the next ones.
+        SocketClient->ToGameServer()->SendPublicChatMessage(MU_C16(Hero->ID), MU_C16(L"/events"));
+        PlayBuffer(SOUND_CLICK01);
+        return false;
+    }
     else if (SEASON3B::IsPress('T'))
     {
         g_pNewUISystem->Toggle(SEASON3B::INTERFACE_MYQUEST);
