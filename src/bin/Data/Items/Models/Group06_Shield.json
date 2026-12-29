@@ -263,6 +263,149 @@
         "color": "rust",
         "meshes": [0]
       }
+    },
+    {
+      "number": 22,
+      "file": "Data/Item/Shield23.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 23,
+      "file": "Data/Item/Shield26.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 24,
+      "file": "Data/Item/Shield27.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 25,
+      "file": "Data/Item/AmbitionShield.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 26,
+      "file": "Data/Item/War2.0_Shield.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 27,
+      "file": "Data/Item/apocalypse_shieldNH.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 28,
+      "file": "Data/Item/growlance400shield.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 29,
+      "file": "Data/Item/lightning_shieldNH.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 30,
+      "file": "Data/Item/alacranshieldNH.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 31,
+      "file": "Data/Item/plumashieldNH.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 32,
+      "file": "Data/Item/rapideshieldNH.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 33,
+      "file": "Data/Item/visshieldNH.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
+    },
+    {
+      "number": 34,
+      "file": "Data/Item/Ghosthorse_item_shieldNH.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "rotation": [270, 270, 0]
+      },
+      "ground": {
+        "rotation": [0, 270, 225]
+      }
     }
   ]
 }

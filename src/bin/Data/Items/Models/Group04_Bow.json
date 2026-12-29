@@ -334,6 +334,21 @@
         "color": "periwinkle",
         "meshes": [0]
       }
+    },
+    {
+      "number": 30,
+      "file": "Data/Item/absolute_gunbow.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.7, 0.7],
+        "rotation": [90, 180, 20]
+      },
+      "ground": {
+        "rotation": [90, 0, -45]
+      },
+      "glow": {
+        "color": "sand"
+      }
     }
   ]
 }

@@ -460,7 +460,8 @@ ActionSkillType GetSkillByBook(int Type)
 
 bool IsCepterItem(int iType)
 {
-    if ((iType >= ITEM_BATTLE_SCEPTER && iType <= ITEM_SHINING_SCEPTER) || iType == ITEM_ABSOLUTE_SCEPTER || iType == ITEM_STRYKER_SCEPTER)
+    if ((iType >= ITEM_BATTLE_SCEPTER && iType <= ITEM_SHINING_SCEPTER) || iType == ITEM_ABSOLUTE_SCEPTER ||
+        iType == ITEM_STRYKER_SCEPTER || iType == ITEM_MACE + 25) // 25: Blessed Divine Scepter
     {
         return true;
     }

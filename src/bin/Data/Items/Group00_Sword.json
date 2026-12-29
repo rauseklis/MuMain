@@ -523,8 +523,8 @@
       "skill": 22,
       "level": 86,
       "durability": 168,
-      "damageMin": 220,
-      "damageMax": 230,
+      "damageMin": 137,
+      "damageMax": 150,
       "attackSpeed": 50,
       "requirements": {
         "strength": 140,
@@ -945,6 +945,30 @@
       }
     },
     {
+      "number": 51,
+      "name": {
+        "en": "Blessed Divine Sword of Archangel"
+      },
+      "tags": ["divineArchangelWeapon", "valuable"],
+      "width": 1,
+      "height": 4,
+      "slot": "mainHand",
+      "skill": 22,
+      "level": 86,
+      "durability": 168,
+      "damageMin": 148,
+      "damageMax": 162,
+      "attackSpeed": 30,
+      "requirements": {
+        "strength": 140,
+        "dexterity": 50
+      },
+      "classRequirements": {
+        "darkKnight": 1,
+        "magicGladiator": 1
+      }
+    },
+    {
       "number": 56,
       "name": {
         "en": "Divine Claws of the Archangel",
@@ -958,9 +982,32 @@
       "skill": 270,
       "level": 138,
       "durability": 100,
-      "damageMin": 130,
-      "damageMax": 138,
+      "damageMin": 111,
+      "damageMax": 117,
       "attackSpeed": 40,
+      "requirements": {
+        "strength": 224,
+        "dexterity": 89
+      },
+      "classRequirements": {
+        "rageFighter": 1
+      }
+    },
+    {
+      "number": 61,
+      "name": {
+        "en": "Blessed Archangel's Absolute Claws"
+      },
+      "tags": ["divineArchangelWeapon", "valuable"],
+      "width": 1,
+      "height": 2,
+      "slot": "mainHand",
+      "skill": 270,
+      "level": 138,
+      "durability": 100,
+      "damageMin": 120,
+      "damageMax": 126,
+      "attackSpeed": 30,
       "requirements": {
         "strength": 224,
         "dexterity": 89

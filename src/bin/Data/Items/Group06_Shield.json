@@ -548,23 +548,125 @@
       }
     },
     {
+      "number": 22,
+      "name": {
+        "en": "Shield 23"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 23,
+      "name": {
+        "en": "Shield 26"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 24,
+      "name": {
+        "en": "Shield 27"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 25,
+      "name": {
+        "en": "Ambition Shield"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 26,
+      "name": {
+        "en": "War 2.0 Shield"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
       "number": 27,
       "name": {
-        "en": "Legendary Shield-J",
-        "es": "Escudo Serpiente-J",
-        "pt": "Escudo lendário-J"
+        "en": "Apocalypse Shield"
       },
       "width": 2,
       "height": 3,
       "slot": "offHand",
-      "level": 48,
-      "durability": 50,
-      "blockRate": 48,
-      "defense": 9,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
       "attackType": 4,
       "requirements": {
-        "strength": 90,
-        "dexterity": 25
+        "strength": 110
       },
       "classRequirements": {
         "darkWizard": 1,
@@ -575,27 +677,151 @@
     {
       "number": 28,
       "name": {
-        "en": "Serpent Shield-J",
-        "es": "Escudo Legendario-J",
-        "pt": "Escudo da serpente-J"
+        "en": "Growlance Shield"
       },
       "width": 2,
       "height": 2,
       "slot": "offHand",
       "skill": 18,
-      "level": 45,
-      "durability": 48,
-      "blockRate": 45,
-      "defense": 14,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
       "attackType": 4,
       "requirements": {
-        "strength": 130
+        "strength": 110
       },
       "classRequirements": {
         "darkKnight": 1,
         "fairyElf": 1,
         "magicGladiator": 1,
         "darkLord": 1
+      }
+    },
+    {
+      "number": 29,
+      "name": {
+        "en": "Lightning Shield"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 30,
+      "name": {
+        "en": "Alacran Shield"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 31,
+      "name": {
+        "en": "Pluma Shield"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 32,
+      "name": {
+        "en": "Rapide Shield"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 33,
+      "name": {
+        "en": "Vis Shield"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
+      }
+    },
+    {
+      "number": 34,
+      "name": {
+        "en": "Ghost Horse Shield"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "offHand",
+      "skill": 18,
+      "level": 15,
+      "durability": 34,
+      "blockRate": 15,
+      "defense": 5,
+      "attackType": 4,
+      "requirements": {
+        "strength": 110
+      },
+      "classRequirements": {
+        "darkKnight": 1
       }
     }
   ]

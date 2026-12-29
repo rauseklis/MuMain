@@ -292,6 +292,21 @@
       "ground": {
         "rotation": [0, 270, -45]
       }
+    },
+    {
+      "number": 25,
+      "file": "Data/Item/absolute_septer.bmd",
+      "textureFolders": ["Item"],
+      "inventory": {
+        "anchor": [0.6, 0.5],
+        "rotation": [180, 270, 15]
+      },
+      "ground": {
+        "rotation": [0, 270, -45]
+      },
+      "glow": {
+        "color": "gold"
+      }
     }
   ]
 }
