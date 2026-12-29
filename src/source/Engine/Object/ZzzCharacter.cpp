@@ -8,6 +8,7 @@
 #include "stdafx.h"
 #include "Render/Effects/WeaponTrailTiming.h"
 #include "Render/Effects/SkillEffectTiming.h"
+#include "GameLogic/Automation/Attack.h"
 #include "GameLogic/NPCs/MonsterDash.h"
 #include "GameLogic/NPCs/ResetMaster.h"
 #include "Render/Items/RoyalMaceFlames.h"
@@ -1413,7 +1414,13 @@ void SetPlayerShock(CHARACTER* c, int Hit)
     {
         if (c->Object.Type == MODEL_PLAYER)
         {
-            if (c->Helper.Type == MODEL_HORN_OF_FENRIR)
+            // The flinch must not cut off the own attack or cast: MU Helper and held buttons would start the next one
+            // right away, faster than the attack speed allows.
+            if (c == Hero && GameLogic::Automation::IsSwingInProgress())
+            {
+                // Keep the running animation.
+            }
+            else if (c->Helper.Type == MODEL_HORN_OF_FENRIR)
             {
                 SetAction_Fenrir_Damage(c, &c->Object);
                 if (rand_fps_check(3))
