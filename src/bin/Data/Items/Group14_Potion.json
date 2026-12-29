@@ -2237,9 +2237,7 @@
     {
       "number": 200,
       "name": {
-        "en": "Ice Shard",
-        "es": "Ice Shard",
-        "pt": "Ice Shard"
+        "en": "Ice Shard"
       },
       "width": 1,
       "height": 1,
@@ -2251,9 +2249,7 @@
     {
       "number": 201,
       "name": {
-        "en": "Assassin's Dagger",
-        "es": "Assassin's Dagger",
-        "pt": "Assassin's Dagger"
+        "en": "Assassin's Dagger"
       },
       "width": 1,
       "height": 1,
@@ -2265,9 +2261,7 @@
     {
       "number": 202,
       "name": {
-        "en": "Yeti Claw",
-        "es": "Yeti Claw",
-        "pt": "Yeti Claw"
+        "en": "Yeti Claw"
       },
       "width": 1,
       "height": 1,
@@ -2279,9 +2273,7 @@
     {
       "number": 203,
       "name": {
-        "en": "Cyclops Eye",
-        "es": "Cyclops Eye",
-        "pt": "Cyclops Eye"
+        "en": "Cyclops Eye"
       },
       "width": 1,
       "height": 1,
@@ -2293,9 +2285,7 @@
     {
       "number": 204,
       "name": {
-        "en": "Hound Fang",
-        "es": "Hound Fang",
-        "pt": "Hound Fang"
+        "en": "Hound Fang"
       },
       "width": 1,
       "height": 1,
@@ -2307,9 +2297,7 @@
     {
       "number": 205,
       "name": {
-        "en": "Skeleton Bone",
-        "es": "Skeleton Bone",
-        "pt": "Skeleton Bone"
+        "en": "Skeleton Bone"
       },
       "width": 1,
       "height": 1,
@@ -2321,9 +2309,7 @@
     {
       "number": 206,
       "name": {
-        "en": "Bull Horn",
-        "es": "Bull Horn",
-        "pt": "Bull Horn"
+        "en": "Bull Horn"
       },
       "width": 1,
       "height": 1,
@@ -2335,9 +2321,7 @@
     {
       "number": 207,
       "name": {
-        "en": "Dark Crest",
-        "es": "Dark Crest",
-        "pt": "Dark Crest"
+        "en": "Dark Crest"
       },
       "width": 1,
       "height": 1,
@@ -2349,9 +2333,7 @@
     {
       "number": 208,
       "name": {
-        "en": "Vepar Pearl",
-        "es": "Vepar Pearl",
-        "pt": "Vepar Pearl"
+        "en": "Vepar Pearl"
       },
       "width": 1,
       "height": 1,
@@ -2363,9 +2345,7 @@
     {
       "number": 209,
       "name": {
-        "en": "Valkyrie Feather",
-        "es": "Valkyrie Feather",
-        "pt": "Valkyrie Feather"
+        "en": "Valkyrie Feather"
       },
       "width": 1,
       "height": 1,
@@ -2377,9 +2357,7 @@
     {
       "number": 210,
       "name": {
-        "en": "Silver Scale Plate",
-        "es": "Silver Scale Plate",
-        "pt": "Silver Scale Plate"
+        "en": "Silver Scale Plate"
       },
       "width": 1,
       "height": 1,
@@ -2391,9 +2369,7 @@
     {
       "number": 211,
       "name": {
-        "en": "Lizard Tail",
-        "es": "Lizard Tail",
-        "pt": "Lizard Tail"
+        "en": "Lizard Tail"
       },
       "width": 1,
       "height": 1,
@@ -2405,9 +2381,7 @@
     {
       "number": 212,
       "name": {
-        "en": "Cursed Rune",
-        "es": "Cursed Rune",
-        "pt": "Cursed Rune"
+        "en": "Cursed Rune"
       },
       "width": 1,
       "height": 1,
@@ -2419,9 +2393,7 @@
     {
       "number": 213,
       "name": {
-        "en": "Cow Hide",
-        "es": "Cow Hide",
-        "pt": "Cow Hide"
+        "en": "Cow Hide"
       },
       "width": 1,
       "height": 1,
@@ -2433,9 +2405,7 @@
     {
       "number": 214,
       "name": {
-        "en": "Devil Horns",
-        "es": "Devil Horns",
-        "pt": "Devil Horns"
+        "en": "Devil Horns"
       },
       "width": 1,
       "height": 1,
@@ -2447,9 +2417,7 @@
     {
       "number": 215,
       "name": {
-        "en": "Death Knight Helm",
-        "es": "Death Knight Helm",
-        "pt": "Death Knight Helm"
+        "en": "Death Knight Helm"
       },
       "width": 1,
       "height": 1,
@@ -2461,9 +2429,7 @@
     {
       "number": 216,
       "name": {
-        "en": "Mutant Claw",
-        "es": "Mutant Claw",
-        "pt": "Mutant Claw"
+        "en": "Mutant Claw"
       },
       "width": 1,
       "height": 1,
@@ -2475,9 +2441,7 @@
     {
       "number": 217,
       "name": {
-        "en": "Bloody Wolf Pelt",
-        "es": "Bloody Wolf Pelt",
-        "pt": "Bloody Wolf Pelt"
+        "en": "Bloody Wolf Pelt"
       },
       "width": 1,
       "height": 1,
@@ -2489,9 +2453,7 @@
     {
       "number": 218,
       "name": {
-        "en": "Iron Wheel Cog",
-        "es": "Iron Wheel Cog",
-        "pt": "Iron Wheel Cog"
+        "en": "Iron Wheel Cog"
       },
       "width": 1,
       "height": 1,
@@ -2503,9 +2465,7 @@
     {
       "number": 219,
       "name": {
-        "en": "Tantallos Tusks",
-        "es": "Tantallos Tusks",
-        "pt": "Tantallos Tusks"
+        "en": "Tantallos Tusks"
       },
       "width": 1,
       "height": 1,
@@ -2517,9 +2477,7 @@
     {
       "number": 220,
       "name": {
-        "en": "Beam Lens",
-        "es": "Beam Lens",
-        "pt": "Beam Lens"
+        "en": "Beam Lens"
       },
       "width": 1,
       "height": 1,
@@ -2531,9 +2489,7 @@
     {
       "number": 221,
       "name": {
-        "en": "Alquamos Feather",
-        "es": "Alquamos Feather",
-        "pt": "Alquamos Feather"
+        "en": "Alquamos Feather"
       },
       "width": 1,
       "height": 1,
@@ -2545,9 +2501,7 @@
     {
       "number": 222,
       "name": {
-        "en": "Aegis Shield Shard",
-        "es": "Aegis Shield Shard",
-        "pt": "Aegis Shield Shard"
+        "en": "Aegis Shield Shard"
       },
       "width": 1,
       "height": 1,
@@ -2559,9 +2513,7 @@
     {
       "number": 223,
       "name": {
-        "en": "Rogue Centurion Blade",
-        "es": "Rogue Centurion Blade",
-        "pt": "Rogue Centurion Blade"
+        "en": "Rogue Centurion Blade"
       },
       "width": 1,
       "height": 1,
@@ -2573,9 +2525,7 @@
     {
       "number": 224,
       "name": {
-        "en": "Zaikan Mask",
-        "es": "Zaikan Mask",
-        "pt": "Zaikan Mask"
+        "en": "Zaikan Mask"
       },
       "width": 1,
       "height": 1,
@@ -2587,9 +2537,7 @@
     {
       "number": 225,
       "name": {
-        "en": "Death Beam Core",
-        "es": "Death Beam Core",
-        "pt": "Death Beam Core"
+        "en": "Death Beam Core"
       },
       "width": 1,
       "height": 1,
@@ -2601,9 +2549,7 @@
     {
       "number": 226,
       "name": {
-        "en": "Mega Crust Shell",
-        "es": "Mega Crust Shell",
-        "pt": "Mega Crust Shell"
+        "en": "Mega Crust Shell"
       },
       "width": 1,
       "height": 1,
@@ -2615,9 +2561,7 @@
     {
       "number": 227,
       "name": {
-        "en": "Rainer Crown",
-        "es": "Rainer Crown",
-        "pt": "Rainer Crown"
+        "en": "Rainer Crown"
       },
       "width": 1,
       "height": 1,
@@ -2629,9 +2573,7 @@
     {
       "number": 228,
       "name": {
-        "en": "Blood Soldier Gauntlet",
-        "es": "Blood Soldier Gauntlet",
-        "pt": "Blood Soldier Gauntlet"
+        "en": "Blood Soldier Gauntlet"
       },
       "width": 1,
       "height": 1,
@@ -2643,9 +2585,7 @@
     {
       "number": 229,
       "name": {
-        "en": "Death Angel Wing",
-        "es": "Death Angel Wing",
-        "pt": "Death Angel Wing"
+        "en": "Death Angel Wing"
       },
       "width": 1,
       "height": 1,
@@ -2657,9 +2597,7 @@
     {
       "number": 230,
       "name": {
-        "en": "Necron Skull",
-        "es": "Necron Skull",
-        "pt": "Necron Skull"
+        "en": "Necron Skull"
       },
       "width": 1,
       "height": 1,
@@ -2671,9 +2609,7 @@
     {
       "number": 231,
       "name": {
-        "en": "Alpha Crust Pincer",
-        "es": "Alpha Crust Pincer",
-        "pt": "Alpha Crust Pincer"
+        "en": "Alpha Crust Pincer"
       },
       "width": 1,
       "height": 1,
@@ -2685,9 +2621,7 @@
     {
       "number": 232,
       "name": {
-        "en": "Drakan Scale",
-        "es": "Drakan Scale",
-        "pt": "Drakan Scale"
+        "en": "Drakan Scale"
       },
       "width": 1,
       "height": 1,
@@ -2699,9 +2633,7 @@
     {
       "number": 233,
       "name": {
-        "en": "Phantom Visor",
-        "es": "Phantom Visor",
-        "pt": "Phantom Visor"
+        "en": "Phantom Visor"
       },
       "width": 1,
       "height": 1,
@@ -2713,9 +2645,7 @@
     {
       "number": 234,
       "name": {
-        "en": "Centurion Medal",
-        "es": "Centurion Medal",
-        "pt": "Centurion Medal"
+        "en": "Centurion Medal"
       },
       "width": 1,
       "height": 1,
@@ -2727,9 +2657,7 @@
     {
       "number": 235,
       "name": {
-        "en": "Schriker Heart",
-        "es": "Schriker Heart",
-        "pt": "Schriker Heart"
+        "en": "Schriker Heart"
       },
       "width": 1,
       "height": 1,
@@ -2741,9 +2669,7 @@
     {
       "number": 236,
       "name": {
-        "en": "Great Drakan Wing",
-        "es": "Great Drakan Wing",
-        "pt": "Great Drakan Wing"
+        "en": "Great Drakan Wing"
       },
       "width": 1,
       "height": 1,
@@ -2755,9 +2681,7 @@
     {
       "number": 237,
       "name": {
-        "en": "Death Tree Root",
-        "es": "Death Tree Root",
-        "pt": "Death Tree Root"
+        "en": "Death Tree Root"
       },
       "width": 1,
       "height": 1,
@@ -2769,9 +2693,7 @@
     {
       "number": 238,
       "name": {
-        "en": "Forest Orc Tooth",
-        "es": "Forest Orc Tooth",
-        "pt": "Forest Orc Tooth"
+        "en": "Forest Orc Tooth"
       },
       "width": 1,
       "height": 1,
@@ -2783,9 +2705,7 @@
     {
       "number": 239,
       "name": {
-        "en": "Death Rider Lance Tip",
-        "es": "Death Rider Lance Tip",
-        "pt": "Death Rider Lance Tip"
+        "en": "Death Rider Lance Tip"
       },
       "width": 1,
       "height": 1,
@@ -2797,9 +2717,7 @@
     {
       "number": 240,
       "name": {
-        "en": "Blue Golem Stone",
-        "es": "Blue Golem Stone",
-        "pt": "Blue Golem Stone"
+        "en": "Blue Golem Stone"
       },
       "width": 1,
       "height": 1,
@@ -2811,9 +2729,7 @@
     {
       "number": 241,
       "name": {
-        "en": "Witch Queen Staff Gem",
-        "es": "Witch Queen Staff Gem",
-        "pt": "Witch Queen Staff Gem"
+        "en": "Witch Queen Staff Gem"
       },
       "width": 1,
       "height": 1,
@@ -2825,9 +2741,7 @@
     {
       "number": 242,
       "name": {
-        "en": "Hell Maine Horns",
-        "es": "Hell Maine Horns",
-        "pt": "Hell Maine Horns"
+        "en": "Hell Maine Horns"
       },
       "width": 1,
       "height": 1,
@@ -2839,9 +2753,7 @@
     {
       "number": 243,
       "name": {
-        "en": "Phoenix Plume",
-        "es": "Phoenix Plume",
-        "pt": "Phoenix Plume"
+        "en": "Phoenix Plume"
       },
       "width": 1,
       "height": 1,
@@ -2853,9 +2765,7 @@
     {
       "number": 244,
       "name": {
-        "en": "Death Tree Leaf",
-        "es": "Death Tree Leaf",
-        "pt": "Death Tree Leaf"
+        "en": "Death Tree Leaf"
       },
       "width": 1,
       "height": 1,
@@ -2867,9 +2777,7 @@
     {
       "number": 245,
       "name": {
-        "en": "Orc Axe Head",
-        "es": "Orc Axe Head",
-        "pt": "Orc Axe Head"
+        "en": "Orc Axe Head"
       },
       "width": 1,
       "height": 1,
@@ -2881,9 +2789,7 @@
     {
       "number": 246,
       "name": {
-        "en": "Golem Core",
-        "es": "Golem Core",
-        "pt": "Golem Core"
+        "en": "Golem Core"
       },
       "width": 1,
       "height": 1,
@@ -2895,9 +2801,7 @@
     {
       "number": 247,
       "name": {
-        "en": "Kundun Sigil",
-        "es": "Kundun Sigil",
-        "pt": "Kundun Sigil"
+        "en": "Kundun Sigil"
       },
       "width": 1,
       "height": 1,
@@ -2909,9 +2813,7 @@
     {
       "number": 248,
       "name": {
-        "en": "Bloody Orc Fang",
-        "es": "Bloody Orc Fang",
-        "pt": "Bloody Orc Fang"
+        "en": "Bloody Orc Fang"
       },
       "width": 1,
       "height": 1,
@@ -2923,9 +2825,7 @@
     {
       "number": 249,
       "name": {
-        "en": "Bloody Rider Spur",
-        "es": "Bloody Rider Spur",
-        "pt": "Bloody Rider Spur"
+        "en": "Bloody Rider Spur"
       },
       "width": 1,
       "height": 1,
@@ -2937,9 +2837,7 @@
     {
       "number": 250,
       "name": {
-        "en": "Bloody Golem Heart",
-        "es": "Bloody Golem Heart",
-        "pt": "Bloody Golem Heart"
+        "en": "Bloody Golem Heart"
       },
       "width": 1,
       "height": 1,
@@ -2951,9 +2849,7 @@
     {
       "number": 251,
       "name": {
-        "en": "Witch Queen Vial",
-        "es": "Witch Queen Vial",
-        "pt": "Witch Queen Vial"
+        "en": "Witch Queen Vial"
       },
       "width": 1,
       "height": 1,
@@ -2965,9 +2861,7 @@
     {
       "number": 252,
       "name": {
-        "en": "Drakan Claw",
-        "es": "Drakan Claw",
-        "pt": "Drakan Claw"
+        "en": "Drakan Claw"
       },
       "width": 1,
       "height": 1,
@@ -2979,9 +2873,7 @@
     {
       "number": 253,
       "name": {
-        "en": "Rainer Sting",
-        "es": "Rainer Sting",
-        "pt": "Rainer Sting"
+        "en": "Rainer Sting"
       },
       "width": 1,
       "height": 1,
@@ -2993,9 +2885,7 @@
     {
       "number": 254,
       "name": {
-        "en": "Mega Crust Egg",
-        "es": "Mega Crust Egg",
-        "pt": "Mega Crust Egg"
+        "en": "Mega Crust Egg"
       },
       "width": 1,
       "height": 1,
@@ -3007,9 +2897,7 @@
     {
       "number": 255,
       "name": {
-        "en": "Phantom Blade",
-        "es": "Phantom Blade",
-        "pt": "Phantom Blade"
+        "en": "Phantom Blade"
       },
       "width": 1,
       "height": 1,
@@ -3021,9 +2909,7 @@
     {
       "number": 256,
       "name": {
-        "en": "Splinter Wolf Fang",
-        "es": "Splinter Wolf Fang",
-        "pt": "Splinter Wolf Fang"
+        "en": "Splinter Wolf Fang"
       },
       "width": 1,
       "height": 1,
@@ -3035,9 +2921,7 @@
     {
       "number": 257,
       "name": {
-        "en": "Iron Rider Bolt",
-        "es": "Iron Rider Bolt",
-        "pt": "Iron Rider Bolt"
+        "en": "Iron Rider Bolt"
       },
       "width": 1,
       "height": 1,
@@ -3049,9 +2933,7 @@
     {
       "number": 258,
       "name": {
-        "en": "Satyros Hoof",
-        "es": "Satyros Hoof",
-        "pt": "Satyros Hoof"
+        "en": "Satyros Hoof"
       },
       "width": 1,
       "height": 1,
@@ -3063,9 +2945,7 @@
     {
       "number": 259,
       "name": {
-        "en": "Blade Hunter Claw",
-        "es": "Blade Hunter Claw",
-        "pt": "Blade Hunter Claw"
+        "en": "Blade Hunter Claw"
       },
       "width": 1,
       "height": 1,
@@ -3077,9 +2957,7 @@
     {
       "number": 260,
       "name": {
-        "en": "Kentauros Bow Charm",
-        "es": "Kentauros Bow Charm",
-        "pt": "Kentauros Bow Charm"
+        "en": "Kentauros Bow Charm"
       },
       "width": 1,
       "height": 1,
@@ -3091,9 +2969,7 @@
     {
       "number": 261,
       "name": {
-        "en": "Gigantis Knuckle",
-        "es": "Gigantis Knuckle",
-        "pt": "Gigantis Knuckle"
+        "en": "Gigantis Knuckle"
       },
       "width": 1,
       "height": 1,
@@ -3105,9 +2981,7 @@
     {
       "number": 262,
       "name": {
-        "en": "Berserker Cleaver",
-        "es": "Berserker Cleaver",
-        "pt": "Berserker Cleaver"
+        "en": "Berserker Cleaver"
       },
       "width": 1,
       "height": 1,
@@ -3119,9 +2993,7 @@
     {
       "number": 263,
       "name": {
-        "en": "Genocider Gear",
-        "es": "Genocider Gear",
-        "pt": "Genocider Gear"
+        "en": "Genocider Gear"
       },
       "width": 1,
       "height": 1,
@@ -3133,9 +3005,7 @@
     {
       "number": 264,
       "name": {
-        "en": "Persona Mask",
-        "es": "Persona Mask",
-        "pt": "Persona Mask"
+        "en": "Persona Mask"
       },
       "width": 1,
       "height": 1,
@@ -3147,9 +3017,7 @@
     {
       "number": 265,
       "name": {
-        "en": "Twin Tale Stinger",
-        "es": "Twin Tale Stinger",
-        "pt": "Twin Tale Stinger"
+        "en": "Twin Tale Stinger"
       },
       "width": 1,
       "height": 1,
@@ -3161,9 +3029,7 @@
     {
       "number": 266,
       "name": {
-        "en": "Dreadfear Scale",
-        "es": "Dreadfear Scale",
-        "pt": "Dreadfear Scale"
+        "en": "Dreadfear Scale"
       },
       "width": 1,
       "height": 1,
@@ -3175,9 +3041,7 @@
     {
       "number": 267,
       "name": {
-        "en": "Splinter Wolf Mane",
-        "es": "Splinter Wolf Mane",
-        "pt": "Splinter Wolf Mane"
+        "en": "Splinter Wolf Mane"
       },
       "width": 1,
       "height": 1,
@@ -3189,9 +3053,7 @@
     {
       "number": 268,
       "name": {
-        "en": "Satyros Horns",
-        "es": "Satyros Horns",
-        "pt": "Satyros Horns"
+        "en": "Satyros Horns"
       },
       "width": 1,
       "height": 1,
@@ -3203,9 +3065,7 @@
     {
       "number": 269,
       "name": {
-        "en": "Kentauros Tail",
-        "es": "Kentauros Tail",
-        "pt": "Kentauros Tail"
+        "en": "Kentauros Tail"
       },
       "width": 1,
       "height": 1,
@@ -3217,9 +3077,7 @@
     {
       "number": 270,
       "name": {
-        "en": "Gigantis Horn",
-        "es": "Gigantis Horn",
-        "pt": "Gigantis Horn"
+        "en": "Gigantis Horn"
       },
       "width": 1,
       "height": 1,
@@ -3231,9 +3089,7 @@
     {
       "number": 271,
       "name": {
-        "en": "Persona Ring",
-        "es": "Persona Ring",
-        "pt": "Persona Ring"
+        "en": "Persona Ring"
       },
       "width": 1,
       "height": 1,
@@ -3245,9 +3101,7 @@
     {
       "number": 272,
       "name": {
-        "en": "Venom Sac",
-        "es": "Venom Sac",
-        "pt": "Venom Sac"
+        "en": "Venom Sac"
       },
       "width": 1,
       "height": 1,
@@ -3259,9 +3113,7 @@
     {
       "number": 273,
       "name": {
-        "en": "Scorpion Stinger",
-        "es": "Scorpion Stinger",
-        "pt": "Scorpion Stinger"
+        "en": "Scorpion Stinger"
       },
       "width": 1,
       "height": 1,
@@ -3273,9 +3125,7 @@
     {
       "number": 274,
       "name": {
-        "en": "Orcus Plate",
-        "es": "Orcus Plate",
-        "pt": "Orcus Plate"
+        "en": "Orcus Plate"
       },
       "width": 1,
       "height": 1,
@@ -3287,9 +3137,7 @@
     {
       "number": 275,
       "name": {
-        "en": "Crypta Orb",
-        "es": "Crypta Orb",
-        "pt": "Crypta Orb"
+        "en": "Crypta Orb"
       },
       "width": 1,
       "height": 1,
@@ -3301,9 +3149,7 @@
     {
       "number": 276,
       "name": {
-        "en": "Crypos Pincer",
-        "es": "Crypos Pincer",
-        "pt": "Crypos Pincer"
+        "en": "Crypos Pincer"
       },
       "width": 1,
       "height": 1,
@@ -3315,9 +3161,7 @@
     {
       "number": 277,
       "name": {
-        "en": "Gollock Gear",
-        "es": "Gollock Gear",
-        "pt": "Gollock Gear"
+        "en": "Gollock Gear"
       },
       "width": 1,
       "height": 1,
@@ -3329,9 +3173,7 @@
     {
       "number": 278,
       "name": {
-        "en": "Condra Stone",
-        "es": "Condra Stone",
-        "pt": "Condra Stone"
+        "en": "Condra Stone"
       },
       "width": 1,
       "height": 1,
@@ -3343,9 +3185,7 @@
     {
       "number": 279,
       "name": {
-        "en": "Narcondra Crown",
-        "es": "Narcondra Crown",
-        "pt": "Narcondra Crown"
+        "en": "Narcondra Crown"
       },
       "width": 1,
       "height": 1,
@@ -3357,9 +3197,7 @@
     {
       "number": 280,
       "name": {
-        "en": "Sapi-Unus Leaf",
-        "es": "Sapi-Unus Leaf",
-        "pt": "Sapi-Unus Leaf"
+        "en": "Sapi-Unus Leaf"
       },
       "width": 1,
       "height": 1,
@@ -3371,9 +3209,7 @@
     {
       "number": 281,
       "name": {
-        "en": "Sapi-Duo Root",
-        "es": "Sapi-Duo Root",
-        "pt": "Sapi-Duo Root"
+        "en": "Sapi-Duo Root"
       },
       "width": 1,
       "height": 1,
@@ -3385,9 +3221,7 @@
     {
       "number": 282,
       "name": {
-        "en": "Thunder Napin Seed",
-        "es": "Thunder Napin Seed",
-        "pt": "Thunder Napin Seed"
+        "en": "Thunder Napin Seed"
       },
       "width": 1,
       "height": 1,
@@ -3399,9 +3233,7 @@
     {
       "number": 283,
       "name": {
-        "en": "Shadow Pawn Ring",
-        "es": "Shadow Pawn Ring",
-        "pt": "Shadow Pawn Ring"
+        "en": "Shadow Pawn Ring"
       },
       "width": 1,
       "height": 1,
@@ -3413,9 +3245,7 @@
     {
       "number": 284,
       "name": {
-        "en": "Shadow Knight Blade",
-        "es": "Shadow Knight Blade",
-        "pt": "Shadow Knight Blade"
+        "en": "Shadow Knight Blade"
       },
       "width": 1,
       "height": 1,
@@ -3427,9 +3257,7 @@
     {
       "number": 285,
       "name": {
-        "en": "Sapi-Tres Bloom",
-        "es": "Sapi-Tres Bloom",
-        "pt": "Sapi-Tres Bloom"
+        "en": "Sapi-Tres Bloom"
       },
       "width": 1,
       "height": 1,
@@ -3441,9 +3269,7 @@
     {
       "number": 286,
       "name": {
-        "en": "Shadow Look Eye",
-        "es": "Shadow Look Eye",
-        "pt": "Shadow Look Eye"
+        "en": "Shadow Look Eye"
       },
       "width": 1,
       "height": 1,
@@ -3455,9 +3281,7 @@
     {
       "number": 287,
       "name": {
-        "en": "Ghost Napin Lantern",
-        "es": "Ghost Napin Lantern",
-        "pt": "Ghost Napin Lantern"
+        "en": "Ghost Napin Lantern"
       },
       "width": 1,
       "height": 1,
@@ -3469,9 +3293,7 @@
     {
       "number": 288,
       "name": {
-        "en": "Blaze Napin Ember",
-        "es": "Blaze Napin Ember",
-        "pt": "Blaze Napin Ember"
+        "en": "Blaze Napin Ember"
       },
       "width": 1,
       "height": 1,
@@ -3483,9 +3305,7 @@
     {
       "number": 289,
       "name": {
-        "en": "Sapi-Unus Thorn",
-        "es": "Sapi-Unus Thorn",
-        "pt": "Sapi-Unus Thorn"
+        "en": "Sapi-Unus Thorn"
       },
       "width": 1,
       "height": 1,
@@ -3497,9 +3317,7 @@
     {
       "number": 290,
       "name": {
-        "en": "Sapi-Duo Seed",
-        "es": "Sapi-Duo Seed",
-        "pt": "Sapi-Duo Seed"
+        "en": "Sapi-Duo Seed"
       },
       "width": 1,
       "height": 1,
@@ -3511,9 +3329,7 @@
     {
       "number": 291,
       "name": {
-        "en": "Thunder Napin Bark",
-        "es": "Thunder Napin Bark",
-        "pt": "Thunder Napin Bark"
+        "en": "Thunder Napin Bark"
       },
       "width": 1,
       "height": 1,
@@ -3525,9 +3341,7 @@
     {
       "number": 292,
       "name": {
-        "en": "Shadow Knight Crest",
-        "es": "Shadow Knight Crest",
-        "pt": "Shadow Knight Crest"
+        "en": "Shadow Knight Crest"
       },
       "width": 1,
       "height": 1,
@@ -3539,9 +3353,7 @@
     {
       "number": 293,
       "name": {
-        "en": "Shadow Look Cloak",
-        "es": "Shadow Look Cloak",
-        "pt": "Shadow Look Cloak"
+        "en": "Shadow Look Cloak"
       },
       "width": 1,
       "height": 1,
@@ -3553,9 +3365,7 @@
     {
       "number": 294,
       "name": {
-        "en": "Ghost Napin Wisp",
-        "es": "Ghost Napin Wisp",
-        "pt": "Ghost Napin Wisp"
+        "en": "Ghost Napin Wisp"
       },
       "width": 1,
       "height": 1,
@@ -3567,9 +3377,7 @@
     {
       "number": 295,
       "name": {
-        "en": "Shadow Pawn Dagger",
-        "es": "Shadow Pawn Dagger",
-        "pt": "Shadow Pawn Dagger"
+        "en": "Shadow Pawn Dagger"
       },
       "width": 1,
       "height": 1,
@@ -3581,9 +3389,7 @@
     {
       "number": 296,
       "name": {
-        "en": "Sapi Queen Crown",
-        "es": "Sapi Queen Crown",
-        "pt": "Sapi Queen Crown"
+        "en": "Sapi Queen Crown"
       },
       "width": 1,
       "height": 1,
@@ -3595,9 +3401,7 @@
     {
       "number": 297,
       "name": {
-        "en": "Ice Napin Crystal",
-        "es": "Ice Napin Crystal",
-        "pt": "Ice Napin Crystal"
+        "en": "Ice Napin Crystal"
       },
       "width": 1,
       "height": 1,
@@ -3609,9 +3413,7 @@
     {
       "number": 298,
       "name": {
-        "en": "Shadow Master Sigil",
-        "es": "Shadow Master Sigil",
-        "pt": "Shadow Master Sigil"
+        "en": "Shadow Master Sigil"
       },
       "width": 1,
       "height": 1,
@@ -3623,9 +3425,7 @@
     {
       "number": 299,
       "name": {
-        "en": "Sapi-Tres Root",
-        "es": "Sapi-Tres Root",
-        "pt": "Sapi-Tres Root"
+        "en": "Sapi-Tres Root"
       },
       "width": 1,
       "height": 1,
@@ -3637,9 +3437,7 @@
     {
       "number": 300,
       "name": {
-        "en": "Blaze Napin Branch",
-        "es": "Blaze Napin Branch",
-        "pt": "Blaze Napin Branch"
+        "en": "Blaze Napin Branch"
       },
       "width": 1,
       "height": 1,
@@ -3651,9 +3449,7 @@
     {
       "number": 301,
       "name": {
-        "en": "Sapi Queen Bloom",
-        "es": "Sapi Queen Bloom",
-        "pt": "Sapi Queen Bloom"
+        "en": "Sapi Queen Bloom"
       },
       "width": 1,
       "height": 1,
@@ -3665,9 +3461,7 @@
     {
       "number": 302,
       "name": {
-        "en": "Ice Napin Seed",
-        "es": "Ice Napin Seed",
-        "pt": "Ice Napin Seed"
+        "en": "Ice Napin Seed"
       },
       "width": 1,
       "height": 1,
@@ -3679,9 +3473,7 @@
     {
       "number": 303,
       "name": {
-        "en": "Shadow Master Gauntlet",
-        "es": "Shadow Master Gauntlet",
-        "pt": "Shadow Master Gauntlet"
+        "en": "Shadow Master Gauntlet"
       },
       "width": 1,
       "height": 1,
@@ -3693,9 +3485,7 @@
     {
       "number": 304,
       "name": {
-        "en": "Ice Walker Claw",
-        "es": "Ice Walker Claw",
-        "pt": "Ice Walker Claw"
+        "en": "Ice Walker Claw"
       },
       "width": 1,
       "height": 1,
@@ -3707,9 +3497,7 @@
     {
       "number": 305,
       "name": {
-        "en": "Mammoth Tusks",
-        "es": "Mammoth Tusks",
-        "pt": "Mammoth Tusks"
+        "en": "Mammoth Tusks"
       },
       "width": 1,
       "height": 1,
@@ -3721,9 +3509,7 @@
     {
       "number": 306,
       "name": {
-        "en": "Ice Giant Heart",
-        "es": "Ice Giant Heart",
-        "pt": "Ice Giant Heart"
+        "en": "Ice Giant Heart"
       },
       "width": 1,
       "height": 1,
@@ -3735,9 +3521,7 @@
     {
       "number": 307,
       "name": {
-        "en": "Coolutin Scale",
-        "es": "Coolutin Scale",
-        "pt": "Coolutin Scale"
+        "en": "Coolutin Scale"
       },
       "width": 1,
       "height": 1,
@@ -3749,9 +3533,7 @@
     {
       "number": 308,
       "name": {
-        "en": "Iron Knight Helm",
-        "es": "Iron Knight Helm",
-        "pt": "Iron Knight Helm"
+        "en": "Iron Knight Helm"
       },
       "width": 1,
       "height": 1,
@@ -3763,9 +3545,7 @@
     {
       "number": 309,
       "name": {
-        "en": "Zombie Hand",
-        "es": "Zombie Hand",
-        "pt": "Zombie Hand"
+        "en": "Zombie Hand"
       },
       "width": 1,
       "height": 1,
@@ -3777,9 +3557,7 @@
     {
       "number": 310,
       "name": {
-        "en": "Gladiator Buckle",
-        "es": "Gladiator Buckle",
-        "pt": "Gladiator Buckle"
+        "en": "Gladiator Buckle"
       },
       "width": 1,
       "height": 1,
@@ -3791,9 +3569,7 @@
     {
       "number": 311,
       "name": {
-        "en": "Slaughterer Cleaver",
-        "es": "Slaughterer Cleaver",
-        "pt": "Slaughterer Cleaver"
+        "en": "Slaughterer Cleaver"
       },
       "width": 1,
       "height": 1,
@@ -3805,9 +3581,7 @@
     {
       "number": 312,
       "name": {
-        "en": "Blood Assassin Dagger",
-        "es": "Blood Assassin Dagger",
-        "pt": "Blood Assassin Dagger"
+        "en": "Blood Assassin Dagger"
       },
       "width": 1,
       "height": 1,
@@ -3819,9 +3593,7 @@
     {
       "number": 313,
       "name": {
-        "en": "Lava Giant Ember",
-        "es": "Lava Giant Ember",
-        "pt": "Lava Giant Ember"
+        "en": "Lava Giant Ember"
       },
       "width": 1,
       "height": 1,
@@ -3833,9 +3605,7 @@
     {
       "number": 314,
       "name": {
-        "en": "Ice Walker Shard",
-        "es": "Ice Walker Shard",
-        "pt": "Ice Walker Shard"
+        "en": "Ice Walker Shard"
       },
       "width": 1,
       "height": 1,
@@ -3847,9 +3617,7 @@
     {
       "number": 315,
       "name": {
-        "en": "Mammoth Pelt",
-        "es": "Mammoth Pelt",
-        "pt": "Mammoth Pelt"
+        "en": "Mammoth Pelt"
       },
       "width": 1,
       "height": 1,
@@ -3861,9 +3629,7 @@
     {
       "number": 316,
       "name": {
-        "en": "Ice Giant Hammer",
-        "es": "Ice Giant Hammer",
-        "pt": "Ice Giant Hammer"
+        "en": "Ice Giant Hammer"
       },
       "width": 1,
       "height": 1,
@@ -3875,9 +3641,7 @@
     {
       "number": 317,
       "name": {
-        "en": "Coolutin Fin",
-        "es": "Coolutin Fin",
-        "pt": "Coolutin Fin"
+        "en": "Coolutin Fin"
       },
       "width": 1,
       "height": 1,
@@ -3889,9 +3653,7 @@
     {
       "number": 318,
       "name": {
-        "en": "Zombie Skull",
-        "es": "Zombie Skull",
-        "pt": "Zombie Skull"
+        "en": "Zombie Skull"
       },
       "width": 1,
       "height": 1,
@@ -3903,9 +3665,7 @@
     {
       "number": 319,
       "name": {
-        "en": "Gladiator Sword",
-        "es": "Gladiator Sword",
-        "pt": "Gladiator Sword"
+        "en": "Gladiator Sword"
       },
       "width": 1,
       "height": 1,
@@ -3917,9 +3677,7 @@
     {
       "number": 320,
       "name": {
-        "en": "Iron Knight Gauntlet",
-        "es": "Iron Knight Gauntlet",
-        "pt": "Iron Knight Gauntlet"
+        "en": "Iron Knight Gauntlet"
       },
       "width": 1,
       "height": 1,
@@ -3931,9 +3689,7 @@
     {
       "number": 321,
       "name": {
-        "en": "Slaughterer Chain",
-        "es": "Slaughterer Chain",
-        "pt": "Slaughterer Chain"
+        "en": "Slaughterer Chain"
       },
       "width": 1,
       "height": 1,
@@ -3945,9 +3701,7 @@
     {
       "number": 322,
       "name": {
-        "en": "Assassin's Mask",
-        "es": "Assassin's Mask",
-        "pt": "Assassin's Mask"
+        "en": "Assassin's Mask"
       },
       "width": 1,
       "height": 1,
@@ -3959,9 +3713,7 @@
     {
       "number": 323,
       "name": {
-        "en": "Lava Stone",
-        "es": "Lava Stone",
-        "pt": "Lava Stone"
+        "en": "Lava Stone"
       },
       "width": 1,
       "height": 1,
@@ -3973,9 +3725,7 @@
     {
       "number": 324,
       "name": {
-        "en": "Mammoth Molar",
-        "es": "Mammoth Molar",
-        "pt": "Mammoth Molar"
+        "en": "Mammoth Molar"
       },
       "width": 1,
       "height": 1,
@@ -3987,9 +3737,7 @@
     {
       "number": 325,
       "name": {
-        "en": "Giant's Rune",
-        "es": "Giant's Rune",
-        "pt": "Giant's Rune"
+        "en": "Giant's Rune"
       },
       "width": 1,
       "height": 1,
@@ -4001,9 +3749,7 @@
     {
       "number": 326,
       "name": {
-        "en": "Coolutin Eye",
-        "es": "Coolutin Eye",
-        "pt": "Coolutin Eye"
+        "en": "Coolutin Eye"
       },
       "width": 1,
       "height": 1,
@@ -4015,9 +3761,7 @@
     {
       "number": 327,
       "name": {
-        "en": "Iron Knight Shield",
-        "es": "Iron Knight Shield",
-        "pt": "Iron Knight Shield"
+        "en": "Iron Knight Shield"
       },
       "width": 1,
       "height": 1,
@@ -4029,9 +3773,7 @@
     {
       "number": 328,
       "name": {
-        "en": "Zombie Rib Cage",
-        "es": "Zombie Rib Cage",
-        "pt": "Zombie Rib Cage"
+        "en": "Zombie Rib Cage"
       },
       "width": 1,
       "height": 1,
@@ -4043,9 +3785,7 @@
     {
       "number": 329,
       "name": {
-        "en": "Gladiator Helm",
-        "es": "Gladiator Helm",
-        "pt": "Gladiator Helm"
+        "en": "Gladiator Helm"
       },
       "width": 1,
       "height": 1,
@@ -4057,9 +3797,7 @@
     {
       "number": 330,
       "name": {
-        "en": "Slaughterer Hook",
-        "es": "Slaughterer Hook",
-        "pt": "Slaughterer Hook"
+        "en": "Slaughterer Hook"
       },
       "width": 1,
       "height": 1,
@@ -4071,9 +3809,7 @@
     {
       "number": 331,
       "name": {
-        "en": "Blood Vial",
-        "es": "Blood Vial",
-        "pt": "Blood Vial"
+        "en": "Blood Vial"
       },
       "width": 1,
       "height": 1,
@@ -4085,9 +3821,7 @@
     {
       "number": 332,
       "name": {
-        "en": "Lava Core",
-        "es": "Lava Core",
-        "pt": "Lava Core"
+        "en": "Lava Core"
       },
       "width": 1,
       "height": 1,
@@ -4099,9 +3833,7 @@
     {
       "number": 333,
       "name": {
-        "en": "Ice Walker Tail",
-        "es": "Ice Walker Tail",
-        "pt": "Ice Walker Tail"
+        "en": "Ice Walker Tail"
       },
       "width": 1,
       "height": 1,
@@ -4113,9 +3845,7 @@
     {
       "number": 334,
       "name": {
-        "en": "Mammoth Bone",
-        "es": "Mammoth Bone",
-        "pt": "Mammoth Bone"
+        "en": "Mammoth Bone"
       },
       "width": 1,
       "height": 1,
@@ -4127,9 +3857,7 @@
     {
       "number": 335,
       "name": {
-        "en": "Iron Knight Lance",
-        "es": "Iron Knight Lance",
-        "pt": "Iron Knight Lance"
+        "en": "Iron Knight Lance"
       },
       "width": 1,
       "height": 1,
@@ -4141,9 +3869,7 @@
     {
       "number": 336,
       "name": {
-        "en": "Selupan Egg",
-        "es": "Selupan Egg",
-        "pt": "Selupan Egg"
+        "en": "Selupan Egg"
       },
       "width": 1,
       "height": 1,
@@ -4155,9 +3881,7 @@
     {
       "number": 337,
       "name": {
-        "en": "Selupan Fang",
-        "es": "Selupan Fang",
-        "pt": "Selupan Fang"
+        "en": "Selupan Fang"
       },
       "width": 1,
       "height": 1,
@@ -4169,9 +3893,7 @@
     {
       "number": 338,
       "name": {
-        "en": "Maya's Eye",
-        "es": "Maya's Eye",
-        "pt": "Maya's Eye"
+        "en": "Maya's Eye"
       },
       "width": 1,
       "height": 1,
@@ -4183,9 +3905,7 @@
     {
       "number": 339,
       "name": {
-        "en": "Nightmare Crown",
-        "es": "Nightmare Crown",
-        "pt": "Nightmare Crown"
+        "en": "Nightmare Crown"
       },
       "width": 1,
       "height": 1,
@@ -4197,9 +3917,7 @@
     {
       "number": 340,
       "name": {
-        "en": "Death Beam Horn",
-        "es": "Death Beam Horn",
-        "pt": "Death Beam Horn"
+        "en": "Death Beam Horn"
       },
       "width": 1,
       "height": 1,
@@ -4211,9 +3929,7 @@
     {
       "number": 341,
       "name": {
-        "en": "Phoenix Egg",
-        "es": "Phoenix Egg",
-        "pt": "Phoenix Egg"
+        "en": "Phoenix Egg"
       },
       "width": 1,
       "height": 1,
@@ -4225,9 +3941,7 @@
     {
       "number": 342,
       "name": {
-        "en": "Hell Maine Heart",
-        "es": "Hell Maine Heart",
-        "pt": "Hell Maine Heart"
+        "en": "Hell Maine Heart"
       },
       "width": 1,
       "height": 1,
@@ -4239,9 +3953,7 @@
     {
       "number": 343,
       "name": {
-        "en": "Balrog Horns",
-        "es": "Balrog Horns",
-        "pt": "Balrog Horns"
+        "en": "Balrog Horns"
       },
       "width": 1,
       "height": 1,
@@ -4253,9 +3965,7 @@
     {
       "number": 344,
       "name": {
-        "en": "Nightmare Blade",
-        "es": "Nightmare Blade",
-        "pt": "Nightmare Blade"
+        "en": "Nightmare Blade"
       },
       "width": 1,
       "height": 1,
@@ -4267,9 +3977,7 @@
     {
       "number": 345,
       "name": {
-        "en": "Maya's Hand",
-        "es": "Maya's Hand",
-        "pt": "Maya's Hand"
+        "en": "Maya's Hand"
       },
       "width": 1,
       "height": 1,
@@ -4281,9 +3989,7 @@
     {
       "number": 346,
       "name": {
-        "en": "Selupan Wing",
-        "es": "Selupan Wing",
-        "pt": "Selupan Wing"
+        "en": "Selupan Wing"
       },
       "width": 1,
       "height": 1,
@@ -4295,9 +4001,7 @@
     {
       "number": 347,
       "name": {
-        "en": "Balrog Tail",
-        "es": "Balrog Tail",
-        "pt": "Balrog Tail"
+        "en": "Balrog Tail"
       },
       "width": 1,
       "height": 1,
@@ -4309,9 +4013,7 @@
     {
       "number": 348,
       "name": {
-        "en": "Hydra Head Scale",
-        "es": "Hydra Head Scale",
-        "pt": "Hydra Head Scale"
+        "en": "Hydra Head Scale"
       },
       "width": 1,
       "height": 1,
@@ -4323,9 +4025,7 @@
     {
       "number": 349,
       "name": {
-        "en": "Gorgon's Horn",
-        "es": "Gorgon's Horn",
-        "pt": "Gorgon's Horn"
+        "en": "Gorgon's Horn"
       },
       "width": 1,
       "height": 1,
@@ -4337,9 +4037,7 @@
     {
       "number": 350,
       "name": {
-        "en": "Ice Queen Sceptre",
-        "es": "Ice Queen Sceptre",
-        "pt": "Ice Queen Sceptre"
+        "en": "Ice Queen Sceptre"
       },
       "width": 1,
       "height": 1,
@@ -4351,9 +4049,7 @@
     {
       "number": 351,
       "name": {
-        "en": "Gorgon Eye",
-        "es": "Gorgon Eye",
-        "pt": "Gorgon Eye"
+        "en": "Gorgon Eye"
       },
       "width": 1,
       "height": 1,
@@ -4365,9 +4061,7 @@
     {
       "number": 352,
       "name": {
-        "en": "Illusion Mask",
-        "es": "Illusion Mask",
-        "pt": "Illusion Mask"
+        "en": "Illusion Mask"
       },
       "width": 1,
       "height": 1,
@@ -4379,9 +4073,7 @@
     {
       "number": 353,
       "name": {
-        "en": "Phoenix Heart",
-        "es": "Phoenix Heart",
-        "pt": "Phoenix Heart"
+        "en": "Phoenix Heart"
       },
       "width": 1,
       "height": 1,
@@ -4393,9 +4085,7 @@
     {
       "number": 354,
       "name": {
-        "en": "Balrog Skull",
-        "es": "Balrog Skull",
-        "pt": "Balrog Skull"
+        "en": "Balrog Skull"
       },
       "width": 1,
       "height": 1,
@@ -4407,9 +4097,7 @@
     {
       "number": 355,
       "name": {
-        "en": "Nightmare Chain",
-        "es": "Nightmare Chain",
-        "pt": "Nightmare Chain"
+        "en": "Nightmare Chain"
       },
       "width": 1,
       "height": 1,
@@ -4421,9 +4109,7 @@
     {
       "number": 356,
       "name": {
-        "en": "Maya's Tear",
-        "es": "Maya's Tear",
-        "pt": "Maya's Tear"
+        "en": "Maya's Tear"
       },
       "width": 1,
       "height": 1,
@@ -4435,9 +4121,7 @@
     {
       "number": 357,
       "name": {
-        "en": "Selupan Crystal",
-        "es": "Selupan Crystal",
-        "pt": "Selupan Crystal"
+        "en": "Selupan Crystal"
       },
       "width": 1,
       "height": 1,
@@ -4449,9 +4133,7 @@
     {
       "number": 358,
       "name": {
-        "en": "Hell Maine Medal",
-        "es": "Hell Maine Medal",
-        "pt": "Hell Maine Medal"
+        "en": "Hell Maine Medal"
       },
       "width": 1,
       "height": 1,
@@ -4463,9 +4145,7 @@
     {
       "number": 359,
       "name": {
-        "en": "Hydra Fang",
-        "es": "Hydra Fang",
-        "pt": "Hydra Fang"
+        "en": "Hydra Fang"
       },
       "width": 1,
       "height": 1,
