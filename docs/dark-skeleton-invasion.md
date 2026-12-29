@@ -6,14 +6,14 @@ A daily invasion event on both servers. On the Ember 5x server (game server 1) t
 
 - At **20:00** (server time zone, `SystemConfiguration.TimeZoneId`) a golden message announces the invasion on its main
   map, which is **Devias** for the daily run.
-- **10 Dark Mages, 10 Dark Skeletons and 2 Dark Reapers** appear at random places all over the main map, only where players
+- **10 Dark Skeletons, 10 Bone Crushers and 2 Dark Reapers** appear at random places all over the main map, only where players
   can walk to from the town.
 - At the same time, extra monsters appear in Kalima, with this count in **each** of the listed Kalimas (Kalima 1 gets none):
 
   | Kalima | Monsters |
   |---|---|
-  | 2, 3 | 5 Dark Mages |
-  | 4, 5 | 4 Dark Skeletons |
+  | 2, 3 | 5 Dark Skeletons |
+  | 4, 5 | 4 Bone Crushers |
   | 6, 7 | 3 Dark Reapers |
 
   They appear where players can walk to from the Kalima entrance, at least 10 tiles away from it. The start message

@@ -20,7 +20,7 @@ struct DarkSkeletonLook
     bool flames;
 };
 
-// The Death Bone skeleton (monster 56) is drawn at 0.8. Dark Skeleton and Dark Reaper are 20% bigger, Dark Mage 10%.
+// The Death Bone skeleton (monster 56) is drawn at 0.8. Bone Crusher and Dark Reaper are 20% bigger, Dark Skeleton 10%.
 // The weapon is attached to the hand, so it grows with the body.
 constexpr DarkSkeletonLook DARK_SKELETON_LOOKS[] = {
     {MONSTER_DARK_SKELETON, MODEL_GORGON_STAFF, 1.2f, true, false},
