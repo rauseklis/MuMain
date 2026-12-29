@@ -216,7 +216,7 @@ bool SEASON3B::CNewUIHotKey::UpdateKeyEvent()
         PlayBuffer(SOUND_CLICK01);
         return false;
     }
-    else if (SEASON3B::IsPress('H'))
+    else if (SEASON3B::IsPress('H') && !g_pNewUISystem->IsVisible(SEASON3B::INTERFACE_STORAGE)) // in the vault H is the vault's key
     {
         // The server answers with the running events and the time until the next ones.
         SocketClient->ToGameServer()->SendPublicChatMessage(MU_C16(Hero->ID), MU_C16(L"/events"));
