@@ -47,12 +47,56 @@
 #include "World/MapInfra/w_MapHeaders.h"
 
 extern int SelectedCharacter, TargetX, TargetY;
+extern MovementSkill g_MovementSkill;
 extern bool SelectFlag;
 
 namespace GameLogic::Combat
 {
+namespace
+{
+int s_automatedAimDepth = 0;
+
+void AimAtTile(CHARACTER* c)
+{
+    c->TargetPosition[0] = (static_cast<float>(TargetX) + 0.5f) * TERRAIN_SCALE;
+    c->TargetPosition[1] = (static_cast<float>(TargetY) + 0.5f) * TERRAIN_SCALE;
+    c->TargetPosition[2] = c->Object.Position[2];
+}
+
+// The aim of a cast made by code: its target character, or the tile the caller has set.
+bool CheckAutomatedTarget(CHARACTER* c)
+{
+    const int target = g_MovementSkill.m_iTarget;
+    if (target < 0 || target >= MAX_CHARACTERS_CLIENT)
+    {
+        AimAtTile(c);
+        return true;
+    }
+
+    TargetX = (int)(CharactersClient[target].Object.Position[0] / TERRAIN_SCALE);
+    TargetY = (int)(CharactersClient[target].Object.Position[1] / TERRAIN_SCALE);
+    VectorCopy(CharactersClient[target].Object.Position, c->TargetPosition);
+    return true;
+}
+} // namespace
+
+AutomatedAimScope::AutomatedAimScope()
+{
+    ++s_automatedAimDepth;
+}
+
+AutomatedAimScope::~AutomatedAimScope()
+{
+    --s_automatedAimDepth;
+}
+
 bool CheckTarget(CHARACTER* c)
 {
+    if (s_automatedAimDepth > 0)
+    {
+        return CheckAutomatedTarget(c);
+    }
+
     if (SelectedCharacter >= 0 && SelectedCharacter < MAX_CHARACTERS_CLIENT)
     {
         TargetX = (int)(CharactersClient[SelectedCharacter].Object.Position[0] / TERRAIN_SCALE);

@@ -15,24 +15,27 @@ TEST_CASE("distance is the straight line in tiles, rounded up")
 TEST_CASE("the hunting area is measured from where the helper was started")
 {
     const Tile start{100, 100};
-    const int huntingDistance = 9;
 
-    CHECK(Area::Contains(start, huntingDistance, {109, 100}));
-    CHECK_FALSE(Area::Contains(start, huntingDistance, {110, 100}));
+    CHECK(Area::Contains(start, 2, {102, 100}));
+    CHECK_FALSE(Area::Contains(start, 2, {103, 100}));
     // A monster 20 tiles from the start is outside, wherever the character stands now.
-    CHECK_FALSE(Area::Contains(start, huntingDistance, {120, 100}));
+    CHECK_FALSE(Area::Contains(start, 2, {120, 100}));
 }
 
-TEST_CASE("a monster outside the hunting area stays outside while it walks in")
+TEST_CASE("range 1 is one tile in every direction")
 {
-    CHECK_FALSE(Area::Contains({100, 100}, 9, {112, 100}));
-}
+    const Tile start{100, 100};
 
-TEST_CASE("a far monster chasing the character is not a target until it is inside")
-{
-    // Seen by the client but off screen, running at the character: its destination is the character's tile.
-    CHECK_FALSE(Area::Contains({100, 100}, 9, {125, 100}));
-    CHECK(Area::Contains({100, 100}, 9, {108, 100}));
+    for (int dx = -2; dx <= 2; ++dx)
+    {
+        for (int dy = -2; dy <= 2; ++dy)
+        {
+            CAPTURE(dx);
+            CAPTURE(dy);
+            const bool neighbour = dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1;
+            CHECK(Area::Contains(start, 1, {start.x + dx, start.y + dy}) == neighbour);
+        }
+    }
 }
 
 TEST_CASE("self defense ignores a monster that only moved or appeared")
@@ -55,67 +58,6 @@ TEST_CASE("self defense answers a far attacker only with long-range counter atta
 TEST_CASE("without self defense nothing switches the target")
 {
     CHECK_FALSE(Area::ShouldDefendAgainst(false, true, true, true));
-}
-
-namespace
-{
-struct RangeScenario
-{
-    const char* name;
-    Tile monster;
-    bool expectedInside;
-};
-
-// Inside the circle exactly when dx * dx + dy * dy <= distance * distance: worked out without a square root, as a
-// second opinion on Contains().
-bool InsideBySquares(Tile start, int huntingDistance, Tile tile)
-{
-    const int dx = tile.x - start.x;
-    const int dy = tile.y - start.y;
-    return dx * dx + dy * dy <= huntingDistance * huntingDistance;
-}
-} // namespace
-
-TEST_CASE("100 hunting range scenarios: ranges 1 to 10, ten monster positions each")
-{
-    const Tile start{100, 100};
-    int scenarios = 0;
-
-    for (int range = 1; range <= 10; ++range)
-    {
-        // The helper turns its range setting into the distance to the corner of a range-by-range square.
-        const int d = Area::Distance({0, 0}, {range, range});
-        const int far = 25;
-
-        const RangeScenario cases[] = {
-            {"on the edge, east", {start.x + d, start.y}, true},
-            {"one past the edge, east", {start.x + d + 1, start.y}, false},
-            {"on the edge, north", {start.x, start.y - d}, true},
-            {"one past the edge, south", {start.x, start.y + d + 1}, false},
-            {"on the edge, west", {start.x - d, start.y}, true},
-            {"range corner, diagonal", {start.x + range, start.y + range}, true},
-            {"one past the corner, diagonal", {start.x + range + 1, start.y + range + 1}, false},
-            {"outside, walking in", {start.x + d + 3, start.y}, false},
-            {"inside, walking out", {start.x - d + 1, start.y}, true},
-            {"25 tiles away", {start.x + far, start.y + 1}, d >= 26},
-        };
-
-        for (const RangeScenario& scenario : cases)
-        {
-            CAPTURE(range);
-            CAPTURE(d);
-            CAPTURE(scenario.name);
-
-            const bool inside = Area::Contains(start, d, scenario.monster);
-            CHECK(inside == scenario.expectedInside);
-
-            const bool bySquares = InsideBySquares(start, d, scenario.monster);
-            CHECK(inside == bySquares);
-            ++scenarios;
-        }
-    }
-
-    CHECK(scenarios == 100);
 }
 
 TEST_CASE("self defense: every combination of its four inputs")

@@ -1,6 +1,7 @@
 #include "HuntingArea.h"
 
 #include <cmath>
+#include <cstdlib>
 
 namespace MUHelper::HuntingArea
 {
@@ -12,9 +13,11 @@ int Distance(Tile from, Tile to)
     return static_cast<int>(std::ceil(std::sqrt(static_cast<double>(dx * dx + dy * dy))));
 }
 
-bool Contains(Tile start, int huntingDistance, Tile monster)
+bool Contains(Tile start, int huntingRange, Tile monster)
 {
-    return Distance(start, monster) <= huntingDistance;
+    const int dx = std::abs(monster.x - start.x);
+    const int dy = std::abs(monster.y - start.y);
+    return dx <= huntingRange && dy <= huntingRange;
 }
 
 bool ShouldDefendAgainst(bool selfDefense, bool isAttacking, bool insideArea, bool longRangeCounterAttack)

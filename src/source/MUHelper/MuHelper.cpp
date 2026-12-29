@@ -404,7 +404,7 @@ namespace MUHelper
 
     bool CMuHelper::IsInHuntingArea(CHARACTER* pTarget)
     {
-        return HuntingArea::Contains({m_posOriginal.x, m_posOriginal.y}, m_iHuntingDistance,
+        return HuntingArea::Contains({m_posOriginal.x, m_posOriginal.y}, m_config.iHuntingRange,
                                      {pTarget->PositionX, pTarget->PositionY});
     }
 
