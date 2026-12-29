@@ -243,7 +243,8 @@ bool SEASON3B::CNewUIItemExplanationWindow::Render()
     }
 
     int iInfoNum = (WindowWidth <= 800 ? 46 : 51);
-    memset(TextList[TextNum], ' ', iInfoNum);
+    // TextList is wide: memset would write U+2020 daggers into only half of the line.
+    wmemset(TextList[TextNum], L' ', iInfoNum);
     TextList[TextNum][iInfoNum] = '\0';
     TextListColor[TextNum] = TEXT_COLOR_WHITE;
     TextBold[TextNum] = false;
