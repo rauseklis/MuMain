@@ -1663,6 +1663,20 @@ void GetItemName(int iType, int iLevel, wchar_t* Text)
     }
 }
 
+// Automatic HP recovery (AT_LIFE_REGENERATION) is an excellent option of armor.
+// Pets and seals (group 13) and scrolls (group 14) are sent with option bytes
+// which must not be shown as an item option, nor do they grant that bonus.
+bool IsHiddenItemOption(int Type, WORD Option)
+{
+    if (Option != AT_LIFE_REGENERATION)
+    {
+        return false;
+    }
+
+    const int group = Type / MAX_ITEM_INDEX;
+    return group == 13 || group == 14;
+}
+
 void GetSpecialOptionText(int Type, wchar_t* Text, WORD Option, BYTE Value, int iMana)
 {
     switch (Option)
@@ -4947,6 +4961,11 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         if (ITEM_SAPPHIRE_RING <= ip->Type && ITEM_SAPPHIRE_NECKLACE >= ip->Type)
         {
             break;
+        }
+
+        if (IsHiddenItemOption(ip->Type, ip->Special[i]))
+        {
+            continue;
         }
 
         gSkillManager.GetSkillInformation(ip->Special[i], 1, NULL, &iMana, NULL);
