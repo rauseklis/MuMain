@@ -62,6 +62,14 @@ int32_t CMultiLanguage::ConvertFromUtf8(wchar_t* target, const char* source, int
         return 0;
     }
 
+    // MultiByteToWideChar reads every byte it is told to, also past a null terminator. Text from the server ends at
+    // that terminator, and so may the packet buffer, so nothing behind it is read.
+    if (maxSourceLength > 0)
+    {
+        const auto length = static_cast<int>(strnlen(source, static_cast<size_t>(maxSourceLength)));
+        maxSourceLength = length < maxSourceLength ? length + 1 : length;
+    }
+
     // Determine how many UTF-16 characters are needed
     const int requiredChars = MultiByteToWideChar(CP_UTF8, 0, source, maxSourceLength, nullptr, 0);
     if (requiredChars <= 0)
