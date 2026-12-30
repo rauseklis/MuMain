@@ -19,15 +19,4 @@ bool Contains(Tile start, int huntingRange, Tile monster)
     const int dy = std::abs(monster.y - start.y);
     return dx <= huntingRange && dy <= huntingRange;
 }
-
-bool ShouldDefendAgainst(bool selfDefense, bool isAttacking, bool insideArea, bool longRangeCounterAttack)
-{
-    if (!selfDefense || !isAttacking)
-    {
-        return false;
-    }
-
-    return insideArea || longRangeCounterAttack;
-}
-
 } // namespace MUHelper::HuntingArea

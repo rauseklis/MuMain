@@ -26,6 +26,13 @@ mu_add_test(
 )
 
 mu_add_test(
+    NAME test_muhelper_target_selection
+    SOURCES
+        test_muhelper_target_selection.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/MUHelper/TargetSelection.cpp
+)
+
+mu_add_test(
     NAME test_muhelper_clock
     SOURCES
         test_muhelper_clock.cpp

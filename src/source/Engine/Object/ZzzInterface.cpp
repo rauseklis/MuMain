@@ -2665,12 +2665,9 @@ void Attack(CHARACTER* c)
             MouseRButtonPush = false;
             Success = true;
         }
-        if (
-            g_pOption->IsAutoAttack()
-            && gMapManager.WorldActive != WD_6STADIUM
-            && gMapManager.InChaosCastle() == false
-            && Attacking == 2
-            && SelectedCharacter != -1)
+        if (g_pOption->IsAutoAttack() && gMapManager.WorldActive != WD_6STADIUM &&
+            gMapManager.InChaosCastle() == false && Attacking == 2 && SelectedCharacter != -1 &&
+            !MUHelper::g_MuHelper.IsActive())
         {
             Success = true;
         }
@@ -2863,7 +2860,7 @@ namespace
             return false;
         }
 
-        if (g_pOption->IsAutoAttack() && Attacking != -1 && SelectedCharacter != -1)
+        if (g_pOption->IsAutoAttack() && Attacking != -1 && SelectedCharacter != -1 && !MUHelper::g_MuHelper.IsActive())
         {
             Attack(Hero);
         }
@@ -3084,11 +3081,9 @@ void MoveHero()
                     Success = true;
                 }
 
-                if ((
-                    g_pOption->IsAutoAttack()
-                    && gMapManager.WorldActive != WD_6STADIUM
-                    && gMapManager.InChaosCastle() == false)
-                    && (Attacking == 1 && SelectedCharacter != -1))
+                if ((g_pOption->IsAutoAttack() && gMapManager.WorldActive != WD_6STADIUM &&
+                     gMapManager.InChaosCastle() == false) &&
+                    (Attacking == 1 && SelectedCharacter != -1 && !MUHelper::g_MuHelper.IsActive()))
                 {
                     Success = true;
                 }
