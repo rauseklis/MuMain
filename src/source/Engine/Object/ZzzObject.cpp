@@ -8897,7 +8897,7 @@ void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int 
             Vector(1.f, 1.f, 1.f, b->BodyLight);
             b->RenderBody(RENDER_BRIGHT | RENDER_CHROME5, Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU * 8.f, o->BlendMeshTexCoordV * 2.f, -1, BITMAP_CHROME2);
         }
-        // Battle armour never takes the colour of a status effect (poison, ice, stun, ...), so it's checked before them.
+        // Battle armour is checked first, so poison, ice, stun and the like never recolour it.
         else if (GameLogic::Items::BattleSet::IsBattlePiece(
                      (UI::Items::BattleLook::DrawnFor >= 0 ? UI::Items::BattleLook::DrawnFor : Type) - MODEL_ITEM,
                      MAX_ITEM_INDEX))
