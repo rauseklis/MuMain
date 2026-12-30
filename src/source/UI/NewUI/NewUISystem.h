@@ -8,6 +8,7 @@
 #include "UI/NewUI/HUD/NewUIHotKey.h"
 #include "UI/NewUI/HUD/NewUIChatLogWindow.h"
 #include "UI/NewUI/HUD/NewUIExpHuntWindow.h"
+#include "UI/NewUI/HUD/NewUIEventWindow.h"
 #include "UI/NewUI/AuctionHouse/NewUIAuctionWindow.h"
 #include "UI/NewUI/JewelBank/NewUIJewelBankWindow.h"
 #include "UI/NewUI/ResetNpc/NewUIResetNpcWindow.h"
@@ -202,6 +203,7 @@ namespace SEASON3B
         CNewUISetItemExplanation* m_pNewSetItemExplanation;
         CNewUIQuickCommandWindow* m_pNewQuickCommandWindow;
         CNewUIMoveCommandWindow* m_pNewMoveCommandWindow;
+        CNewUIEventWindow* m_pNewEventWindow;
         CNewUIDuelWindow* m_pNewDuelWindow;
         CNewUINameWindow* m_pNewNameWindow;
         CNewUISiegeWarfare* m_pNewSiegeWarfare;
@@ -290,6 +292,7 @@ namespace SEASON3B
         CNewUISetItemExplanation* GetUI_NewSetItemExplanation() const;
         CNewUIQuickCommandWindow* GetUI_NewQuickCommandWindow() const;
         CNewUIMoveCommandWindow* GetUI_NewMoveCommandWindow() const;
+        CNewUIEventWindow* GetUI_NewEventWindow() const;
         CNewUIDuelWindow* GetUI_NewDuelWindow() const;
         CNewUISiegeWarfare* GetUI_NewSiegeWarfare() const;
         CNewUIItemEnduranceInfo* GetUI_NewItemEnduranceInfo() const;
@@ -381,6 +384,7 @@ namespace SEASON3B
 #define g_pSetItemExplanation SEASON3B::CNewUISystem::GetInstance()->GetUI_NewSetItemExplanation()
 #define g_pQuickCommand SEASON3B::CNewUISystem::GetInstance()->GetUI_NewQuickCommandWindow()
 #define g_pMoveCommandWindow SEASON3B::CNewUISystem::GetInstance()->GetUI_NewMoveCommandWindow()
+#define g_pNewEventWindow SEASON3B::CNewUISystem::GetInstance()->GetUI_NewEventWindow()
 #define g_pDuelWindow SEASON3B::CNewUISystem::GetInstance()->GetUI_NewDeulWindow()
 #define g_pSiegeWarfare SEASON3B::CNewUISystem::GetInstance()->GetUI_NewSiegeWarfare()
 #define g_pItemEnduranceInfo SEASON3B::CNewUISystem::GetInstance()->GetUI_NewItemEnduranceInfo()
