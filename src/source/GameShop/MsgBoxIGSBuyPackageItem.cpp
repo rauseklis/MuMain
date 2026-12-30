@@ -65,14 +65,8 @@ void CMsgBoxIGSBuyPackageItem::Initialize(CShopPackage* pPackage)
     m_iDisplaySeq = pPackage->ProductDisplaySeq;
     m_iCashType = pPackage->CashType;
 
-    if (pPackage->GiftFlag == 184)
-    {
-        m_BtnPresent.SetEnable(true);
-    }
-    else
-    {
-        m_BtnPresent.SetEnable(false);
-    }
+    // Every offer of this shop can be gifted: the server accepts it, so the catalogue's GiftFlag is not used.
+    m_BtnPresent.SetEnable(true);
 
     wcsncpy(m_szPackageName, pPackage->PackageProductName, MAX_TEXT_LENGTH);
     ConvertGold(pPackage->Price, szText);
