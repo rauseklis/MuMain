@@ -208,3 +208,8 @@ mu_add_test(
     NAME quest_detail_tests
     SOURCES test_quest_detail.cpp
 )
+
+mu_add_test(
+    NAME party_buff_layout_tests
+    SOURCES test_party_buff_layout.cpp
+)

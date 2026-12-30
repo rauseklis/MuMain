@@ -6,6 +6,7 @@
 
 #include "UI/NewUI/Party/NewUIPartyListWindow.h"
 #include "UI/NewUI/NewUISystem.h"
+#include "UI/NewUI/Party/PartyBuffIcons.h"
 
 #include "Engine/Object/ZzzInventory.h"
 #include "Character/CharacterManager.h"
@@ -208,6 +209,10 @@ bool CNewUIPartyListWindow::Render()
     g_pRenderText->SetTextColor(255, 255, 255, 255);
     g_pRenderText->SetBgColor(0, 0, 0, 0);
 
+    // Drawn after all rows, so no later row covers it.
+    std::vector<eBuffState> hoveredBuffs;
+    int hoveredRowTop = 0;
+
     for (int i = 0; i < PartyNumber; i++)
     {
         int iVal = i * m_iVal;
@@ -234,6 +239,15 @@ bool CNewUIPartyListWindow::Render()
                     RenderColorQuadARGB(m_Pos.x + 2, m_Pos.y + 2 + iVal, PARTY_LIST_WINDOW_WIDTH - 3,
                         PARTY_LIST_WINDOW_HEIGHT - 6, 0x3333FF33u);
                     EnableAlphaTest();
+                }
+
+                const std::vector<eBuffState> buffs = UI::Party::Buffs::Collect(pObj);
+                const int rowTop = m_Pos.y + iVal;
+                UI::Party::Buffs::Render(buffs, m_Pos.x, rowTop);
+                if (MouseX < m_Pos.x && MouseY >= rowTop && MouseY < rowTop + m_iVal)
+                {
+                    hoveredBuffs = buffs;
+                    hoveredRowTop = rowTop;
                 }
             }
             if (m_iSelectedCharacter != -1 && m_iSelectedCharacter == i)
@@ -282,6 +296,8 @@ bool CNewUIPartyListWindow::Render()
             m_BtnPartyExit[i].Render();
         }
     }
+
+    UI::Party::Buffs::RenderTooltip(hoveredBuffs, m_Pos.x, hoveredRowTop);
 
     DisableAlphaBlend();
 

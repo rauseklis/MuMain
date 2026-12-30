@@ -42,3 +42,11 @@ mu_add_test(
     NAME test_battle_set
     SOURCES test_battle_set.cpp
 )
+
+mu_add_test(
+    NAME test_buff_variants
+    SOURCES
+        test_buff_variants.cpp
+    LINK_LIBS
+        MuClient
+)

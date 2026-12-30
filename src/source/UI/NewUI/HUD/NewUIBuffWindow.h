@@ -61,7 +61,6 @@ namespace SEASON3B
         // A badge uses the scroll artwork with a label, or, with iconCell >= 0, its own cell of the +13 icon atlas.
         void RenderBonusBadge(BUFF_RENDER renderstate, int index, const wchar_t* label, int iconCell,
                               const wchar_t* const* lines, int lineCount);
-        void RenderBuffIcon(eBuffState& eBuffType, float x, float y, float width, float height);
         void RenderBuffTooltip(eBuffClass& eBuffClassType, eBuffState& eBuffType, float x, float y);
         bool SetDisableRenderBuff(const eBuffState& _BuffState);
 
