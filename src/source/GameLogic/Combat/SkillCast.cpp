@@ -45,6 +45,7 @@
 #include "UI/NewUI/Dialogs/NewUICommonMessageBox.h"
 #include "GameLogic/Skills/SummonSystem.h"
 #include "GameLogic/Skills/SkillManager.h"
+#include "GameLogic/Skills/WeaponRequirement.h"
 #include "World/MapInfra/w_MapHeaders.h"
 #include "GameLogic/Combat/DuelMgr.h"
 #include "GameLogic/Items/ChangeRingManager.h"
@@ -125,6 +126,11 @@ bool SkillWarrior(CHARACTER* c, ITEM* p)
         if (o->CurrentAction >= MONSTER01_ATTACK1 && o->CurrentAction <= MONSTER01_ATTACK2) return false;
     }
     auto Skill = CharacterAttribute->Skill[g_MovementSkill.m_iSkill];
+    if (GameLogic::Skills::LacksWeaponFor(Skill))
+    {
+        return false;
+    }
+
     if (Skill == AT_SKILL_RIDER
         || Skill == AT_SKILL_FIRE_SLASH
         || Skill == AT_SKILL_FIRE_SLASH_STR

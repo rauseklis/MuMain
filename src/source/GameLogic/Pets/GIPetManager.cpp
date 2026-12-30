@@ -740,6 +740,11 @@ static std::uint8_t g_tabBar = 0;
         for (int i = 0; i < pItem->SpecialNum; ++i)
         {
             SetPetItemConvert(pItem, &gs_PetInfo);
+            if (IsHiddenItemOption(pItem->Type, pItem->Special[i]))
+            {
+                continue;
+            }
+
             GetSpecialOptionText(pItem->Type, TextList[TextNum], pItem->Special[i], pItem->SpecialValue[i], 0);
             TextListColor[TextNum] = TEXT_COLOR_BLUE;
             TextBold[TextNum] = false;
