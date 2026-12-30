@@ -14,6 +14,8 @@
 #include "GameLogic/Items/TwoHandedWeaponBonus.h"
 #include "GameLogic/Items/PlusThirteenBonus.h"
 #include "GameLogic/Buffs/BuffDetails.h"
+#include "GameLogic/Buffs/BuffVariants.h"
+#include "UI/NewUI/HUD/BuffIcon.h"
 #include "Network/Server/BuffDetailsProtocol.h"
 #include "UI/NewUI/HUD/BuffTooltip.h"
 #include "UI/NewUI/HUD/BuffDuration.h"
@@ -23,41 +25,40 @@ using namespace SEASON3B;
 
 namespace
 {
-    // One cell of the icon sheets, in texels of the original art.
-    const float BUFF_SOURCE_WIDTH = 20.0f;
-    const float BUFF_SOURCE_HEIGHT = 28.0f;
-    const float BUFF_SHEET_SIZE = 256.0f;
-    // Size on the 640 x 480 canvas: three quarters of the artwork, so the row stays small.
-    const float BUFF_IMG_WIDTH = 15.0f;
-    const float BUFF_IMG_HEIGHT = 21.0f;
-    const int BUFF_MAX_LINE_COUNT = 8;
-    const int BUFF_IMG_SPACE = 3;
-    const int BUFF_ROW_WIDTH = BUFF_MAX_LINE_COUNT * static_cast<int>(BUFF_IMG_WIDTH) + (BUFF_MAX_LINE_COUNT - 1) * BUFF_IMG_SPACE;
-    const int BUFF_TOP = 15;
-    constexpr wchar_t TwoHandedBonusTitle[] = L"Two-handed weapon bonus";
-    constexpr wchar_t PhysicalBonusText[] = L"Physical damage +15%";
-    constexpr wchar_t WizardryBonusText[] = L"Wizardry damage +15%";
-    constexpr wchar_t TwoHandedBonusCondition[] = L"Active while a two-handed weapon is equipped";
-    constexpr wchar_t TwoHandedBonusLabel[] = L"2H";
-    constexpr int TwoHandedTooltipLines = 4;
-    constexpr wchar_t PlusThirteenTitle[] = L"+13 set bonus";
-    constexpr wchar_t PlusThirteenVitalityText[] = L"Vitality +100";
-    constexpr wchar_t PlusThirteenIgnoreDefenceText[] = L"Ignore opponent's defence +5%";
-    constexpr wchar_t PlusThirteenCondition[] = L"Active while a full +13 armor set of one kind is worn";
-    constexpr int PlusThirteenTooltipLines = 4;
-    constexpr wchar_t PlusThirteenWeaponTitle[] = L"+13 weapon bonus";
-    constexpr wchar_t PlusThirteenWeaponChanceText[] = L"6% chance of a crimson strike";
-    constexpr wchar_t PlusThirteenWeaponDamageText[] = L"Deals 50% more than an excellent hit";
-    constexpr wchar_t PlusThirteenWeaponCondition[] = L"Active while a +13 weapon is equipped";
-    constexpr int PlusThirteenWeaponTooltipLines = 4;
-    // The +13 icon atlas: two 20 x 28 icons in a 64 x 64 texture, 32 texels apart, each 4 texels in from the corner of
-    // its cell; the cell around an icon repeats the icon's edge pixels so filtering never blends in a neighbour.
-    constexpr float PlusThirteenAtlasWidth = 64.0f;
-    constexpr float PlusThirteenAtlasHeight = 64.0f;
-    constexpr float PlusThirteenCellStride = 32.0f;
-    constexpr float PlusThirteenCellInset = 4.0f;
-    constexpr int PlusThirteenSetCell = 0;
-    constexpr int PlusThirteenWeaponCell = 1;
+using UI::Buffs::Icon::SourceHeight;
+using UI::Buffs::Icon::SourceWidth;
+// Size on the 640 x 480 canvas: three quarters of the artwork, so the row stays small.
+const float BUFF_IMG_WIDTH = 15.0f;
+const float BUFF_IMG_HEIGHT = 21.0f;
+const int BUFF_MAX_LINE_COUNT = 8;
+const int BUFF_IMG_SPACE = 3;
+const int BUFF_ROW_WIDTH =
+    BUFF_MAX_LINE_COUNT * static_cast<int>(BUFF_IMG_WIDTH) + (BUFF_MAX_LINE_COUNT - 1) * BUFF_IMG_SPACE;
+const int BUFF_TOP = 15;
+constexpr wchar_t TwoHandedBonusTitle[] = L"Two-handed weapon bonus";
+constexpr wchar_t PhysicalBonusText[] = L"Physical damage +15%";
+constexpr wchar_t WizardryBonusText[] = L"Wizardry damage +15%";
+constexpr wchar_t TwoHandedBonusCondition[] = L"Active while a two-handed weapon is equipped";
+constexpr wchar_t TwoHandedBonusLabel[] = L"2H";
+constexpr int TwoHandedTooltipLines = 4;
+constexpr wchar_t PlusThirteenTitle[] = L"+13 set bonus";
+constexpr wchar_t PlusThirteenVitalityText[] = L"Vitality +100";
+constexpr wchar_t PlusThirteenIgnoreDefenceText[] = L"Ignore opponent's defence +5%";
+constexpr wchar_t PlusThirteenCondition[] = L"Active while a full +13 armor set of one kind is worn";
+constexpr int PlusThirteenTooltipLines = 4;
+constexpr wchar_t PlusThirteenWeaponTitle[] = L"+13 weapon bonus";
+constexpr wchar_t PlusThirteenWeaponChanceText[] = L"6% chance of a crimson strike";
+constexpr wchar_t PlusThirteenWeaponDamageText[] = L"Deals 50% more than an excellent hit";
+constexpr wchar_t PlusThirteenWeaponCondition[] = L"Active while a +13 weapon is equipped";
+constexpr int PlusThirteenWeaponTooltipLines = 4;
+// The +13 icon atlas: two 20 x 28 icons in a 64 x 64 texture, 32 texels apart, each 4 texels in from the corner of
+// its cell; the cell around an icon repeats the icon's edge pixels so filtering never blends in a neighbour.
+constexpr float PlusThirteenAtlasWidth = 64.0f;
+constexpr float PlusThirteenAtlasHeight = 64.0f;
+constexpr float PlusThirteenCellStride = 32.0f;
+constexpr float PlusThirteenCellInset = 4.0f;
+constexpr int PlusThirteenSetCell = 0;
+constexpr int PlusThirteenWeaponCell = 1;
 };
 
 SEASON3B::CNewUIBuffWindow::CNewUIBuffWindow()
@@ -112,114 +113,22 @@ void SEASON3B::CNewUIBuffWindow::SetPos(int /*iScreenWidth*/)
     SetPos((REFERENCE_WIDTH - BUFF_ROW_WIDTH) / 2, BUFF_TOP);
 }
 
-static eBuffState NormalizeBuffState(eBuffState raw)
-{
-    switch (raw)
-    {
-    case EFFECT_GREATER_LIFE_ENHANCED:
-    case EFFECT_GREATER_LIFE_MASTERED:
-        return eBuff_Life;
-    case EFFECT_MAGIC_CIRCLE_IMPROVED:
-    case EFFECT_MAGIC_CIRCLE_ENHANCED:
-        return eBuff_SwellOfMagicPower;
-    case EFFECT_GREATER_CRITICAL_DAMAGE_MASTERED:
-    case EFFECT_GREATER_CRITICAL_DAMAGE_EXTENDED:
-        return eBuff_AddCriticalDamage;
-    case EFFECT_INFINITY_ARROW_IMPROVED:
-        return eBuff_InfinityArrow;
-    case EFFECT_BLIND_IMPROVED:
-        return eDeBuff_Blind;
-    case EFFECT_POISON_ARROW_IMPROVED:
-        return EFFECT_POISON_ARROW;
-    case EFFECT_BLESS_IMPROVED:
-        return EFFECT_BLESS;
-    case EFFECT_IRON_DEFENSE_IMPROVED:
-        return EFFECT_IRON_DEFENSE;
-    case EFFECT_BLOOD_HOWLING_IMPROVED:
-        return EFFECT_BLOOD_HOWLING;
-    case EFFECT_GREATER_DEFENSE_SUCCESS_RATE_IMPROVED:
-    case EFFECT_GREATER_DEFENSE_SUCCESS_RATE_ENHANCED:
-        return eBuff_Def_up_Ourforces;
-    case EFFECT_FITNESS_IMPROVED:
-        return eBuff_Hp_up_Ourforces;
-    case EFFECT_MANA_SHIELD_MASTERED:
-        return eBuff_WizDefense;
-    default:
-        return raw;
-    }
-}
-
-static int BuffTier(eBuffState buf)
-{
-    switch (buf)
-    {
-    case EFFECT_GREATER_LIFE_ENHANCED:
-    case EFFECT_MAGIC_CIRCLE_IMPROVED:
-    case EFFECT_GREATER_CRITICAL_DAMAGE_EXTENDED:
-    case EFFECT_INFINITY_ARROW_IMPROVED:
-    case EFFECT_BLIND_IMPROVED:
-    case EFFECT_POISON_ARROW_IMPROVED:
-    case EFFECT_BLESS_IMPROVED:
-    case EFFECT_IRON_DEFENSE_IMPROVED:
-    case EFFECT_BLOOD_HOWLING_IMPROVED:
-    case EFFECT_GREATER_DEFENSE_SUCCESS_RATE_IMPROVED:
-    case EFFECT_FITNESS_IMPROVED:
-    case EFFECT_MANA_SHIELD_MASTERED:
-        return 1;
-    case EFFECT_GREATER_LIFE_MASTERED:
-    case EFFECT_MAGIC_CIRCLE_ENHANCED:
-    case EFFECT_GREATER_CRITICAL_DAMAGE_MASTERED:
-    case EFFECT_GREATER_DEFENSE_SUCCESS_RATE_ENHANCED:
-        return 2;
-    default:
-        return 0;
-    }
-}
-
 void SEASON3B::CNewUIBuffWindow::BuffSort(std::list<eBuffState>& buffstate)
 {
     OBJECT* pHeroObject = &Hero->Object;
-    int iBuffSize = g_CharacterBuffSize(pHeroObject);
+    std::vector<eBuffState> active;
 
-    eBuffState top[eBuff_Count] = {};
-
-    for (int i = 0; i < iBuffSize; ++i)
+    for (int i = 0; i < g_CharacterBuffSize(pHeroObject); ++i)
     {
-        eBuffState buf = g_CharacterBuff(pHeroObject, i);
-        if (buf == eBuffNone || buf >= eBuff_Count)
+        const eBuffState buf = g_CharacterBuff(pHeroObject, i);
+        if (!SetDisableRenderBuff(buf))
         {
-            continue;
-        }
-        if (SetDisableRenderBuff(buf))
-        {
-            continue;
-        }
-
-        eBuffState base = NormalizeBuffState(buf);
-        if (top[base] == eBuffNone || BuffTier(buf) > BuffTier(top[base]))
-        {
-            top[base] = buf;
+            active.push_back(buf);
         }
     }
 
-    for (int i = 0; i < iBuffSize; ++i)
+    for (const eBuffState buf : GameLogic::Buffs::KeepStrongest(active))
     {
-        eBuffState buf = g_CharacterBuff(pHeroObject, i);
-        if (buf == eBuffNone || buf >= eBuff_Count)
-        {
-            continue;
-        }
-        if (SetDisableRenderBuff(buf))
-        {
-            continue;
-        }
-
-        eBuffState base = NormalizeBuffState(buf);
-        if (buf != top[base])
-        {
-            continue;
-        }
-
         eBuffClass eBuffClassType = g_IsBuffClass(buf);
         if (eBuffClassType == eBuffClass_Buff)
         {
@@ -228,10 +137,6 @@ void SEASON3B::CNewUIBuffWindow::BuffSort(std::list<eBuffState>& buffstate)
         else if (eBuffClassType == eBuffClass_DeBuff)
         {
             buffstate.push_back(buf);
-        }
-        else
-        {
-            continue;
         }
     }
 }
@@ -385,7 +290,7 @@ void SEASON3B::CNewUIBuffWindow::RenderBuffStatus(BUFF_RENDER renderstate)
 
         if (renderstate == BUFF_RENDER_ICON)
         {
-            RenderBuffIcon(buff, x, y, BUFF_IMG_WIDTH, BUFF_IMG_HEIGHT);
+            UI::Buffs::Icon::Render(buff, x, y, BUFF_IMG_WIDTH, BUFF_IMG_HEIGHT);
 #ifdef _DEBUG
             int iBuffReferenceCount = g_CharacterBuffCount(pHeroObject, buff);
             RenderNumber(x + 5, y + 5, iBuffReferenceCount, 1.f);
@@ -495,14 +400,13 @@ void SEASON3B::CNewUIBuffWindow::RenderBonusBadge(BUFF_RENDER renderstate, int i
         const float u = (iconCell * PlusThirteenCellStride + PlusThirteenCellInset) / PlusThirteenAtlasWidth;
         const float v = PlusThirteenCellInset / PlusThirteenAtlasHeight;
         RenderBitmap(IMAGE_BUFF_PLUS13_ICONS, position.x, position.y, BUFF_IMG_WIDTH, BUFF_IMG_HEIGHT, u, v,
-                     BUFF_SOURCE_WIDTH / PlusThirteenAtlasWidth, BUFF_SOURCE_HEIGHT / PlusThirteenAtlasHeight);
+                     SourceWidth / PlusThirteenAtlasWidth, SourceHeight / PlusThirteenAtlasHeight);
         return;
     }
 
     if (renderstate == BUFF_RENDER_ICON)
     {
-        eBuffState artwork = eBuff_Scroll_Strengthen;
-        RenderBuffIcon(artwork, position.x, position.y, BUFF_IMG_WIDTH, BUFF_IMG_HEIGHT);
+        UI::Buffs::Icon::Render(eBuff_Scroll_Strengthen, position.x, position.y, BUFF_IMG_WIDTH, BUFF_IMG_HEIGHT);
         const DWORD textColor = g_pRenderText->GetTextColor();
         const DWORD backgroundColor = g_pRenderText->GetBgColor();
         g_pRenderText->SetFont(g_hFontBold);
@@ -535,48 +439,13 @@ void SEASON3B::CNewUIBuffWindow::RenderBonusBadge(BUFF_RENDER renderstate, int i
                                IMAGE_BUFF_TOOLTIP_ORNAMENTS, false, true);
 }
 
-void SEASON3B::CNewUIBuffWindow::RenderBuffIcon(eBuffState& eBuffType, float x, float y, float width, float height)
-{
-    int iWidthIndex, iHeightIndex;
-    float u, v;
-
-    if (eBuffType < 81) // eBuff_Berserker
-    {
-        iWidthIndex = (eBuffType - 1) % 10;
-        iHeightIndex = (eBuffType - 1) / 10;
-
-        u = iWidthIndex * BUFF_SOURCE_WIDTH / BUFF_SHEET_SIZE;
-        v = iHeightIndex * BUFF_SOURCE_HEIGHT / BUFF_SHEET_SIZE;
-
-        RenderBitmap(IMAGE_BUFF_STATUS, x, y, width, height, u, v, BUFF_SOURCE_WIDTH / BUFF_SHEET_SIZE, BUFF_SOURCE_HEIGHT / BUFF_SHEET_SIZE);
-    }
-    else if (eBuffType < 161)
-    {
-        // eBuff_Santa
-        iWidthIndex = (eBuffType - 81) % 10; // eBuff_Berserker
-        iHeightIndex = (eBuffType - 81) / 10; // eBuff_Berserker
-
-        u = iWidthIndex * BUFF_SOURCE_WIDTH / BUFF_SHEET_SIZE;
-        v = iHeightIndex * BUFF_SOURCE_HEIGHT / BUFF_SHEET_SIZE;
-
-        RenderBitmap(IMAGE_BUFF_STATUS2, x, y, width, height, u, v, BUFF_SOURCE_WIDTH / BUFF_SHEET_SIZE, BUFF_SOURCE_HEIGHT / BUFF_SHEET_SIZE);
-    }
-    else
-    {
-        const int index = eBuffType - 161;
-        u = (index % 10) * BUFF_SOURCE_WIDTH / BUFF_SHEET_SIZE;
-        v = (index / 10) * BUFF_SOURCE_HEIGHT / BUFF_SHEET_SIZE;
-        RenderBitmap(IMAGE_BUFF_STATUS3, x, y, width, height, u, v, BUFF_SOURCE_WIDTH / BUFF_SHEET_SIZE, BUFF_SOURCE_HEIGHT / BUFF_SHEET_SIZE);
-    }
-}
-
 void SEASON3B::CNewUIBuffWindow::RenderBuffTooltip(eBuffClass& eBuffClassType, eBuffState& eBuffType, float x, float y)
 {
     int count = 0;
     auto info = g_BuffInfo(eBuffType);
     if (info.s_BuffName[0] == L'\0')
     {
-        info = g_BuffInfo(NormalizeBuffState(eBuffType));
+        info = g_BuffInfo(GameLogic::Buffs::PlainVariant(eBuffType));
     }
     UI::Buffs::Tooltip::Append(info.s_BuffName, TEXT_COLOR_BLUE, true, count);
     UI::Buffs::Tooltip::AppendDivider(count);
