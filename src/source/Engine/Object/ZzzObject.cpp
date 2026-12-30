@@ -8897,6 +8897,19 @@ void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int 
             Vector(1.f, 1.f, 1.f, b->BodyLight);
             b->RenderBody(RENDER_BRIGHT | RENDER_CHROME5, Alpha, o->BlendMesh, o->BlendMeshLight, o->BlendMeshTexCoordU * 8.f, o->BlendMeshTexCoordV * 2.f, -1, BITMAP_CHROME2);
         }
+        // Battle armour is checked first, so poison, ice, stun and the like never recolour it.
+        else if (GameLogic::Items::BattleSet::IsBattlePiece(
+                     (UI::Items::BattleLook::DrawnFor >= 0 ? UI::Items::BattleLook::DrawnFor : Type) - MODEL_ITEM,
+                     MAX_ITEM_INDEX))
+        {
+            if (g_isCharacterBuff(o, eDeBuff_Stun))
+            {
+                DeleteEffect(BITMAP_SKULL, o, 5);
+                CreateEffect(BITMAP_SKULL, o->Position, o->Angle, Light, 5, o);
+            }
+
+            RenderBattleArmor(b, o, Type, Light, Alpha, RenderType);
+        }
         else if (g_isCharacterBuff(o, eDeBuff_Poison) && g_isCharacterBuff(o, eDeBuff_Freeze))
         {
             Vector(Luminosity * 0.3f, Luminosity * 1.f, Luminosity * 1.f, b->BodyLight);
@@ -8933,12 +8946,6 @@ void RenderPartObjectEffect(OBJECT* o, int Type, vec3_t Light, float Alpha, int 
         {
             Vector(Luminosity * 0.3f, Luminosity * 0.5f, Luminosity * 1.f, b->BodyLight);
             RenderPartObjectBody(b, o, Type, Alpha, RenderType);
-        }
-        else if (GameLogic::Items::BattleSet::IsBattlePiece(
-                     (UI::Items::BattleLook::DrawnFor >= 0 ? UI::Items::BattleLook::DrawnFor : Type) - MODEL_ITEM,
-                     MAX_ITEM_INDEX))
-        {
-            RenderBattleArmor(b, o, Type, Light, Alpha, RenderType);
         }
         else if (Level < 3 || o->Type == MODEL_ZEN)
         {
