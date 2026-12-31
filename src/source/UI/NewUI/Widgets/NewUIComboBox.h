@@ -47,7 +47,7 @@ namespace SEASON3B
          * @param initialIdx       Initial selected index (clamped to [0, itemCount))
          * @param maxVisibleItems  Max rows shown in the expanded dropdown at once. When
          *                         `itemCount` exceeds this, the list becomes scrollable
-         *                         (mouse wheel + scrollbar indicator). Pass 0 (default)
+         *                         (mouse wheel + draggable scrollbar). Pass 0 (default)
          *                         to always show the full list.
          */
         void Setup(int x, int y, int width, int itemHeight,
@@ -59,7 +59,11 @@ namespace SEASON3B
         int  GetSelectedIndex() const { return m_SelectedIndex; }
 
         bool IsOpen() const { return m_bOpen; }
-        void Close() { m_bOpen = false; }
+        void Close()
+        {
+            m_bOpen = false;
+            m_bDraggingThumb = false;
+        }
 
         /**
          * @brief The expanded list's rectangle while the combo is open. Owners that draw 3D content (item
@@ -121,6 +125,8 @@ namespace SEASON3B
         // Scrolling
         int m_MaxVisibleItems = 0;  // 0 = show all, no scrollbar
         int m_ScrollOffset = 0;     // index of the first visible row
+        bool m_bDraggingThumb = false;
+        int m_DragGrabY = 0; // mouse position inside the thumb while dragging
 
         // Geometry helpers -- all use UI-space coordinates.
         int  GetVisibleCount() const;       // Rows actually rendered in the open list
@@ -130,6 +136,10 @@ namespace SEASON3B
         int  GetListHeight() const { return GetVisibleCount() * m_ItemHeight; }
         int  GetItemIndexAtMouse() const;   // -1 if no visible item hit
         void ClampScrollOffset();
+        int GetThumbHeight() const;
+        int GetThumbY() const;
+        bool UpdateScrollbarDrag(); // true while the scrollbar owns the mouse button
+        void DragThumbTo(int thumbY);
         void ScrollToShowIndex(int idx);    // Ensure `idx` is in the visible window
         void RenderClosedField();
         void RenderSkinnedField(bool hovered);
