@@ -126,7 +126,7 @@ namespace SEASON3B
         int m_MaxVisibleItems = 0;  // 0 = show all, no scrollbar
         int m_ScrollOffset = 0;     // index of the first visible row
         bool m_bDraggingThumb = false;
-        int m_DragGrabY = 0;        // mouse position inside the thumb while dragging
+        int m_DragGrabY = 0; // mouse position inside the thumb while dragging
 
         // Geometry helpers -- all use UI-space coordinates.
         int  GetVisibleCount() const;       // Rows actually rendered in the open list
@@ -136,9 +136,9 @@ namespace SEASON3B
         int  GetListHeight() const { return GetVisibleCount() * m_ItemHeight; }
         int  GetItemIndexAtMouse() const;   // -1 if no visible item hit
         void ClampScrollOffset();
-        int  GetThumbHeight() const;
-        int  GetThumbY() const;
-        bool UpdateScrollbarDrag();         // true while the scrollbar owns the mouse button
+        int GetThumbHeight() const;
+        int GetThumbY() const;
+        bool UpdateScrollbarDrag(); // true while the scrollbar owns the mouse button
         void DragThumbTo(int thumbY);
         void ScrollToShowIndex(int idx);    // Ensure `idx` is in the visible window
         void RenderClosedField();
