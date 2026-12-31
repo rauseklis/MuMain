@@ -90,6 +90,7 @@ CNewUISystem::CNewUISystem()
     m_pNewSetItemExplanation = nullptr;
     m_pNewQuickCommandWindow = nullptr;
     m_pNewMoveCommandWindow = nullptr;
+    m_pNewEventWindow = nullptr;
     m_pNewSiegeWarfare = nullptr;
     m_pNewItemEnduranceInfo = nullptr;
     m_pNewBuffWindow = nullptr;
@@ -414,6 +415,10 @@ bool CNewUISystem::LoadMainSceneInterface()
     if (m_pNewMoveCommandWindow->Create(m_pNewUIMng, 1, 1) == false)
         return false;
 
+    m_pNewEventWindow = new CNewUIEventWindow;
+    if (m_pNewEventWindow->Create(m_pNewUIMng, PanelColumnX(1), 0) == false)
+        return false;
+
     m_pNewDuelWindow = new CNewUIDuelWindow;
     if (m_pNewDuelWindow->Create(m_pNewUIMng, 509, 359) == false)
     {
@@ -625,6 +630,7 @@ void CNewUISystem::UnloadMainSceneInterface()
     SAFE_DELETE(m_pNewCommandWindow);
     SAFE_DELETE(m_pNewHeroPositionInfo);
     SAFE_DELETE(m_pNewMoveCommandWindow);
+    SAFE_DELETE(m_pNewEventWindow);
     SAFE_DELETE(m_pNewUIHotKey);
     SAFE_DELETE(m_pNewSiegeWarfare);
     SAFE_DELETE(m_pNewItemEnduranceInfo);
@@ -1074,6 +1080,16 @@ void CNewUISystem::Show(DWORD dwKey)
         Hide(INTERFACE_SETITEM_EXPLANATION);
         m_pNewMoveCommandWindow->OpenningProcess();
     }
+    else if (dwKey == INTERFACE_EVENTWINDOW)
+    {
+        HideGroupBeforeOpenInterface();
+        Hide(INTERFACE_CHARACTER);
+        Hide(INTERFACE_INVENTORY);
+        Hide(INTERFACE_INVENTORY_EXT);
+        Hide(INTERFACE_MYQUEST);
+        Hide(INTERFACE_PET);
+        m_pNewEventWindow->OpenningProcess();
+    }
     else if (dwKey == INTERFACE_CHATINPUTBOX)
     {
         m_pNewChatInputBox->OpenningProcess();
@@ -1515,6 +1531,10 @@ void CNewUISystem::Hide(DWORD dwKey)
     {
         m_pNewCommandWindow->ClosingProcess();
     }
+    else if (dwKey == INTERFACE_EVENTWINDOW)
+    {
+        m_pNewEventWindow->ClosingProcess();
+    }
     else if (dwKey == INTERFACE_CHATINPUTBOX)
     {
         m_pNewChatInputBox->ClosingProcess();
@@ -1828,17 +1848,12 @@ void CNewUISystem::HideAllGroupB()
 void CNewUISystem::HideGroupBeforeOpenInterface()
 {
     DWORD dwGroupC[] = {
-        INTERFACE_PARTY,
-        INTERFACE_COMMAND,
-        INTERFACE_COMMAND_LIST,
-        INTERFACE_GUILDINFO,
-        INTERFACE_GOLD_BOWMAN,
-        INTERFACE_GOLD_BOWMAN_LENA,
-        INTERFACE_GENSRANKING,
-        INTERFACE_MUHELPER,
-        INTERFACE_MUHELPER_EXT,
-        INTERFACE_MUHELPER_SKILL_LIST,
-        0,
+        INTERFACE_PARTY,        INTERFACE_COMMAND,
+        INTERFACE_COMMAND_LIST, INTERFACE_GUILDINFO,
+        INTERFACE_GOLD_BOWMAN,  INTERFACE_GOLD_BOWMAN_LENA,
+        INTERFACE_GENSRANKING,  INTERFACE_MUHELPER,
+        INTERFACE_MUHELPER_EXT, INTERFACE_MUHELPER_SKILL_LIST,
+        INTERFACE_EVENTWINDOW,  0,
     };
 
     if (m_pNewUIMng)
@@ -2464,6 +2479,11 @@ CNewUIQuickCommandWindow* CNewUISystem::GetUI_NewQuickCommandWindow() const
 CNewUIMoveCommandWindow* CNewUISystem::GetUI_NewMoveCommandWindow() const
 {
     return m_pNewMoveCommandWindow;
+}
+
+CNewUIEventWindow* CNewUISystem::GetUI_NewEventWindow() const
+{
+    return m_pNewEventWindow;
 }
 
 CNewUIBattleSoccerScore* CNewUISystem::GetUI_NewBattleSoccerScore() const

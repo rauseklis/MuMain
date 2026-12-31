@@ -14439,6 +14439,30 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
         {
             GameLogic::Commands::Catalog().AddFromPacket(ReceiveBuffer, Size);
         }
+        else if (subcode == 0x02 && Size >= 48)
+        {
+            // EventListEntry (C1 F5 02): one message per timed event, for the event window.
+            // Layout: [4] index, [5] count, [6] isActive, [8..11] secondsToNextStart (LE), [12..43] name (UTF-8),
+            // [44..47] server time of day in seconds (LE).
+            const BYTE index = ReceiveBuffer[4];
+            const BYTE count = ReceiveBuffer[5];
+            const bool active = ReceiveBuffer[6] != 0;
+            const unsigned int seconds = (unsigned int)ReceiveBuffer[8] | ((unsigned int)ReceiveBuffer[9] << 8) |
+                                         ((unsigned int)ReceiveBuffer[10] << 16) |
+                                         ((unsigned int)ReceiveBuffer[11] << 24);
+
+            const unsigned int serverSeconds =
+                (unsigned int)ReceiveBuffer[44] | ((unsigned int)ReceiveBuffer[45] << 8) |
+                ((unsigned int)ReceiveBuffer[46] << 16) | ((unsigned int)ReceiveBuffer[47] << 24);
+
+            char rawName[33];
+            memcpy(rawName, &ReceiveBuffer[12], 32);
+            rawName[32] = '\0';
+            wchar_t name[33] = {0};
+            MultiByteToWideChar(CP_UTF8, 0, rawName, -1, name, 33);
+
+            g_pNewEventWindow->ReceiveEntry(index, count, name, seconds, active, serverSeconds);
+        }
         else
         {
             g_ConsoleDebug->Write(MCD_RECEIVE, L"Recv [0xF5][0x%02x] (unknown)", subcode);
