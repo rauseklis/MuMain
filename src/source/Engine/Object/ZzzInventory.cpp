@@ -2701,7 +2701,7 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
     }
     else if (ip->Type == ITEM_SEAL_OF_SUSTENANCE)
     {
-        mu_swprintf(TextList[TextNum], I18N::Game::PreventsExperiencesToBeGained);
+        mu_swprintf(TextList[TextNum], I18N::Game::PreventsExperienceFromBeingGained);
         TextListColor[TextNum] = TEXT_COLOR_BLUE;
         TextBold[TextNum] = false;
         TextNum++;
@@ -2927,12 +2927,16 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
     }
     else if (ip->Type == ITEM_DEMON)
     {
-        mu_swprintf(TextList[TextNum], I18N::Game::DamageAndWizardryIncrease20);
+        mu_swprintf(TextList[TextNum], I18N::Game::DamageWizardryAndCurseIncrease20);
         TextListColor[TextNum] = TEXT_COLOR_BLUE;
         TextBold[TextNum] = false;
         TextNum++;
         mu_swprintf(TextList[TextNum], I18N::Game::AttackSpeedIncrease5);
         TextListColor[TextNum] = TEXT_COLOR_PURPLE;
+        TextBold[TextNum] = false;
+        TextNum++;
+        mu_swprintf(TextList[TextNum], I18N::Game::YouLose3HPPerHit);
+        TextListColor[TextNum] = TEXT_COLOR_RED;
         TextBold[TextNum] = false;
         TextNum++;
     }
@@ -2961,12 +2965,7 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         TextBold[TextNum] = false;
         TextNum++;
 
-        mu_swprintf(TextList[TextNum], I18N::Game::DamageWizardryAndCurseIncrease10);
-        TextListColor[TextNum] = TEXT_COLOR_BLUE;
-        TextBold[TextNum] = false;
-        TextNum++;
-
-        mu_swprintf(TextList[TextNum], I18N::Game::AttackSpeedIncrease5);
+        mu_swprintf(TextList[TextNum], I18N::Game::AttackSpeedIncrease10);
         TextListColor[TextNum] = TEXT_COLOR_BLUE;
         TextBold[TextNum] = false;
         TextNum++;
@@ -3206,7 +3205,7 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
     }
     else if (ip->Type == ITEM_CHERRY_BLOSSOM_FLOWER_PETAL)
     {
-        mu_swprintf(TextList[TextNum], I18N::Game::AttackPowerIncrement40);
+        mu_swprintf(TextList[TextNum], I18N::Game::DamageAndWizardryIncrease40);
         TextListColor[TextNum] = TEXT_COLOR_BLUE;
         TextBold[TextNum] = false;
         TextNum++;
@@ -3347,6 +3346,10 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         {
             mu_swprintf(TextList[TextNum], I18N::Game::CannotRepair);
             TextListColor[TextNum] = TEXT_COLOR_RED;
+            TextBold[TextNum] = false;
+            TextNum++;
+            mu_swprintf(TextList[TextNum], I18N::Game::OnlyOneRingBonusWorksPandaSkeletonOrWizard);
+            TextListColor[TextNum] = TEXT_COLOR_YELLOW;
             TextBold[TextNum] = false;
             TextNum++;
         }
@@ -4070,8 +4073,10 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
     }
     if (ip->Type == ITEM_IMP)
     {
-        mu_swprintf(TextList[TextNum], I18N::Game::DamageAndWizardryIncrease15);
+        mu_swprintf(TextList[TextNum], I18N::Game::DamageWizardryAndCurseIncrease15);
         TextListColor[TextNum] = TEXT_COLOR_WHITE; TextBold[TextNum] = false; TextNum++;
+        mu_swprintf(TextList[TextNum], I18N::Game::YouLose2HPPerHit);
+        TextListColor[TextNum] = TEXT_COLOR_RED; TextBold[TextNum] = false; TextNum++;
     }
     if ((ip->Type >= ITEM_WING && ip->Type <= ITEM_WINGS_OF_SATAN) || ip->Type == ITEM_WING_OF_CURSE)
     {
@@ -5180,6 +5185,14 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         TextListColor[TextNum] = TEXT_COLOR_BLUE;
         TextBold[TextNum] = false;
         TextNum++;
+        mu_swprintf(TextList[TextNum], I18N::Game::FinalDamageIncrease30);
+        TextListColor[TextNum] = TEXT_COLOR_BLUE;
+        TextBold[TextNum] = false;
+        TextNum++;
+        mu_swprintf(TextList[TextNum], I18N::Game::OnlyOneRingBonusWorksPandaSkeletonOrWizard);
+        TextListColor[TextNum] = TEXT_COLOR_YELLOW;
+        TextBold[TextNum] = false;
+        TextNum++;
         mu_swprintf(TextList[TextNum], L"\n"); TextNum++; SkipNum++;
         mu_swprintf(TextList[TextNum], I18N::Game::UnableToEquipWithADifferentTransformationRing);
         TextListColor[TextNum] = TEXT_COLOR_RED;
@@ -5196,6 +5209,10 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         TextListColor[TextNum] = TEXT_COLOR_BLUE;
         TextBold[TextNum] = false;
         TextNum++;
+        mu_swprintf(TextList[TextNum], I18N::Game::ExcellentDamageChanceIncrease5);
+        TextListColor[TextNum] = TEXT_COLOR_BLUE;
+        TextBold[TextNum] = false;
+        TextNum++;
         mu_swprintf(TextList[TextNum], L"\n"); TextNum++; SkipNum++;
         mu_swprintf(TextList[TextNum], I18N::Game::EquippingAlongWithAPetSkeleton);
         TextListColor[TextNum] = TEXT_COLOR_BLUE;
@@ -5203,6 +5220,10 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         TextNum++;
         mu_swprintf(TextList[TextNum], I18N::Game::EXPIncrease10);
         TextListColor[TextNum] = TEXT_COLOR_BLUE;
+        TextBold[TextNum] = false;
+        TextNum++;
+        mu_swprintf(TextList[TextNum], I18N::Game::OnlyOneRingBonusWorksPandaSkeletonOrWizard);
+        TextListColor[TextNum] = TEXT_COLOR_YELLOW;
         TextBold[TextNum] = false;
         TextNum++;
         mu_swprintf(TextList[TextNum], L"\n"); TextNum++; SkipNum++;

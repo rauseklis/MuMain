@@ -41,6 +41,13 @@ namespace
     // network with a packet every single rendered frame.
     constexpr double MIDDLE_CLICK_STAT_ADD_INTERVAL_MS = 1000.0 / 15.0;
 
+    // The rings of the X shop: only one of them gives its bonus at a time.
+    bool IsShopRing(const ITEM* ring)
+    {
+        return ring->Type == ITEM_PANDA_TRANSFORMATION_RING || ring->Type == ITEM_SKELETON_TRANSFORMATION_RING
+            || (ring->Type == ITEM_WIZARDS_RING && ring->Level == 0);
+    }
+
     float GetMasterSkillValue(ActionSkillType skill)
     {
         return CharacterAttribute->MasterSkillInfo[skill].GetSkillValue();
@@ -731,6 +738,12 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
             iNonExpiredRRingType = pItemRingRight->Type;
         }
 
+        // Only one shop ring gives its bonus: the one in the first ring slot.
+        if (IsShopRing(pItemRingRight) && iNonExpiredRRingType != -1 && IsShopRing(pItemRingLeft))
+        {
+            iNonExpiredLRingType = -1;
+        }
+
         int maxIAttackDamageMin = 0;
         int maxIAttackDamageMax = 0;
         if (iNonExpiredLRingType == ITEM_CHRISTMAS_TRANSFORMATION_RING || iNonExpiredRRingType == ITEM_CHRISTMAS_TRANSFORMATION_RING)
@@ -766,22 +779,14 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
         {
             if (false == pItemHelper->bExpiredPeriod)
             {
-                iAttackDamageMin += int(float(iAttackDamageMin) * 0.4f);
-                iAttackDamageMax += int(float(iAttackDamageMax) * 0.4f);
-            }
-        }
-        if (pItemHelper->Type == ITEM_PET_SKELETON)
-        {
-            if (false == pItemHelper->bExpiredPeriod)
-            {
                 iAttackDamageMin += int(float(iAttackDamageMin) * 0.2f);
                 iAttackDamageMax += int(float(iAttackDamageMax) * 0.2f);
             }
         }
         if (pItemHelper->Type == ITEM_IMP)
         {
-            iAttackDamageMin += int(float(iAttackDamageMin) * 0.3f);
-            iAttackDamageMax += int(float(iAttackDamageMax) * 0.3f);
+            iAttackDamageMin += int(float(iAttackDamageMin) * 0.15f);
+            iAttackDamageMax += int(float(iAttackDamageMax) * 0.15f);
         }
     }
 
@@ -1107,7 +1112,7 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
 
     ITEM* phelper = &CharacterMachine->Equipment[EQUIPMENT_HELPER];
     if (phelper->Durability != 0 &&
-        (phelper->Type == ITEM_DEMON || phelper->Type == ITEM_PET_SKELETON))
+        phelper->Type == ITEM_DEMON)
     {
         if (IsRequireEquipItem(phelper))
         {
@@ -1334,6 +1339,12 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
             iNonExpiredRRingType = pItemRingRight->Type;
         }
 
+        // Only one shop ring gives its bonus: the one in the first ring slot.
+        if (IsShopRing(pItemRingRight) && iNonExpiredRRingType != -1 && IsShopRing(pItemRingLeft))
+        {
+            iNonExpiredLRingType = -1;
+        }
+
         int maxIMagicDamageMin = 0;
         int maxIMagicDamageMax = 0;
 
@@ -1370,22 +1381,14 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
             {
                 if (false == pItemHelper->bExpiredPeriod)
                 {
-                    iMagicDamageMin += int(float(iMagicDamageMin) * 0.4f);
-                    iMagicDamageMax += int(float(iMagicDamageMax) * 0.4f);
-                }
-            }
-            if (pItemHelper->Type == ITEM_PET_SKELETON)
-            {
-                if (false == pItemHelper->bExpiredPeriod)
-                {
                     iMagicDamageMin += int(float(iMagicDamageMin) * 0.2f);
                     iMagicDamageMax += int(float(iMagicDamageMax) * 0.2f);
                 }
             }
             if (pItemHelper->Type == ITEM_IMP)
             {
-                iMagicDamageMin += int(float(iMagicDamageMin) * 0.3f);
-                iMagicDamageMax += int(float(iMagicDamageMax) * 0.3f);
+                iMagicDamageMin += int(float(iMagicDamageMin) * 0.15f);
+                iMagicDamageMax += int(float(iMagicDamageMax) * 0.15f);
             }
         }
 
@@ -1467,6 +1470,12 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
             iNonExpiredRRingType = pItemRingRight->Type;
         }
 
+        // Only one shop ring gives its bonus: the one in the first ring slot.
+        if (IsShopRing(pItemRingRight) && iNonExpiredRRingType != -1 && IsShopRing(pItemRingLeft))
+        {
+            iNonExpiredLRingType = -1;
+        }
+
         int maxICurseDamageMin = 0;
         int maxICurseDamageMax = 0;
 
@@ -1491,17 +1500,14 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
             {
                 if (false == pItemHelper->bExpiredPeriod)
                 {
-                    iCurseDamageMin += int(float(iCurseDamageMin) * 0.4f);
-                    iCurseDamageMax += int(float(iCurseDamageMax) * 0.4f);
-                }
-            }
-            if (pItemHelper->Type == ITEM_PET_SKELETON)
-            {
-                if (false == pItemHelper->bExpiredPeriod)
-                {
                     iCurseDamageMin += int(float(iCurseDamageMin) * 0.2f);
                     iCurseDamageMax += int(float(iCurseDamageMax) * 0.2f);
                 }
+            }
+            if (pItemHelper->Type == ITEM_IMP)
+            {
+                iCurseDamageMin += int(float(iCurseDamageMin) * 0.15f);
+                iCurseDamageMax += int(float(iCurseDamageMax) * 0.15f);
             }
         }
 
