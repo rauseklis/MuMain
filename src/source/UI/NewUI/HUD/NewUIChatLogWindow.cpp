@@ -12,35 +12,33 @@ using namespace SEASON3B;
 
 namespace
 {
-    // The server sends /post messages as normal chat from the sender "[POST]". They get their own colours: a deep
-    // plum, nearly opaque background with warm gold letters (about 10:1 contrast), so they read on dark maps and
-    // on bright ones, where the translucent black of normal chat lets the ground show through.
-    constexpr wchar_t POST_SENDER[] = L"[POST]";
-    constexpr BYTE POST_BG_R = 70;
-    constexpr BYTE POST_BG_G = 10;
-    constexpr BYTE POST_BG_B = 50;
-    constexpr BYTE POST_BG_ALPHA = 230;
-    constexpr BYTE POST_TEXT_R = 255;
-    constexpr BYTE POST_TEXT_G = 214;
-    constexpr BYTE POST_TEXT_B = 102;
+// The server sends /post messages as normal chat from the sender "[POST]". They get their own colours: a deep
+// near-black, nearly opaque highlight with bright lime letters, so they read on dark maps and
+// on bright ones, where the translucent black of normal chat lets the ground show through.
+constexpr wchar_t POST_SENDER[] = L"[POST]";
+constexpr BYTE POST_BG_R = 6;
+constexpr BYTE POST_BG_G = 14;
+constexpr BYTE POST_BG_B = 4;
+constexpr BYTE POST_BG_ALPHA = 225;
+constexpr BYTE POST_TEXT_R = 182;
+constexpr BYTE POST_TEXT_G = 255;
+constexpr BYTE POST_TEXT_B = 77;
 
-    // A message stays fully visible for this long, then fades out over the fade time. Each message has its own
-    // clock, so the oldest one always fades first. Fading only hides a message while the chat frame is closed.
-    constexpr float MESSAGE_FADE_SECONDS = 3.0f;
+// A message stays fully visible for this long, then fades out over the fade time. Each message has its own
+// clock, so the oldest one always fades first. Fading only hides a message while the chat frame is closed.
+constexpr float MESSAGE_FADE_SECONDS = 3.0f;
 
-    float MessageOpacity(const CMessageText& message)
-    {
-        const float fadedFor = message.GetAgeSeconds() - message.GetVisibleSeconds();
-        return std::clamp(1.0f - fadedFor / MESSAGE_FADE_SECONDS, 0.0f, 1.0f);
-    }
-
-    bool IsPostMessage(const CMessageText& message)
-    {
-        return message.GetID() == POST_SENDER;
-    }
+float MessageOpacity(const CMessageText& message)
+{
+    const float fadedFor = message.GetAgeSeconds() - message.GetVisibleSeconds();
+    return std::clamp(1.0f - fadedFor / MESSAGE_FADE_SECONDS, 0.0f, 1.0f);
 }
 
-
+bool IsPostMessage(const CMessageText& message)
+{
+    return message.GetID() == POST_SENDER || message.IsPostContinuation();
+}
+} // namespace
 
 SEASON3B::CNewUIChatLogWindow::CNewUIChatLogWindow()
 {
@@ -360,6 +358,7 @@ void SEASON3B::CNewUIChatLogWindow::ProcessAddText(const type_string& strID, con
         return;
     }
 
+    const bool isPost = strID == POST_SENDER;
     int nScrollLines = 0;
     if (strText.size() >= 20)
     {
@@ -368,7 +367,7 @@ void SEASON3B::CNewUIChatLogWindow::ProcessAddText(const type_string& strID, con
         if (!strText1.empty())
         {
             const auto pMsgText = new CMessageText;
-            if (!pMsgText->Create(strID, strText, MsgType))
+            if (!pMsgText->Create(strID, strText1, MsgType))
                 delete pMsgText;
             else
             {
@@ -411,6 +410,7 @@ void SEASON3B::CNewUIChatLogWindow::ProcessAddText(const type_string& strID, con
         if (!strText2.empty())
         {
             const auto pMsgText = new CMessageText;
+            pMsgText->SetPostContinuation(isPost);
             if (!pMsgText->Create(L"", strText2, MsgType))
                 delete pMsgText;
             else
@@ -419,6 +419,7 @@ void SEASON3B::CNewUIChatLogWindow::ProcessAddText(const type_string& strID, con
             }
 
             const auto pAllMsgText = new CMessageText;
+            pAllMsgText->SetPostContinuation(isPost);
             if (!pAllMsgText->Create(L"", strText2, MsgType))
                 delete pAllMsgText;
             else
@@ -436,6 +437,7 @@ void SEASON3B::CNewUIChatLogWindow::ProcessAddText(const type_string& strID, con
                 }
 
                 const auto pErrMsgText = new CMessageText;
+                pErrMsgText->SetPostContinuation(isPost);
                 if (!pErrMsgText->Create(L"", strText2, MsgType))
                     delete pErrMsgText;
                 else
@@ -941,7 +943,9 @@ void SEASON3B::CNewUIChatLogWindow::SeparateText(IN const type_string& strID, IN
                                                  MESSAGE_TYPE MsgType, OUT type_string& strText1,
                                                  OUT type_string& strText2)
 {
-    g_pRenderText->SetFont(MsgType == TYPE_GM_MESSAGE ? g_hFontBold : g_hFont);
+    // Measured in the font the message is drawn in, or a bold line runs past the edge of the window.
+    const bool isBold = MsgType == TYPE_GM_MESSAGE || strID == POST_SENDER;
+    g_pRenderText->SetFont(isBold ? g_hFontBold : g_hFont);
     int max_first_line_size = CLIENT_WIDTH;
     if (!strID.empty())
     {
