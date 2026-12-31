@@ -377,7 +377,13 @@ void SEASON3B::CNewUINameWindow::RenderQuestMarkers()
         {
             vertices.push_back({point.x, point.y, 0.f, 0.f, point.color});
         }
-        mu::GetRenderer().RenderQuad2D(vertices, 0u);
+        // The renderer takes a limited number of quads in one call.
+        constexpr std::size_t BatchVertices = 4096 * 4;
+        for (std::size_t first = 0; first < vertices.size(); first += BatchVertices)
+        {
+            const std::size_t count = (std::min)(BatchVertices, vertices.size() - first);
+            mu::GetRenderer().RenderQuad2D({vertices.data() + first, count}, 0u);
+        }
     }
 
     if (prepared)

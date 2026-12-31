@@ -9,15 +9,16 @@ namespace UI::QuestMarker
 namespace
 {
 constexpr float Pi = 3.14159265f;
-constexpr int ProfileSides = 16;
-constexpr int CapRings = 5;
-constexpr int DotSides = 16;
-constexpr int DotRings = 10;
+constexpr int ProfileSides = 40;
+constexpr int CapRings = 10;
+constexpr int DotSides = 40;
+constexpr int DotRings = 28;
 constexpr float DotRadius = 0.27f;
 constexpr float DotHeight = -1.02f;
-constexpr float Thickness = 0.23f;
-constexpr float OutlineWidth = 0.055f;
-constexpr float CameraTilt = 0.22f; // the camera looks slightly down, so the tops of the marks show
+constexpr float Thickness = 0.25f;
+constexpr float OutlineWidth = 0.014f;
+constexpr float ProfileSquareness = 1.f; // 1 is an oval, less is a rounded rectangle
+constexpr float CameraTilt = 0.22f;      // the camera looks slightly down, so the tops of the marks show
 
 struct Vector3
 {
@@ -64,12 +65,16 @@ struct Mesh
     std::vector<std::array<int, 4>> quads;
 };
 
-// A point of the line the stroke follows, with half the stroke's width there.
+// A point of the line the stroke follows, with half the stroke's width there. In the rounded ends `lean` says how
+// far the surface has turned towards the direction `along` of the tip (0: not at all, 1: completely).
 struct Spine
 {
     float x;
     float y;
     float radius;
+    float lean = 0.f;
+    float alongX = 0.f;
+    float alongY = 0.f;
 };
 
 void AddBezier(std::vector<Spine>& spine, const std::array<float, 8>& p, float fromRadius, float toRadius, int steps)
@@ -93,10 +98,10 @@ void AddBezier(std::vector<Spine>& spine, const std::array<float, 8>& p, float f
 std::vector<Spine> QuestionSpine()
 {
     std::vector<Spine> spine;
-    AddBezier(spine, {-0.66f, 0.86f, -0.62f, 1.27f, -0.34f, 1.47f, 0.04f, 1.47f}, 0.25f, 0.27f, 9);
-    AddBezier(spine, {0.04f, 1.47f, 0.48f, 1.47f, 0.77f, 1.21f, 0.77f, 0.82f}, 0.27f, 0.28f, 9);
-    AddBezier(spine, {0.77f, 0.82f, 0.77f, 0.34f, 0.f, 0.3f, 0.f, -0.18f}, 0.28f, 0.23f, 11);
-    AddBezier(spine, {0.f, -0.18f, 0.f, -0.27f, 0.f, -0.35f, 0.f, -0.44f}, 0.23f, 0.22f, 3);
+    AddBezier(spine, {-0.66f, 0.86f, -0.62f, 1.27f, -0.34f, 1.47f, 0.04f, 1.47f}, 0.25f, 0.27f, 20);
+    AddBezier(spine, {0.04f, 1.47f, 0.48f, 1.47f, 0.77f, 1.21f, 0.77f, 0.82f}, 0.27f, 0.28f, 20);
+    AddBezier(spine, {0.77f, 0.82f, 0.77f, 0.34f, 0.f, 0.3f, 0.f, -0.18f}, 0.28f, 0.23f, 24);
+    AddBezier(spine, {0.f, -0.18f, 0.f, -0.27f, 0.f, -0.35f, 0.f, -0.44f}, 0.23f, 0.22f, 8);
     return spine;
 }
 
@@ -107,9 +112,9 @@ std::vector<Spine> ExclamationSpine()
     std::vector<Spine> spine;
     for (std::size_t i = 0; i + 1 < Shaft.size(); ++i)
     {
-        for (int step = i == 0 ? 0 : 1; step <= 4; ++step)
+        for (int step = i == 0 ? 0 : 1; step <= 16; ++step)
         {
-            const float t = static_cast<float>(step) / 4.f;
+            const float t = static_cast<float>(step) / 16.f;
             spine.push_back({0.f, Shaft[i][0] + (Shaft[i + 1][0] - Shaft[i][0]) * t,
                              Shaft[i][1] + (Shaft[i + 1][1] - Shaft[i][1]) * t});
         }
@@ -126,8 +131,8 @@ std::vector<Spine> Cap(const Spine& end, const Spine& before)
     {
         const float angle = static_cast<float>(i) / CapRings * Pi / 2.f;
         const float reach = end.radius * 0.8f * std::sin(angle);
-        cap.push_back(
-            {end.x + along.x * reach, end.y + along.y * reach, std::max(0.004f, end.radius * std::cos(angle))});
+        cap.push_back({end.x + along.x * reach, end.y + along.y * reach, std::max(0.004f, end.radius * std::cos(angle)),
+                       std::sin(angle), along.x, along.y});
     }
     return cap;
 }
@@ -150,16 +155,24 @@ void AddStroke(Mesh& mesh, const std::vector<Spine>& spine)
         const Spine& after = spine[std::min(i + 1, count - 1)];
         const Vector3 tangent = Normalized({after.x - before.x, after.y - before.y, 0.f});
         const Vector3 side{-tangent.y, tangent.x, 0.f};
-        const float depth = Thickness * (0.25f + 0.75f * std::min(1.f, spine[i].radius / 0.24f));
+        // In a rounded end the thickness shrinks together with the width, so the tip is a dome and not a ridge.
+        const float full = spine[i].radius / std::max(0.02f, std::sqrt(1.f - spine[i].lean * spine[i].lean));
+        const float depth =
+            Thickness * (0.25f + 0.75f * std::min(1.f, full / 0.24f)) * std::min(1.f, spine[i].radius / full);
         for (int j = 0; j < ProfileSides; ++j)
         {
             const float angle = static_cast<float>(j) / ProfileSides * 2.f * Pi;
-            const float across = std::cos(angle);
-            const float out = std::sin(angle);
+            const auto squared = [](float value)
+            { return std::copysign(std::pow(std::abs(value), ProfileSquareness), value); };
+            const float across = squared(std::cos(angle));
+            const float out = squared(std::sin(angle));
             mesh.positions.push_back({spine[i].x + side.x * across * spine[i].radius,
                                       spine[i].y + side.y * across * spine[i].radius, out * depth});
+            const Vector3 around =
+                Normalized({side.x * across * depth, side.y * across * depth, out * spine[i].radius});
+            const float level = std::sqrt(1.f - spine[i].lean * spine[i].lean);
             mesh.normals.push_back(
-                Normalized({side.x * across * depth, side.y * across * depth, out * spine[i].radius}));
+                Normalized(around * level + Vector3{spine[i].alongX, spine[i].alongY, 0.f} * spine[i].lean));
         }
     }
     for (int i = 0; i + 1 < count; ++i)
@@ -229,26 +242,108 @@ std::uint32_t Pack(const Rgb& colour, float alpha)
     return (channel(alpha) << 24) | (channel(colour.blue) << 16) | (channel(colour.green) << 8) | channel(colour.red);
 }
 
+// The paint colour, in linear light from 0 to 1.
 Rgb BaseColour(Shape shape)
 {
-    return shape == Shape::Question ? Rgb{30.f, 120.f, 255.f} : Rgb{32.f, 190.f, 70.f};
+    return shape == Shape::Question ? Rgb{0.045f, 0.27f, 1.f} : Rgb{0.05f, 0.72f, 0.12f};
 }
 
-// Glossy paint under a light from the upper left, with a brighter sky above.
+Rgb operator+(const Rgb& a, const Rgb& b)
+{
+    return {a.red + b.red, a.green + b.green, a.blue + b.blue};
+}
+
+Rgb operator*(const Rgb& a, float factor)
+{
+    return {a.red * factor, a.green * factor, a.blue * factor};
+}
+
+Rgb Blend(const Rgb& a, const Rgb& b, float t)
+{
+    return a * (1.f - t) + b * t;
+}
+
+// A bright panel of the imagined room the glossy surface mirrors: left, top, width and height on a 512 by 256 map
+// that wraps around the mark.
+struct Panel
+{
+    float left;
+    float top;
+    float width;
+    float height;
+    Rgb colour;
+};
+
+// The light of that room in one direction: blue sky, a dark horizon, a warm floor and a few bright panels.
+Rgb Surroundings(const Vector3& direction)
+{
+    const float u = (std::atan2(direction.z, direction.x) / (2.f * Pi) + 0.5f) * 512.f;
+    const float v = (0.5f - std::asin(std::clamp(direction.y, -1.f, 1.f)) / Pi) * 256.f;
+
+    const Rgb sky{0.27f, 0.46f, 0.81f};
+    const Rgb dusk{0.043f, 0.036f, 0.08f};
+    const Rgb ground{0.006f, 0.004f, 0.003f};
+    const Rgb floor{0.35f, 0.12f, 0.023f};
+    const float down = v / 256.f;
+    Rgb light = down < 0.45f   ? Blend(sky, dusk, down / 0.45f)
+                : down < 0.55f ? Blend(dusk, ground, (down - 0.45f) / 0.1f)
+                               : Blend(ground, floor, (down - 0.55f) / 0.45f);
+
+    static const std::array<Panel, 8> Panels = {{{40, 30, 70, 120, {1.f, 0.92f, 0.67f}},
+                                                 {230, 20, 28, 150, {1.f, 1.f, 1.f}},
+                                                 {330, 70, 90, 50, {1.f, 0.65f, 0.19f}},
+                                                 {450, 40, 40, 110, {0.52f, 0.75f, 1.f}},
+                                                 {150, 170, 60, 30, {1.f, 0.32f, 0.045f}},
+                                                 {130, 60, 14, 90, {1.f, 1.f, 1.f}},
+                                                 {290, 110, 120, 10, {1.f, 1.f, 1.f}},
+                                                 {490, 90, 16, 80, {1.f, 0.87f, 0.53f}}}};
+    constexpr float Softness = 14.f;
+    const auto inside = [](float value, float from, float size)
+    {
+        const float depth = std::min(value - from, from + size - value);
+        return std::clamp(depth / Softness + 0.5f, 0.f, 1.f);
+    };
+    for (const Panel& panel : Panels)
+    {
+        light = Blend(light, panel.colour, inside(u, panel.left, panel.width) * inside(v, panel.top, panel.height));
+    }
+    return light;
+}
+
+// The sharp glint of one lamp on the surface.
+float Glint(const Vector3& normal, const Vector3& towardsLamp)
+{
+    constexpr float Sharpness = 0.03f;
+    const Vector3 halfway = Normalized(towardsLamp + Vector3{0.f, 0.f, 1.f});
+    const float facing = std::max(0.f, Dot(normal, halfway));
+    const float spread = facing * facing * (Sharpness * Sharpness - 1.f) + 1.f;
+    const float peak = Sharpness * Sharpness / (Pi * spread * spread);
+    return peak * std::max(0.f, Dot(normal, towardsLamp)) * 0.25f * Pi;
+}
+
+// Film-like compression of bright light, then the screen's brightness curve.
+float ToScreen(float linear)
+{
+    const float x = std::max(0.f, linear);
+    const float compressed = x * (2.51f * x + 0.03f) / (x * (2.43f * x + 0.59f) + 0.14f);
+    return 255.f * std::pow(std::clamp(compressed, 0.f, 1.f), 1.f / 2.2f);
+}
+
+// Polished coloured metal: it mirrors the room in its own colour, glows a little and catches two lamps.
 std::uint32_t Lit(const Rgb& base, const Vector3& normal)
 {
-    static const Vector3 light = Normalized({-0.45f, 0.6f, 0.66f});
-    static const Vector3 halfway = Normalized(light + Vector3{0.f, 0.f, 1.f});
-    const float diffuse = std::max(0.f, Dot(normal, light));
-    const float shine = std::pow(std::max(0.f, Dot(normal, halfway)), 24.f);
-    // A second, level highlight draws a bright stripe down the upright strokes.
-    static const Vector3 stripe = Normalized({-0.42f, 0.f, 0.9f});
-    const float gleam = std::pow(std::max(0.f, Dot(normal, stripe)), 30.f);
-    const float sky = std::max(0.f, normal.y) * 0.22f;
-    const float shade = 0.36f + 0.72f * diffuse;
-    const auto channel = [&](float value)
-    { return value * shade + (255.f - value) * sky + 190.f * shine + 110.f * gleam; };
-    return Pack({channel(base.red), channel(base.green), channel(base.blue)}, 255.f);
+    static const Vector3 keyLamp = Normalized({-4.f, 6.f, 8.f});
+    static const Vector3 rimLamp = Normalized({6.f, 1.f, -5.f});
+    const Vector3 mirrored = normal * (2.f * normal.z) - Vector3{0.f, 0.f, 1.f};
+    const Rgb lamps = Rgb{1.f, 0.94f, 0.82f} * (1.6f * Glint(normal, keyLamp)) +
+                      Rgb{0.42f, 0.66f, 1.f} * (1.2f * Glint(normal, rimLamp));
+    // An even light that is stronger from the upper left and above, so the faces turned to the player are not flat.
+    const float fill = 0.2f + 0.5f * std::max(0.f, Dot(normal, keyLamp)) + 0.22f * normal.y;
+    const Rgb light = Surroundings(mirrored) * 1.1f + lamps + Rgb{fill, fill, fill};
+    const float gloss = 0.3f * (lamps.red + lamps.green + lamps.blue);
+    return Pack({ToScreen(base.red * light.red + gloss), ToScreen(base.green * light.green + gloss),
+                 ToScreen(base.blue * light.blue + gloss)},
+                255.f);
 }
 
 struct Face
@@ -322,8 +417,9 @@ void BuildMarker(Shape shape, float yaw, float centerX, float bottomY, float hei
     { return Point{centerX + turned.x * scale, bottomY + (turned.y - bottom * view.cosTilt) * scale, colour}; };
 
     const Rgb base = BaseColour(shape);
-    const Rgb rim{base.red * 0.16f, base.green * 0.16f, base.blue * 0.2f};
-    AddGlow(base, centerX, bottomY + height * 0.55f, height * 0.85f, out);
+    const Rgb paint = base * 255.f;
+    const Rgb rim = shape == Shape::Question ? Rgb{8.f, 28.f, 78.f} : Rgb{8.f, 58.f, 22.f};
+    AddGlow(paint, centerX, bottomY + height * 0.55f, height * 0.85f, out);
 
     static std::vector<Face> faces;
     faces.clear();
