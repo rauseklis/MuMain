@@ -48,6 +48,7 @@ namespace SEASON3B
         DWORD m_dwIndentSize;
         std::chrono::steady_clock::time_point m_createdAt;
         float m_visibleSeconds = DEFAULT_VISIBLE_SECONDS;
+        bool m_isPostContinuation = false;
         // Set by ScopedMessageLifetime for the messages created while it lives.
         static inline float ms_nextVisibleSeconds = DEFAULT_VISIBLE_SECONDS;
 
@@ -76,6 +77,15 @@ namespace SEASON3B
             m_MsgType = TYPE_UNKNOWN;
         }
 
+        // The second line of a long /post message carries no sender, but is drawn like its first line.
+        void SetPostContinuation(bool isPostContinuation)
+        {
+            m_isPostContinuation = isPostContinuation;
+        }
+        bool IsPostContinuation() const
+        {
+            return m_isPostContinuation;
+        }
         const type_string& GetID() const { return m_strID; }
         const type_string& GetText() const { return m_strText; }
         MESSAGE_TYPE GetType() const { return m_MsgType; }
