@@ -4,6 +4,7 @@
 #include <array>
 #include <set>
 #include <string>
+#include <vector>
 #include <thread>
 #include <atomic>
 #include <cstdint>
@@ -12,6 +13,7 @@
 #include "HelperClock.h"
 #include "MuHelperData.h"
 #include "ObtainReason.h"
+#include "TargetSelection.h"
 
 namespace MUHelper
 {
@@ -46,9 +48,8 @@ public:
         return m_iTotalCost;
     }
 
-    void AddTarget(int iTargetId, bool bIsAttacking);
-    void DeleteTarget(int iTargetId);
-    void DeleteAllTargets();
+    // A monster attacked the hero.
+    void OnAttackedByMonster(int iMonsterId);
 
     // Self-defense: a player just attacked the hero. While UseSelfDefense is on, the helper
     // strikes that player back until the aggression stops (see GetSelfDefenseTarget).
@@ -75,20 +76,24 @@ private:
     int Attack();
     int RepairEquipments();
     int Regroup();
-    ActionSkillType SelectAttackSkill();
+    // The slot of the skill to use now, or -1.
+    int SelectAttackSkill();
+    int CountMonsters(bool bAttackingOnly);
     int SimulateAttack(ActionSkillType iSkill);
     void RecordAttack(bool bWasSwinging, bool bLanded);
     int SimulateSkill(ActionSkillType iSkill, bool bTargetRequired, int iTarget);
     int SimulateBasicAttack(int iTarget, bool bAllowPlayers = false);
     int GetSelfDefenseTarget();
     int SimulateComboAttack();
-    int GetNearestTarget();
-    int GetFarthestAttackingTarget();
-    void CleanupTargets();
+    std::vector<TargetCandidate> CollectTargets(float fReach, std::uint64_t nowMs);
+    float AttackReach();
+    void UpdateTarget();
+    void ForgetTarget(int iTargetId);
+    void ClearTargets();
+    bool HasTargetInReach();
     int ComputeDistanceByRange(int iRange);
     int ComputeDistanceFromTarget(CHARACTER* pTarget);
     bool IsInHuntingArea(CHARACTER* pTarget);
-    bool IsWantedTarget(int iTargetId);
     int ComputeDistanceBetween(POINT posA, POINT posB);
     int SimulateMove(POINT posMove);
     int ObtainItem();
@@ -108,8 +113,10 @@ private:
     std::atomic<bool> m_bActive{false};
     bool m_bStartPending = false;
     bool m_bStopRequested = false;
-    std::set<int> m_setTargets;
-    std::set<int> m_setTargetsAttacking;
+    TimedKeys m_attackers;
+    TimedKeys m_unreachable;
+    // When each attack skill slot was last used, for the skills which are cast on a timer.
+    std::array<std::uint64_t, 3> m_aSkillUsedMs{};
     std::set<int> m_setItems;
     // Self-defense target: the key of a player who recently attacked the hero, and the time (ms)
     // the counter-attack stays active. Written from the packet thread, read from the work thread.

@@ -2135,11 +2135,6 @@ void ReceiveMoveCharacter(std::span<const BYTE> ReceiveBuffer)
         return;
     }
 
-    if (IsMonster(c))
-    {
-        MUHelper::g_MuHelper.AddTarget(Key, false);
-    }
-
     c->TargetX = Data->TargetX;
     c->TargetY = Data->TargetY;
     c->TargetAngle = Data->PathMetadata >> 4;
@@ -3039,11 +3034,6 @@ void ReceiveCreateMonsterViewport(const BYTE* ReceiveBuffer)
             break;
 
         OBJECT* o = &c->Object;
-        if (IsMonster(c))
-        {
-            MUHelper::g_MuHelper.AddTarget(Key, false);
-        }
-
         App::Control::Events::RecordViewEnterKey(Key);
 
         for (int j = 0; j < Data2->s_BuffCount; ++j)
@@ -3629,11 +3619,6 @@ void ReceiveAttackDamageExtended(const BYTE* ReceiveBuffer)
     auto ShieldDamage = Data->ShieldDamage;
 
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x15 [ReceiveAttackDamageExtended(%d %d)]", AttackPlayer, Damage);
-    if (IsMonster(c))
-    {
-        MUHelper::g_MuHelper.AddTarget(Key, true);
-    }
-
     if (Data->HealthStatus == 0xFF)
     {
         c->HealthStatus = -1;
@@ -3714,14 +3699,17 @@ void ReceiveAction(const BYTE* ReceiveBuffer, int Size)
         c->Object.AnimationFrame = 0;
 
         c->TargetCharacter = HeroIndex;
-        if (IsMonster(c))
+        if (FindCharacterIndex(iTargetKey & 0x7FFF) == HeroIndex && Index != HeroIndex)
         {
-            MUHelper::g_MuHelper.AddTarget(Key, true);
-        }
-        else if (FindCharacterIndex(iTargetKey & 0x7FFF) == HeroIndex && Index != HeroIndex)
-        {
-            // A player is swinging at the hero: let the MU Helper defend (self-defense counter-attack).
-            MUHelper::g_MuHelper.OnAttackedByPlayer(Key);
+            // Something is swinging at the hero: let the MU Helper defend itself.
+            if (IsMonster(c))
+            {
+                MUHelper::g_MuHelper.OnAttackedByMonster(Key);
+            }
+            else
+            {
+                MUHelper::g_MuHelper.OnAttackedByPlayer(Key);
+            }
         }
 
         AttackPlayer = Index;
@@ -4292,6 +4280,11 @@ BOOL ReceiveMagic(const BYTE* ReceiveBuffer, int Size, BOOL bEncrypted)
         && (IsCorrectSkillType_CommonAttack(MagicNumber) || IsCorrectSkillType_DeBuff(MagicNumber)))
     {
         MUHelper::g_MuHelper.OnAttackedByPlayer(SourceKey);
+    }
+
+    if (TargetIndex == HeroIndex && Index != HeroIndex && IsMonster(sc))
+    {
+        MUHelper::g_MuHelper.OnAttackedByMonster(SourceKey);
     }
 
     if (MagicNumber != AT_SKILL_COMBO)

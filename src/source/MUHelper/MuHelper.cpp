@@ -161,6 +161,7 @@ namespace MUHelper
         m_iCurrentSkill = (ActionSkillType)m_config.aiSkill[0];
         m_iCurrentItem = MAX_ITEMS;
         m_posOriginal = {Hero->PositionX, Hero->PositionY};
+        ClearTargets();
 
         m_iHuntingDistance = ComputeDistanceByRange(m_config.iHuntingRange);
         m_iObtainingDistance = ComputeDistanceByRange(m_config.iObtainingRange);
@@ -172,6 +173,7 @@ namespace MUHelper
         m_bPetActivated = false;
 
         m_clock.Start(NowMs());
+        m_aSkillUsedMs.fill(NowMs());
         m_attackFollowUp.Clear();
         LogPickupConfig();
     }
@@ -196,7 +198,7 @@ namespace MUHelper
         g_MovementSkill.m_iTarget = -1;
         m_iCurrentTarget = -1;
         m_iCurrentItem = MAX_ITEMS;
-        DeleteAllTargets();
+        ClearTargets();
 
         if (Hero != nullptr && SceneFlag == MAIN_SCENE)
         {
@@ -283,7 +285,7 @@ namespace MUHelper
 
         m_iSecondsElapsed = iSecondsElapsed;
 
-        if (ComputeDistanceBetween({Hero->PositionX, Hero->PositionY}, m_posOriginal) > 1)
+        if (!HuntingArea::Contains({m_posOriginal.x, m_posOriginal.y}, 1, {Hero->PositionX, Hero->PositionY}))
         {
             m_iSecondsAway += iNewSeconds;
         }
@@ -298,7 +300,7 @@ namespace MUHelper
         try
         {
             // A pet command, buff, heal, pickup or walk back comes first: no follow-up attack until it is done.
-            if (!ActivatePet() || !Buff() || !RecoverHealth() || !ObtainItem() || !Regroup())
+            if (!RecoverHealth() || !ActivatePet() || !Buff() || !ObtainItem() || !Regroup())
             {
                 m_attackFollowUp.Clear();
                 return;
@@ -314,42 +316,15 @@ namespace MUHelper
         }
     }
 
-    void CMuHelper::AddTarget(int iTargetId, bool bIsAttacking)
+    void CMuHelper::OnAttackedByMonster(int iMonsterId)
     {
         if (!m_bActive)
         {
             return;
         }
 
-        CHARACTER* pTarget = FindCharacterByKey(iTargetId);
-        if (!pTarget || pTarget == Hero)
-        {
-            return;
-        }
-
-        const bool bInsideArea = IsInHuntingArea(pTarget);
-
-        if (bInsideArea || (bIsAttacking && m_config.bLongRangeCounterAttack))
-        {
-            _targetsLock.lock();
-
-            m_setTargets.insert(iTargetId);
-
-            if (bIsAttacking)
-            {
-                m_setTargetsAttacking.insert(iTargetId);
-            }
-
-            _targetsLock.unlock();
-        }
-
-        // Every monster that appears or moves in view comes through here: only one that attacks the character may
-        // take over the current target, or the helper runs after far monsters that merely walked by.
-        if (IsMonster(pTarget) && HuntingArea::ShouldDefendAgainst(m_config.bUseSelfDefense, bIsAttacking, bInsideArea,
-                                                                   m_config.bLongRangeCounterAttack))
-        {
-            m_iCurrentTarget = iTargetId;
-        }
+        std::lock_guard<SpinLock> lock(_targetsLock);
+        m_attackers.Add(iMonsterId, NowMs() + AttackerMemoryMs);
     }
 
     void CMuHelper::OnAttackedByPlayer(int iAttackerId)
@@ -408,38 +383,74 @@ namespace MUHelper
                                      {pTarget->PositionX, pTarget->PositionY});
     }
 
-    bool CMuHelper::IsWantedTarget(int iTargetId)
+    std::vector<TargetCandidate> CMuHelper::CollectTargets(float fReach, std::uint64_t nowMs)
     {
-        const int iIndex = FindCharacterIndex(iTargetId);
-        if (iIndex == MAX_CHARACTERS_CLIENT)
+        std::vector<TargetCandidate> candidates;
+        std::lock_guard<SpinLock> lock(_targetsLock);
+
+        for (int i = 0; i < MAX_CHARACTERS_CLIENT; ++i)
         {
-            return false;
+            CHARACTER* pTarget = &CharactersClient[i];
+            if (!pTarget->Object.Live || !IsMonster(pTarget) || pTarget->Dead > 0 ||
+                m_unreachable.Contains(pTarget->Key, nowMs))
+            {
+                continue;
+            }
+
+            const int iDistance = ComputeDistanceFromTarget(pTarget);
+            candidates.push_back({pTarget->Key, iDistance, IsInHuntingArea(pTarget),
+                                  m_attackers.Contains(pTarget->Key, nowMs),
+                                  iDistance <= static_cast<int>(std::ceil(fReach))});
         }
 
-        if (IsInHuntingArea(&CharactersClient[iIndex]))
-        {
-            return true;
-        }
-
-        if (!m_config.bLongRangeCounterAttack)
-        {
-            return false;
-        }
-
-        _targetsLock.lock();
-        const bool bIsAttacking = m_setTargetsAttacking.count(iTargetId) > 0;
-        _targetsLock.unlock();
-        return bIsAttacking;
+        return candidates;
     }
 
-    void CMuHelper::DeleteTarget(int iTargetId)
+    float CMuHelper::AttackReach()
     {
-        _targetsLock.lock();
+        const int iRightHand = CharacterMachine->Equipment[EQUIPMENT_WEAPON_RIGHT].Type;
+        const bool bSpear = iRightHand >= ITEM_SPEAR && iRightHand < ITEM_SPEAR + MAX_ITEM_INDEX;
+        const float fPlainReach =
+            GameLogic::Automation::BasicAttackRange(bSpear, gCharacterManager.GetEquipedBowType() != BOWTYPE_NONE);
 
-        m_setTargets.erase(iTargetId);
-        m_setTargetsAttacking.erase(iTargetId);
+        const int iSkill = m_config.aiSkill[0];
+        if (iSkill <= 0 || iSkill >= MAX_SKILLS)
+        {
+            return fPlainReach;
+        }
 
-        _targetsLock.unlock();
+        return std::max(fPlainReach, gSkillManager.GetSkillDistance(static_cast<ActionSkillType>(iSkill), Hero));
+    }
+
+    void CMuHelper::UpdateTarget()
+    {
+        const auto candidates = CollectTargets(AttackReach(), NowMs());
+        m_iCurrentTarget =
+            ChooseTarget(candidates, m_iCurrentTarget, {m_config.bUseSelfDefense, m_config.bLongRangeCounterAttack});
+    }
+
+    bool CMuHelper::HasTargetInReach()
+    {
+        const auto candidates = CollectTargets(AttackReach(), NowMs());
+        return std::any_of(candidates.begin(), candidates.end(),
+                           [](const TargetCandidate& candidate) { return candidate.inReach && candidate.insideArea; });
+    }
+
+    int CMuHelper::CountMonsters(bool bAttackingOnly)
+    {
+        const auto candidates = CollectTargets(AttackReach(), NowMs());
+        return static_cast<int>(
+            std::count_if(candidates.begin(), candidates.end(), [bAttackingOnly](const TargetCandidate& candidate)
+                          { return bAttackingOnly ? candidate.attackingHero : candidate.insideArea; }));
+    }
+
+    // The monster cannot be reached or has gone: leave it alone for a while.
+    void CMuHelper::ForgetTarget(int iTargetId)
+    {
+        {
+            std::lock_guard<SpinLock> lock(_targetsLock);
+            m_unreachable.Add(iTargetId, NowMs() + UnreachableMemoryMs);
+        }
 
         if (iTargetId == m_iCurrentTarget)
         {
@@ -447,14 +458,11 @@ namespace MUHelper
         }
     }
 
-    void CMuHelper::DeleteAllTargets()
+    void CMuHelper::ClearTargets()
     {
-        _targetsLock.lock();
-
-        m_setTargets.clear();
-        m_setTargetsAttacking.clear();
-
-        _targetsLock.unlock();
+        std::lock_guard<SpinLock> lock(_targetsLock);
+        m_attackers.Clear();
+        m_unreachable.Clear();
     }
 
     int CMuHelper::ComputeDistanceByRange(int iRange)
@@ -478,97 +486,6 @@ namespace MUHelper
     int CMuHelper::ComputeDistanceBetween(POINT posA, POINT posB)
     {
         return HuntingArea::Distance({posA.x, posA.y}, {posB.x, posB.y});
-    }
-
-    int CMuHelper::GetNearestTarget()
-    {
-        int iClosestMonsterId = -1;
-        int iMinDistance = std::numeric_limits<int>::max();
-        std::set<int> setTargets;
-        {
-            _targetsLock.lock();
-            setTargets = m_setTargets;
-            _targetsLock.unlock();
-        }
-
-        for (const int& iMonsterId : setTargets)
-        {
-            int iIndex = FindCharacterIndex(iMonsterId);
-            CHARACTER* pTarget = &CharactersClient[iIndex];
-
-            if (!IsMonster(pTarget) || !IsInHuntingArea(pTarget))
-            {
-                continue;
-            }
-
-            int iDistance = ComputeDistanceFromTarget(pTarget);
-            if (iDistance <= iMinDistance)
-            {
-                iMinDistance = iDistance;
-                iClosestMonsterId = iMonsterId;
-            }
-        }
-
-        return iClosestMonsterId;
-    }
-
-    int CMuHelper::GetFarthestAttackingTarget()
-    {
-        int iFarthestMonsterId = -1;
-        int iMaxDistance = -1;
-
-        std::set<int> setTargets;
-        {
-            _targetsLock.lock();
-            setTargets = m_setTargetsAttacking;
-            _targetsLock.unlock();
-        }
-
-        for (const int& iMonsterId : setTargets)
-        {
-            int iIndex = FindCharacterIndex(iMonsterId);
-            CHARACTER* pTarget = &CharactersClient[iIndex];
-
-            if (!IsMonster(pTarget))
-            {
-                continue;
-            }
-
-            int iDistance = ComputeDistanceFromTarget(pTarget);
-            if (iDistance > iMaxDistance)
-            {
-                iMaxDistance = iDistance;
-                iFarthestMonsterId = iMonsterId;
-            }
-        }
-
-        return iFarthestMonsterId;
-    }
-
-    void CMuHelper::CleanupTargets()
-    {
-        std::set<int> setTargets;
-        {
-            _targetsLock.lock();
-            setTargets = m_setTargets;
-            _targetsLock.unlock();
-        }
-
-        for (const int& iMonsterId : setTargets)
-        {
-            int iIndex = FindCharacterIndex(iMonsterId);
-            if (iIndex == MAX_CHARACTERS_CLIENT)
-            {
-                DeleteTarget(iMonsterId);
-                continue;
-            }
-
-            CHARACTER* pTarget = &CharactersClient[iIndex];
-            if (pTarget->Dead > 0 || !pTarget->Object.Live)
-            {
-                DeleteTarget(iMonsterId);
-            }
-        }
     }
 
     int CMuHelper::ActivatePet()
@@ -683,7 +600,15 @@ namespace MUHelper
         auto CastIfMissing = [&](bool bBuffActive, bool bTimerRespected, bool bNeedsTarget) -> int
         {
             if (!bBuffActive || (bTimerRespected && m_bTimerActivatedBuffOngoing))
-                return SimulateSkill(iBuffSkill, bNeedsTarget, pTargetChar->Key);
+            {
+                if (GameLogic::Automation::IsSwingInProgress())
+                    return 0;
+                // A buff which cannot be cast (no mana) is tried again later.
+                SimulateSkill(iBuffSkill, bNeedsTarget, pTargetChar->Key);
+                // Walking over to a party member comes first.
+                if (pTargetChar != Hero && Hero->Movement)
+                    return 0;
+            }
             return 1;
         };
 
@@ -776,22 +701,8 @@ namespace MUHelper
 
     int CMuHelper::RecoverHealth()
     {
-        if (!Heal())
-        {
-            return 0;
-        }
-        
-        if (!DrainLife())
-        {
-            return 0;
-        }
-
-        if (!ConsumePotion())
-        {
-            return 0;
-        }
-
-        return 1;
+        ConsumePotion();
+        return Heal() && DrainLife();
     }
 
     int CMuHelper::Heal()
@@ -824,7 +735,9 @@ namespace MUHelper
                 else if (pMember->stepHP * 10 <= m_config.iHealPartyThreshold
                     && ComputeDistanceFromTarget(pChar) <= MAX_ACTIONABLE_DISTANCE)
                 {
-                    iHealResult = SimulateSkill(iHealingSkill, true, pChar->Key);
+                    // Only the walk over to the member holds the hunting up.
+                    SimulateSkill(iHealingSkill, true, pChar->Key);
+                    iHealResult = Hero->Movement ? 0 : 1;
                 }
             }
 
@@ -849,7 +762,7 @@ namespace MUHelper
 
         if (iRemaining <= m_config.iHealThreshold)
         {
-            return SimulateSkill(iHealingSkill, true, HeroKey);
+            SimulateSkill(iHealingSkill, true, HeroKey);
         }
 
         return 1;
@@ -874,10 +787,10 @@ namespace MUHelper
 
         if (iRemaining <= m_config.iHealThreshold)
         {
-            m_iCurrentTarget = GetNearestTarget();
+            UpdateTarget();
             if (m_iCurrentTarget != -1)
             {
-                return SimulateSkill(iDrainLife, true, m_iCurrentTarget);
+                SimulateSkill(iDrainLife, true, m_iCurrentTarget);
             }
         }
 
@@ -935,49 +848,36 @@ namespace MUHelper
         }
         else
         {
-            // Let go of a target that left the hunting area, unless it attacks with long-range counter attack on.
-            if (m_iCurrentTarget != -1 && !IsWantedTarget(m_iCurrentTarget))
-            {
-                m_iCurrentTarget = -1;
-            }
-
+            UpdateTarget();
             if (m_iCurrentTarget == -1)
             {
-                if (!m_setTargets.empty())
-                {
-                    CleanupTargets();
-
-                    if (m_config.bLongRangeCounterAttack)
-                    {
-                        m_iCurrentTarget = GetFarthestAttackingTarget();
-                    }
-
-                    if (m_iCurrentTarget == -1)
-                    {
-                        m_iCurrentTarget = GetNearestTarget();
-                    }
-                }
-                else
-                {
-                    m_iComboState = 0;
-                    m_attackFollowUp.Clear();
-                    return 0;
-                }
+                m_iComboState = 0;
+                m_attackFollowUp.Clear();
+                return 0;
             }
         }
 
-        if (m_config.bUseCombo && !bSelfDefense)
+        // A combo needs all three skills; with an empty slot the helper attacks as usual.
+        const bool bComboReady = m_config.bUseCombo && std::all_of(m_config.aiSkill.begin(), m_config.aiSkill.end(),
+                                                                   [](uint32_t skill) { return skill != 0; });
+        if (bComboReady && !bSelfDefense)
         {
             return SimulateComboAttack();
         }
 
-        m_iCurrentSkill = SelectAttackSkill();
+        const int iSlot = SelectAttackSkill();
+        m_iCurrentSkill = iSlot >= 0 ? static_cast<ActionSkillType>(m_config.aiSkill[iSlot]) : AT_SKILL_UNDEFINED;
         if (m_iCurrentSkill > AT_SKILL_UNDEFINED)
         {
             const float fSkillDistance = gSkillManager.GetSkillDistance(m_iCurrentSkill, Hero);
             if (GameLogic::Combat::CanExecuteSkill(Hero, m_iCurrentSkill, fSkillDistance))
             {
-                return SimulateAttack(m_iCurrentSkill);
+                const int iCast = SimulateAttack(m_iCurrentSkill);
+                if (iCast == 1)
+                {
+                    m_aSkillUsedMs[iSlot] = NowMs();
+                }
+                return iCast;
             }
         }
 
@@ -996,8 +896,9 @@ namespace MUHelper
         return 1;
     }
 
-    ActionSkillType CMuHelper::SelectAttackSkill()
+    int CMuHelper::SelectAttackSkill()
     {
+        const std::uint64_t nowMs = NowMs();
         const size_t safeSize = std::min({m_config.aiSkill.size(), m_config.aiSkillCondition.size(), m_config.aiSkillInterval.size()});
         for (int i = 1; i < (int)safeSize; i++)
         {
@@ -1007,12 +908,16 @@ namespace MUHelper
                 continue;
             }
 
-            if ((m_config.aiSkillCondition[i] & ON_TIMER)
-                && m_config.aiSkillInterval[i] != 0
-                && m_iSecondsElapsed > 0
-                && m_iSecondsElapsed % m_config.aiSkillInterval[i] == 0)
+            const auto eSkill = static_cast<ActionSkillType>(iSkillId);
+            if (!GameLogic::Combat::CanExecuteSkill(Hero, eSkill, gSkillManager.GetSkillDistance(eSkill, Hero)))
             {
-                return (ActionSkillType)iSkillId;
+                continue;
+            }
+
+            if ((m_config.aiSkillCondition[i] & ON_TIMER) && m_config.aiSkillInterval[i] != 0 &&
+                nowMs - m_aSkillUsedMs[i] >= m_config.aiSkillInterval[i] * std::uint64_t{1000})
+            {
+                return i;
             }
 
             if (m_config.aiSkillCondition[i] & ON_CONDITION)
@@ -1020,11 +925,11 @@ namespace MUHelper
                 int iCount = 0;
                 if (m_config.aiSkillCondition[i] & ON_MOBS_NEARBY)
                 {
-                    iCount = (int)m_setTargets.size();
+                    iCount = CountMonsters(false);
                 }
                 else if (m_config.aiSkillCondition[i] & ON_MOBS_ATTACKING)
                 {
-                    iCount = (int)m_setTargetsAttacking.size();
+                    iCount = CountMonsters(true);
                 }
                 else
                 {
@@ -1036,17 +941,12 @@ namespace MUHelper
                     || ((m_config.aiSkillCondition[i] & ON_MORE_THAN_FOUR_MOBS)  && iCount >= 4)
                     || ((m_config.aiSkillCondition[i] & ON_MORE_THAN_FIVE_MOBS)  && iCount >= 5))
                 {
-                    return (ActionSkillType)iSkillId;
+                    return i;
                 }
             }
         }
 
-        if (m_config.aiSkill[0] > 0)
-        {
-            return (ActionSkillType)m_config.aiSkill[0];
-        }
-
-        return AT_SKILL_UNDEFINED;
+        return m_config.aiSkill[0] > 0 ? 0 : -1;
     }
 
     int CMuHelper::SimulateComboAttack()
@@ -1070,6 +970,23 @@ namespace MUHelper
 
     int CMuHelper::SimulateAttack(ActionSkillType iSkill)
     {
+        const int iTargetIndex = FindCharacterIndex(m_iCurrentTarget);
+        if (IsSelfPositionSkill(iSkill) && iTargetIndex != MAX_CHARACTERS_CLIENT)
+        {
+            CHARACTER* pTarget = &CharactersClient[iTargetIndex];
+            const int iRadius = std::max(2, static_cast<int>(gSkillManager.GetSkillDistance(iSkill, Hero)));
+            if (ComputeDistanceFromTarget(pTarget) > iRadius)
+            {
+                m_attackFollowUp.Clear();
+                if (GameLogic::Automation::WalkTo(pTarget->PositionX, pTarget->PositionY) ==
+                    GameLogic::Automation::MoveResult::NoPath)
+                {
+                    ForgetTarget(m_iCurrentTarget);
+                }
+                return 0;
+            }
+        }
+
         const bool bWasSwinging = GameLogic::Automation::IsSwingInProgress();
         const int iCast = SimulateSkill(iSkill, true, m_iCurrentTarget);
         RecordAttack(bWasSwinging, iCast == 1);
@@ -1100,7 +1017,7 @@ namespace MUHelper
 
         if (iTarget != -1 && GameLogic::Automation::ShouldForgetTarget(result))
         {
-            DeleteTarget(iTarget);
+            ForgetTarget(iTarget);
         }
 
         return result == SkillResult::Cast ? 1 : 0;
@@ -1123,7 +1040,7 @@ namespace MUHelper
 
         if (GameLogic::Automation::ShouldForgetTarget(result))
         {
-            DeleteTarget(iTarget);
+            ForgetTarget(iTarget);
         }
 
         const bool bLanded = result == AttackResult::Attacked;
@@ -1133,9 +1050,11 @@ namespace MUHelper
 
     int CMuHelper::Regroup()
     {
-        if (m_config.bReturnToOriginalPosition && m_iSecondsAway > m_config.iMaxSecondsAway)
+        if (m_config.bReturnToOriginalPosition && m_iSecondsAway > m_config.iMaxSecondsAway && !HasTargetInReach())
         {
-            if (!SimulateMove(m_posOriginal))
+            const auto result =
+                GameLogic::Automation::WalkTo(static_cast<int>(m_posOriginal.x), static_cast<int>(m_posOriginal.y));
+            if (result == GameLogic::Automation::MoveResult::Walking)
             {
                 return 0;
             }
@@ -1146,14 +1065,6 @@ namespace MUHelper
         }
 
         return 1;
-    }
-
-    int CMuHelper::SimulateMove(POINT posMove)
-    {
-        const GameLogic::Automation::MoveResult result =
-            GameLogic::Automation::WalkTo(static_cast<int>(posMove.x), static_cast<int>(posMove.y));
-
-        return result == GameLogic::Automation::MoveResult::Arrived ? 1 : 0;
     }
 
     bool CMuHelper::HasAssignedBuffSkill()

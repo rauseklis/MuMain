@@ -20,6 +20,13 @@ bool IsSwingInProgress()
 {
     const int action = Hero->Object.CurrentAction;
 
+    // Later skill animations lie outside the swing range; MoveHero blocks the next action during them as well.
+    if ((action >= PLAYER_SKILL_SLEEP && action <= PLAYER_SKILL_LIGHTNING_SHOCK) || action == PLAYER_RECOVER_SKILL ||
+        (action >= PLAYER_SKILL_THRUST && action <= PLAYER_SKILL_HP_UP_OURFORCES))
+    {
+        return true;
+    }
+
     // Outside the swing enum range entirely -> not a swing.
     if (!Engine::Object::IsAttackAction(action))
     {
