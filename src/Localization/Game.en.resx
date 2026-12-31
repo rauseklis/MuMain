@@ -13304,4 +13304,73 @@
   <data name="BattleSetShieldAndAbility" xml:space="preserve">
     <value>Your maximum SD and AG are 15% higher</value>
   </data>
+  <data name="Experience increase +20%%" xml:space="preserve">
+    <value>Experience increase +20%%</value>
+  </data>
+  <data name="Experience increase +30%%, item drop increase +25%%" xml:space="preserve">
+    <value>Experience increase +30%%, item drop increase +25%%</value>
+  </data>
+  <data name="HP recovery increase +5%%" xml:space="preserve">
+    <value>HP recovery increase +5%%</value>
+  </data>
+  <data name="Item drop increase +25%%" xml:space="preserve">
+    <value>Item drop increase +25%%</value>
+  </data>
+  <data name="Mana recovery increase +5%%" xml:space="preserve">
+    <value>Mana recovery increase +5%%</value>
+  </data>
+  <data name="Critical hit chance increase +20%%" xml:space="preserve">
+    <value>Critical hit chance increase +20%%</value>
+  </data>
+  <data name="Excellent hit chance increase +20%%" xml:space="preserve">
+    <value>Excellent hit chance increase +20%%</value>
+  </data>
+  <data name="Damage and Wizardry increase +20%%" xml:space="preserve">
+    <value>Damage and Wizardry increase +20%%</value>
+  </data>
+  <data name="Attack speed increase +5" xml:space="preserve">
+    <value>Attack speed increase +5</value>
+  </data>
+  <data name="Damage absorb increase +15%%" xml:space="preserve">
+    <value>Damage absorb increase +15%%</value>
+  </data>
+  <data name="Damage, Wizardry and Curse increase +10%%" xml:space="preserve">
+    <value>Damage, Wizardry and Curse increase +10%%</value>
+  </data>
+  <data name="EXP increase +10%%" xml:space="preserve">
+    <value>EXP increase +10%%</value>
+  </data>
+  <data name="EXP increase +20%%" xml:space="preserve">
+    <value>EXP increase +20%%</value>
+  </data>
+  <data name="Zen increase +30%%" xml:space="preserve">
+    <value>Zen increase +30%%</value>
+  </data>
+  <data name="Master experience increase +20%%" xml:space="preserve">
+    <value>Master experience increase +20%%</value>
+  </data>
+  <data name="Master experience increase +30%%, item drop increase +25%%" xml:space="preserve">
+    <value>Master experience increase +30%%, item drop increase +25%%</value>
+  </data>
+  <data name="Damage absorb increase +10%%" xml:space="preserve">
+    <value>Damage absorb increase +10%%</value>
+  </data>
+  <data name="Damage and Wizardry increase +15%%" xml:space="preserve">
+    <value>Damage and Wizardry increase +15%%</value>
+  </data>
+  <data name="Damage increase +10%%" xml:space="preserve">
+    <value>Damage increase +10%%</value>
+  </data>
+  <data name="Damage absorb increase +5%%" xml:space="preserve">
+    <value>Damage absorb increase +5%%</value>
+  </data>
+  <data name="Zen increase +20%%" xml:space="preserve">
+    <value>Zen increase +20%%</value>
+  </data>
+  <data name="Damage/Wizardry/Curse increase +30" xml:space="preserve">
+    <value>Damage/Wizardry/Curse increase +30</value>
+  </data>
+  <data name="Damage/Wizardry/Curse increase +40" xml:space="preserve">
+    <value>Damage/Wizardry/Curse increase +40</value>
+  </data>
 </root>
