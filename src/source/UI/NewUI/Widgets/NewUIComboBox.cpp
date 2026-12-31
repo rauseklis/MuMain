@@ -13,6 +13,7 @@
 
 extern unsigned int WindowWidth, WindowHeight;
 extern int MouseWheel;
+extern int MouseY;
 
 using namespace SEASON3B;
 
@@ -29,7 +30,7 @@ namespace
     constexpr int TEXT_PAD_X     = 6;   // left padding inside rows
     constexpr int TEXT_PAD_Y     = 4;   // top  padding inside rows
     constexpr int ARROW_WIDTH    = 14;  // width reserved for the dropdown-arrow glyph
-    constexpr int SCROLLBAR_WIDTH = 6;  // vertical scrollbar width inside the list
+    constexpr int SCROLLBAR_WIDTH = 8;  // vertical scrollbar width inside the list
 
     // Vector chevron drawn on a skinned field: a stack of centred one-pixel bars narrowing to a point.
     constexpr int CHEVRON_ROWS        = 3;
@@ -76,6 +77,7 @@ void CNewUIComboBox::Setup(int x, int y, int width, int itemHeight,
     m_ItemCount = itemCount;
     m_MaxVisibleItems = maxVisibleItems;
     m_ScrollOffset = 0;
+    m_bDraggingThumb = false;
     SetSelectedIndex(initialIdx);
     m_bOpen = false;
 }
@@ -132,6 +134,66 @@ void CNewUIComboBox::ScrollToShowIndex(int idx)
     ClampScrollOffset();
 }
 
+int CNewUIComboBox::GetThumbHeight() const
+{
+    // Proportional to (visible / total), but never too small to grab.
+    const int height = (GetListHeight() * GetVisibleCount()) / m_ItemCount;
+    return height < m_ItemHeight / 2 ? m_ItemHeight / 2 : height;
+}
+
+int CNewUIComboBox::GetThumbY() const
+{
+    const int maxOffset = GetMaxScrollOffset();
+    const int travel = GetListHeight() - GetThumbHeight();
+    return GetListY() + ((maxOffset > 0) ? (travel * m_ScrollOffset / maxOffset) : 0);
+}
+
+void CNewUIComboBox::DragThumbTo(int thumbY)
+{
+    const int travel = GetListHeight() - GetThumbHeight();
+    if (travel <= 0)
+        return;
+
+    // Rounded to the nearest row, so the list follows the mouse in both directions alike.
+    int offsetY = thumbY - GetListY();
+    if (offsetY < 0) offsetY = 0;
+    if (offsetY > travel) offsetY = travel;
+    m_ScrollOffset = (offsetY * GetMaxScrollOffset() + travel / 2) / travel;
+    ClampScrollOffset();
+}
+
+bool CNewUIComboBox::UpdateScrollbarDrag()
+{
+    if (!m_bOpen || !IsScrollable())
+    {
+        m_bDraggingThumb = false;
+        return false;
+    }
+
+    if (SEASON3B::IsPress(VK_LBUTTON))
+    {
+        const int barX = m_X + m_Width - SCROLLBAR_WIDTH;
+        if (!CheckMouseIn(barX, GetListY(), SCROLLBAR_WIDTH, GetListHeight()))
+        {
+            m_bDraggingThumb = false;
+            return false;
+        }
+
+        // Grabbing the thumb keeps its position; a click on the track brings the thumb to the mouse.
+        const bool onThumb = MouseY >= GetThumbY() && MouseY < GetThumbY() + GetThumbHeight();
+        m_DragGrabY = onThumb ? MouseY - GetThumbY() : GetThumbHeight() / 2;
+        m_bDraggingThumb = true;
+    }
+    else if (!SEASON3B::IsRepeat(VK_LBUTTON))
+    {
+        m_bDraggingThumb = false;
+    }
+
+    if (m_bDraggingThumb)
+        DragThumbTo(MouseY - m_DragGrabY);
+    return m_bDraggingThumb;
+}
+
 int CNewUIComboBox::GetItemIndexAtMouse() const
 {
     if (!m_bOpen)
@@ -153,6 +215,10 @@ int CNewUIComboBox::GetItemIndexAtMouse() const
 
 bool CNewUIComboBox::IsMouseOverWidget() const
 {
+    // A drag keeps the mouse even when it leaves the list.
+    if (m_bDraggingThumb)
+        return true;
+
     if (CheckMouseIn(m_X, m_Y, m_Width, m_ItemHeight))
         return true;
     if (m_bOpen && CheckMouseIn(m_X, GetListY(), m_Width, GetListHeight()))
@@ -175,6 +241,9 @@ bool CNewUIComboBox::UpdateMouseEvent()
         MouseWheel = 0;
     }
 
+    if (UpdateScrollbarDrag())
+        return false;
+
     if (!SEASON3B::IsPress(VK_LBUTTON))
         return false;
 
@@ -196,8 +265,7 @@ bool CNewUIComboBox::UpdateMouseEvent()
     const int hitIdx = GetItemIndexAtMouse();
     if (hitIdx < 0)
     {
-        // Click landed outside the list (or on the scrollbar column) -- close
-        // without changing selection.
+        // Click landed outside the list -- close without changing selection.
         m_bOpen = false;
         return false;
     }
@@ -311,15 +379,6 @@ void CNewUIComboBox::Render()
         // Track
         DrawSolidRect(barX, listY, SCROLLBAR_WIDTH, listHeight, SCROLLBAR_TRACK_BRIGHT);
 
-        // Thumb: size proportional to (visible / total), position to (offset / maxOffset).
-        int thumbHeight = (listHeight * visible) / m_ItemCount;
-        if (thumbHeight < m_ItemHeight / 2)
-            thumbHeight = m_ItemHeight / 2;
-
-        const int maxOffset = GetMaxScrollOffset();
-        const int thumbTravel = listHeight - thumbHeight;
-        const int thumbY = listY + ((maxOffset > 0) ? (thumbTravel * m_ScrollOffset / maxOffset) : 0);
-
-        DrawSolidRect(barX, thumbY, SCROLLBAR_WIDTH, thumbHeight, SCROLLBAR_THUMB_BRIGHT);
+        DrawSolidRect(barX, GetThumbY(), SCROLLBAR_WIDTH, GetThumbHeight(), SCROLLBAR_THUMB_BRIGHT);
     }
 }

@@ -20,8 +20,8 @@ namespace
 constexpr int kWindowWidth = 190;
 constexpr int kWindowHeight = 429;
 constexpr int kTitleY = 13;
-constexpr int kClockY = 34;
-constexpr int kListTop = 56;
+constexpr int kClockY = 45; // below the frame line of the title area
+constexpr int kListTop = 64;
 constexpr int kRowHeight = 16;
 constexpr int kRowsPerPage = 20;
 constexpr int kListLeft = 12;
@@ -35,8 +35,13 @@ constexpr unsigned int kSecondsPerDay = 86400u;
 
 void FormatWait(unsigned int totalSeconds, wchar_t* out)
 {
-    wsprintf(out, L"%ud %uh %um %us", totalSeconds / kSecondsPerDay, (totalSeconds % kSecondsPerDay) / 3600u,
-             (totalSeconds % 3600u) / 60u, totalSeconds % 60u);
+    const unsigned int days = totalSeconds / kSecondsPerDay;
+    const unsigned int hours = (totalSeconds % kSecondsPerDay) / 3600u;
+    const unsigned int minutes = (totalSeconds % 3600u) / 60u;
+    if (days > 0)
+        wsprintf(out, L"%ud %uh %um %us", days, hours, minutes, totalSeconds % 60u);
+    else // without "0d" the long event names don't run into the countdown
+        wsprintf(out, L"%uh %um %us", hours, minutes, totalSeconds % 60u);
 }
 
 void SetYellowText()
