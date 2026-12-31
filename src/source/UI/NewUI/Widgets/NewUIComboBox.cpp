@@ -11,6 +11,8 @@
 
 #include "Render/Textures/ZzzOpenglUtil.h"
 
+#include <algorithm>
+
 extern unsigned int WindowWidth, WindowHeight;
 extern int MouseWheel;
 extern int MouseY;
@@ -156,8 +158,7 @@ void CNewUIComboBox::DragThumbTo(int thumbY)
 
     // Rounded to the nearest row, so the list follows the mouse in both directions alike.
     int offsetY = thumbY - GetListY();
-    if (offsetY < 0) offsetY = 0;
-    if (offsetY > travel) offsetY = travel;
+    offsetY = std::clamp(offsetY, 0, travel);
     m_ScrollOffset = (offsetY * GetMaxScrollOffset() + travel / 2) / travel;
     ClampScrollOffset();
 }
