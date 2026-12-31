@@ -64,14 +64,8 @@ void CMsgBoxIGSBuySelectItem::Initialize(CShopPackage* pPackage)
     m_iPackageSeq = pPackage->PackageProductSeq;
     m_iDisplaySeq = pPackage->ProductDisplaySeq;
 
-    if (pPackage->GiftFlag == 184)
-    {
-        m_BtnPresent.SetEnable(true);
-    }
-    else
-    {
-        m_BtnPresent.SetEnable(false);
-    }
+    // Every offer of this shop can be gifted: the server accepts it, so the catalogue's GiftFlag is not used.
+    m_BtnPresent.SetEnable(true);
 
     wcsncpy(m_szPackageName, pPackage->PackageProductName, MAX_TEXT_LENGTH);
 

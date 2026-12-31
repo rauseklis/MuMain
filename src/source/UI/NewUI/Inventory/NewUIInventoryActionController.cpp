@@ -208,6 +208,22 @@ bool CNewUIInventoryActionController::HandleRightClick(CNewUIInventoryCtrl* targ
 {
     m_pContext->ResetMouseRButton();
 
+    // A Lost Map opens its Kalima gate where it is dropped. So a right click takes it onto the
+    // cursor instead of dropping it at the feet, and the next click on the ground places it.
+    if (CanQuickDropHere() && !gMapManager.IsCursedTemple() && CNewUIInventoryCtrl::GetPickedItem() == nullptr)
+    {
+        ITEM* pMap = targetControl->FindItemAtPt(MouseX, MouseY);
+        if (pMap != nullptr && pMap->Type == ITEM_LOST_MAP)
+        {
+            if (CNewUIInventoryCtrl::CreatePickedItem(targetControl, pMap))
+            {
+                targetControl->RemoveItem(pMap);
+            }
+
+            return true;
+        }
+    }
+
     // Shift + right click drops the item at once; with a shop, vault or similar open the
     // usual right-click behaviour (sell, move, ...) stays in charge.
     if (IsRepeat(VK_SHIFT) && CanQuickDropHere())

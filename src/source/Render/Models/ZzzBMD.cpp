@@ -537,6 +537,8 @@ void BMD::EnsureCpuVertices(int mesh) const
         return;
     if (m_CpuVertsReady[mesh])
         return;
+    if (m_pCurrentBoneTransform == nullptr)
+        return; // never posed (model memory is zero-filled at load): there is nothing to skin from
 
     SkinVertices(mesh, m_pCurrentBoneTransform, m_LastTranslate, m_LastSkinScale);
     m_CpuVertsReady[mesh] = true;
@@ -556,6 +558,8 @@ void BMD::EnsureCpuNormals(int mesh) const
     if (mesh >= MAX_MESH || mesh >= NumMeshs)
         return;
     if (m_CpuNormalsReady[mesh])
+        return;
+    if (m_pCurrentBoneTransform == nullptr)
         return;
 
     const Mesh_t* m = &Meshs[mesh];
@@ -2854,6 +2858,10 @@ void BMD::AddMeshShadowTriangles(const int blendMesh, const int hiddenMesh, cons
         }
 
         EnsureCpuVertices(i);
+        if (!m_CpuVertsReady[i])
+        {
+            continue; // the shared scratch array still holds another model's vertices
+        }
 
         for (int j = 0; j < mesh->NumTriangles; j++)
         {
