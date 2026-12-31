@@ -44,8 +44,8 @@ namespace
     // The rings of the X shop: only one of them gives its bonus at a time.
     bool IsShopRing(const ITEM* ring)
     {
-        return ring->Type == ITEM_PANDA_TRANSFORMATION_RING || ring->Type == ITEM_SKELETON_TRANSFORMATION_RING
-            || (ring->Type == ITEM_WIZARDS_RING && ring->Level == 0);
+        return ring->Type == ITEM_PANDA_TRANSFORMATION_RING || ring->Type == ITEM_SKELETON_TRANSFORMATION_RING ||
+               (ring->Type == ITEM_WIZARDS_RING && ring->Level == 0);
     }
 
     float GetMasterSkillValue(ActionSkillType skill)
@@ -1111,8 +1111,7 @@ void SEASON3B::CNewUICharacterInfoWindow::RenderAttribute()
     }
 
     ITEM* phelper = &CharacterMachine->Equipment[EQUIPMENT_HELPER];
-    if (phelper->Durability != 0 &&
-        phelper->Type == ITEM_DEMON)
+    if (phelper->Durability != 0 && phelper->Type == ITEM_DEMON)
     {
         if (IsRequireEquipItem(phelper))
         {
