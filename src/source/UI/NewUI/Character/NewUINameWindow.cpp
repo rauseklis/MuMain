@@ -20,6 +20,11 @@
 #include "UI/Combat/MonsterHealthBar.h"
 #include "GameLogic/Quests/QuestMng.h"
 #include "Render/Textures/ZzzTexture.h"
+#include "Render/Textures/ZzzOpenglUtil.h"
+#include "Render/Renderer/MuRenderer.h"
+#include "UI/QuestMarker/QuestMarkerModel.h"
+
+#include <vector>
 
 // DevEditor forward declarations (must be at global scope)
 #ifdef _EDITOR
@@ -106,8 +111,6 @@ bool SEASON3B::CNewUINameWindow::Create(CNewUIManager* pNewUIMng, int x, int y)
 
     SetPos(x, y);
 
-    LoadBitmap(L"Interface\\quest_marker_available.tga", BITMAP_INTERFACE_QUEST_MARKER_BEGIN, GL_LINEAR);
-    LoadBitmap(L"Interface\\quest_marker_ready.tga", BITMAP_INTERFACE_QUEST_MARKER_BEGIN + 1, GL_LINEAR);
 
     Show(true);
 
@@ -116,8 +119,6 @@ bool SEASON3B::CNewUINameWindow::Create(CNewUIManager* pNewUIMng, int x, int y)
 
 void SEASON3B::CNewUINameWindow::Release()
 {
-    DeleteBitmap(BITMAP_INTERFACE_QUEST_MARKER_BEGIN);
-    DeleteBitmap(BITMAP_INTERFACE_QUEST_MARKER_BEGIN + 1);
     if (m_pNewUIMng)
     {
         m_pNewUIMng->RemoveUIObj(this);
@@ -303,9 +304,12 @@ void SEASON3B::CNewUINameWindow::RenderMonsterHealthBars()
 
 void SEASON3B::CNewUINameWindow::RenderQuestMarkers()
 {
-    constexpr GLuint ImageAvailable = BITMAP_INTERFACE_QUEST_MARKER_BEGIN;
-    constexpr GLuint ImageReady = BITMAP_INTERFACE_QUEST_MARKER_BEGIN + 1;
-    constexpr float MarkerSize = 21.f; // in the 640x480 reference space
+    constexpr float MarkerHeight = 15.f; // in the 640x480 reference space
+    constexpr float HeadGap = 32.f;      // world units above the head
+    constexpr float BobHeight = 2.f;
+
+    static std::vector<UI::QuestMarker::Point> points;
+    static std::vector<mu::Vertex2D> vertices;
 
     bool prepared = false;
     for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
@@ -334,7 +338,7 @@ void SEASON3B::CNewUINameWindow::RenderQuestMarkers()
         // The anchor is fixed above the head. The floating is added on the screen afterwards, so that it goes
         // exactly straight up and down, whatever the perspective does at the sides of the screen.
         vec3_t Position;
-        Vector(o->Position[0], o->Position[1], o->Position[2] + markerHeight[i] + 55.f, Position);
+        Vector(o->Position[0], o->Position[1], o->Position[2] + markerHeight[i] + HeadGap, Position);
 
         vec3_t transformPos;
         VectorTransform(Position, g_Camera.Matrix, transformPos);
@@ -345,7 +349,7 @@ void SEASON3B::CNewUINameWindow::RenderQuestMarkers()
         // so that the marker moves smoothly.
         const float screenX = (-(transformPos[0] / g_Camera.PerspectiveX / transformPos[2]) + g_Camera.ScreenCenterX) *
                               REFERENCE_WIDTH / static_cast<float>(WindowWidth);
-        const float bob = static_cast<float>(sin(WorldTime * 0.004)) * 3.f;
+        const float bob = static_cast<float>(sin(WorldTime * 0.004)) * BobHeight;
         const float screenY =
             bob + ((transformPos[1] / g_Camera.PerspectiveY / transformPos[2]) + g_Camera.ScreenCenterY) *
                       REFERENCE_HEIGHT / static_cast<float>(WindowHeight);
@@ -356,13 +360,29 @@ void SEASON3B::CNewUINameWindow::RenderQuestMarkers()
         if (!prepared)
         {
             EnableAlphaTest();
+            DisableTexture();
             prepared = true;
         }
 
-        // The whole image is stretched over the marker (RenderImage would cut out a piece of it, because it
-        // expects the image to be drawn in its own size).
-        RenderBitmap(marker == 2 ? ImageReady : ImageAvailable, screenX - (MarkerSize / 2.f), screenY - MarkerSize,
-                     MarkerSize, MarkerSize, 0.f, 0.f, 1.f, 1.f);
+        // Marker 1 is a quest to take (question mark), marker 2 one to hand in (exclamation mark).
+        const auto shape = marker == 2 ? UI::QuestMarker::Shape::Exclamation : UI::QuestMarker::Shape::Question;
+        // Neighbouring npcs don't turn in step.
+        const float yaw = static_cast<float>(fmod(WorldTime * 0.0018, 6.283185307)) + static_cast<float>(i) * 0.7f;
+        UI::QuestMarker::BuildMarker(shape, yaw, ConvertPositionX(screenX),
+                                     static_cast<float>(WindowHeight) - ConvertPositionY(screenY),
+                                     ConvertY(MarkerHeight), points);
+
+        vertices.clear();
+        for (const auto& point : points)
+        {
+            vertices.push_back({point.x, point.y, 0.f, 0.f, point.color});
+        }
+        mu::GetRenderer().RenderQuad2D(vertices, 0u);
+    }
+
+    if (prepared)
+    {
+        EndRenderColor();
     }
 }
 
