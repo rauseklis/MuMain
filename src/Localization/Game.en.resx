@@ -13334,9 +13334,6 @@
   <data name="Damage absorb increase +15%%" xml:space="preserve">
     <value>Damage absorb increase +15%%</value>
   </data>
-  <data name="Damage, Wizardry and Curse increase +10%%" xml:space="preserve">
-    <value>Damage, Wizardry and Curse increase +10%%</value>
-  </data>
   <data name="EXP increase +10%%" xml:space="preserve">
     <value>EXP increase +10%%</value>
   </data>
@@ -13372,5 +13369,35 @@
   </data>
   <data name="Damage/Wizardry/Curse increase +40" xml:space="preserve">
     <value>Damage/Wizardry/Curse increase +40</value>
+  </data>
+  <data name="Attack speed increase +10" xml:space="preserve">
+    <value>Attack speed increase +10</value>
+  </data>
+  <data name="Damage, Wizardry and Curse increase +20%%" xml:space="preserve">
+    <value>Damage, Wizardry and Curse increase +20%%</value>
+  </data>
+  <data name="Damage, Wizardry and Curse increase +15%%" xml:space="preserve">
+    <value>Damage, Wizardry and Curse increase +15%%</value>
+  </data>
+  <data name="You lose 3 HP per hit" xml:space="preserve">
+    <value>You lose 3 HP per hit</value>
+  </data>
+  <data name="You lose 2 HP per hit" xml:space="preserve">
+    <value>You lose 2 HP per hit</value>
+  </data>
+  <data name="Damage and Wizardry increase +40" xml:space="preserve">
+    <value>Damage and Wizardry increase +40</value>
+  </data>
+  <data name="Final damage increase +30" xml:space="preserve">
+    <value>Final damage increase +30</value>
+  </data>
+  <data name="Excellent damage chance increase +5%%" xml:space="preserve">
+    <value>Excellent damage chance increase +5%%</value>
+  </data>
+  <data name="Only one ring bonus works: Panda, Skeleton or Wizard." xml:space="preserve">
+    <value>Only one ring bonus works: Panda, Skeleton or Wizard.</value>
+  </data>
+  <data name="Prevents experience from being gained." xml:space="preserve">
+    <value>Prevents experience from being gained.</value>
   </data>
 </root>
