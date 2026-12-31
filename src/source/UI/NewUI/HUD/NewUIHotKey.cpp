@@ -216,6 +216,13 @@ bool SEASON3B::CNewUIHotKey::UpdateKeyEvent()
         PlayBuffer(SOUND_CLICK01);
         return false;
     }
+    else if (SEASON3B::IsPress('H') &&
+             !CanUpdateKeyEventRelatedMyInventory()) // not over vault (where H is its key), trade or shops
+    {
+        g_pNewUISystem->Toggle(SEASON3B::INTERFACE_EVENTWINDOW);
+        PlayBuffer(SOUND_CLICK01);
+        return false;
+    }
     else if (SEASON3B::IsPress('T'))
     {
         g_pNewUISystem->Toggle(SEASON3B::INTERFACE_MYQUEST);
