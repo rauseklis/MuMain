@@ -4076,7 +4076,9 @@ void RenderItemInfo(int sx, int sy, ITEM* ip, bool Sell, int Inventype, bool bIt
         mu_swprintf(TextList[TextNum], I18N::Game::DamageWizardryAndCurseIncrease15);
         TextListColor[TextNum] = TEXT_COLOR_WHITE; TextBold[TextNum] = false; TextNum++;
         mu_swprintf(TextList[TextNum], I18N::Game::YouLose2HPPerHit);
-        TextListColor[TextNum] = TEXT_COLOR_RED; TextBold[TextNum] = false; TextNum++;
+        TextListColor[TextNum] = TEXT_COLOR_RED;
+        TextBold[TextNum] = false;
+        TextNum++;
     }
     if ((ip->Type >= ITEM_WING && ip->Type <= ITEM_WINGS_OF_SATAN) || ip->Type == ITEM_WING_OF_CURSE)
     {
