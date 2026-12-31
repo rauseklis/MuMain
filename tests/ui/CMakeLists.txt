@@ -213,3 +213,10 @@ mu_add_test(
     NAME party_buff_layout_tests
     SOURCES test_party_buff_layout.cpp
 )
+
+mu_add_test(
+    NAME test_quest_marker_model
+    SOURCES
+        test_quest_marker_model.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/UI/QuestMarker/QuestMarkerModel.cpp
+)
