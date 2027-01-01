@@ -13,9 +13,12 @@ constexpr int ProfileSides = 40;
 constexpr int CapRings = 10;
 constexpr int DotSides = 40;
 constexpr int DotRings = 28;
-constexpr float DotRadius = 0.27f;
-constexpr float DotHeight = -1.02f;
-constexpr float Thickness = 0.25f;
+constexpr float DotRadius = 0.34f;
+constexpr float DotHeight = -1.14f;
+constexpr float Thickness = 0.32f;
+// How much wider the strokes are than the line they are drawn along below.
+constexpr float QuestionWeight = 1.3f;
+constexpr float ExclamationWeight = 1.45f;
 constexpr float OutlineWidth = 0.014f;
 constexpr float ProfileSquareness = 1.f; // 1 is an oval, less is a rounded rectangle
 constexpr float CameraTilt = 0.22f;      // the camera looks slightly down, so the tops of the marks show
@@ -215,6 +218,11 @@ void AddBall(Mesh& mesh, float centerY, float radius)
 Mesh BuildMesh(Shape shape)
 {
     std::vector<Spine> spine = shape == Shape::Question ? QuestionSpine() : ExclamationSpine();
+    const float weight = shape == Shape::Question ? QuestionWeight : ExclamationWeight;
+    for (Spine& point : spine)
+    {
+        point.radius *= weight;
+    }
     RoundEnds(spine);
     Mesh mesh;
     AddStroke(mesh, spine);
@@ -414,7 +422,10 @@ void BuildMarker(Shape shape, float yaw, float centerX, float bottomY, float hei
     const float scale = height / (high->y - bottom);
     const View view{std::cos(yaw), std::sin(yaw), std::cos(CameraTilt), std::sin(CameraTilt)};
     const auto toScreen = [&](const Vector3& turned, std::uint32_t colour)
-    { return Point{centerX + turned.x * scale, bottomY + (turned.y - bottom * view.cosTilt) * scale, colour}; };
+    {
+        return Point{centerX + turned.x * scale, bottomY + (turned.y - bottom * view.cosTilt) * scale, colour,
+                     turned.z * scale};
+    };
 
     const Rgb base = BaseColour(shape);
     const Rgb paint = base * 255.f;

@@ -38,6 +38,7 @@
 #include "UI/Scaling/UITransform.h"
 #include "Camera/CameraProjection.h"
 #include "Camera/CameraManager.h"
+#include "UI/QuestMarker/QuestMarkerRenderer.h"
 #include "Camera/CameraMode.h"
 #ifdef _EDITOR
 #include "Camera/FrustumRenderer.h"
@@ -563,6 +564,7 @@ static void RenderGameWorld(BYTE& byWaterMap, int width, int height)
 
     { FRAME_PROFILE(Sprites); RenderSprites(); }
     { FRAME_PROFILE(Particles); RenderParticles(); }
+    UI::QuestMarker::RenderWorldMarkers();
 
     if (IsWaterTerrain() == false)
     {

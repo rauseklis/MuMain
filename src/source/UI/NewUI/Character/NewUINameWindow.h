@@ -40,7 +40,6 @@ namespace SEASON3B
         bool m_bShowMonsterHealthBar;
 
         void RenderMonsterHealthBars();
-        void RenderQuestMarkers();
     };
 }
 

@@ -20,11 +20,6 @@
 #include "UI/Combat/MonsterHealthBar.h"
 #include "GameLogic/Quests/QuestMng.h"
 #include "Render/Textures/ZzzTexture.h"
-#include "Render/Textures/ZzzOpenglUtil.h"
-#include "Render/Renderer/MuRenderer.h"
-#include "UI/QuestMarker/QuestMarkerModel.h"
-
-#include <vector>
 
 // DevEditor forward declarations (must be at global scope)
 #ifdef _EDITOR
@@ -165,7 +160,6 @@ bool SEASON3B::CNewUINameWindow::Render()
     matchEvent::RenderMatchTimes();
     UI::Chat::RenderBooleans();
     RenderMonsterHealthBars();
-    RenderQuestMarkers();
     DrawPersonalShopTitleImp();
     DisableAlphaBlend();
 
@@ -299,96 +293,6 @@ void SEASON3B::CNewUINameWindow::RenderMonsterHealthBars()
         // Bar fixed at ~3/7 of the original width, with 8 segments so each one
         // stays close to the original thickness (see DrawHealthBar for geometry).
         DrawHealthBar(ScreenX, ScreenY, c->HealthStatus, 8, 3.f / 7.f);
-    }
-}
-
-void SEASON3B::CNewUINameWindow::RenderQuestMarkers()
-{
-    constexpr float MarkerHeight = 15.f; // in the 640x480 reference space
-    constexpr float HeadGap = 32.f;      // world units above the head
-    constexpr float BobHeight = 2.f;
-
-    static std::vector<UI::QuestMarker::Point> points;
-    static std::vector<mu::Vertex2D> vertices;
-
-    bool prepared = false;
-    for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
-    {
-        CHARACTER* c = &CharactersClient[i];
-        OBJECT* o = &c->Object;
-
-        if (!o->Live || !o->Visible || o->Alpha <= 0.f || c->Dead > 0 || o->Kind != KIND_NPC)
-            continue;
-
-        const BYTE marker = g_QuestMng.GetNpcMarker(static_cast<WORD>(c->MonsterIndex));
-        if (marker == 0)
-            continue;
-
-        // The animation of the npc changes its bounding box a little all the time, which would make the marker
-        // wobble. So the highest value seen so far is kept for this character.
-        static float markerHeight[MAX_CHARACTERS_CLIENT] = {};
-        static int markerOwner[MAX_CHARACTERS_CLIENT] = {};
-        if (markerOwner[i] != c->MonsterIndex)
-        {
-            markerOwner[i] = c->MonsterIndex;
-            markerHeight[i] = 0.f;
-        }
-        markerHeight[i] = (std::max)(markerHeight[i], o->BoundingBoxMax[2]);
-
-        // The anchor is fixed above the head. The floating is added on the screen afterwards, so that it goes
-        // exactly straight up and down, whatever the perspective does at the sides of the screen.
-        vec3_t Position;
-        Vector(o->Position[0], o->Position[1], o->Position[2] + markerHeight[i] + HeadGap, Position);
-
-        vec3_t transformPos;
-        VectorTransform(Position, g_Camera.Matrix, transformPos);
-        if (transformPos[2] >= 0)
-            continue;
-
-        // The same projection as CameraProjection::WorldToScreen, but without rounding to whole pixels,
-        // so that the marker moves smoothly.
-        const float screenX = (-(transformPos[0] / g_Camera.PerspectiveX / transformPos[2]) + g_Camera.ScreenCenterX) *
-                              REFERENCE_WIDTH / static_cast<float>(WindowWidth);
-        const float bob = static_cast<float>(sin(WorldTime * 0.004)) * BobHeight;
-        const float screenY =
-            bob + ((transformPos[1] / g_Camera.PerspectiveY / transformPos[2]) + g_Camera.ScreenCenterY) *
-                      REFERENCE_HEIGHT / static_cast<float>(WindowHeight);
-        if (screenX < -100.f || screenY < -100.f || screenX > (REFERENCE_WIDTH + 100) ||
-            screenY > (REFERENCE_HEIGHT + 100))
-            continue;
-
-        if (!prepared)
-        {
-            EnableAlphaTest();
-            DisableTexture();
-            prepared = true;
-        }
-
-        // Marker 1 is a quest to take (question mark), marker 2 one to hand in (exclamation mark).
-        const auto shape = marker == 2 ? UI::QuestMarker::Shape::Exclamation : UI::QuestMarker::Shape::Question;
-        // Neighbouring npcs don't turn in step.
-        const float yaw = static_cast<float>(fmod(WorldTime * 0.0018, 6.283185307)) + static_cast<float>(i) * 0.7f;
-        UI::QuestMarker::BuildMarker(shape, yaw, ConvertPositionX(screenX),
-                                     static_cast<float>(WindowHeight) - ConvertPositionY(screenY),
-                                     ConvertY(MarkerHeight), points);
-
-        vertices.clear();
-        for (const auto& point : points)
-        {
-            vertices.push_back({point.x, point.y, 0.f, 0.f, point.color});
-        }
-        // The renderer takes a limited number of quads in one call.
-        constexpr std::size_t BatchVertices = 4096 * 4;
-        for (std::size_t first = 0; first < vertices.size(); first += BatchVertices)
-        {
-            const std::size_t count = (std::min)(BatchVertices, vertices.size() - first);
-            mu::GetRenderer().RenderQuad2D({vertices.data() + first, count}, 0u);
-        }
-    }
-
-    if (prepared)
-    {
-        EndRenderColor();
     }
 }
 
