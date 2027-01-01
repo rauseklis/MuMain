@@ -18,7 +18,7 @@
 namespace
 {
 // All lengths are in world units. An npc is about 190 units tall.
-constexpr float MarkerHeight = 30.f;
+constexpr float MarkerHeight = 34.5f;
 constexpr float HeadGap = 28.f; // between the top of the head and the mark
 constexpr float BobHeight = 3.f;
 constexpr double SpinSpeed = 0.0018; // radians per millisecond, a full turn in three and a half seconds
