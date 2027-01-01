@@ -5697,12 +5697,20 @@ static void HandleItemFalling(OBJECT* o)
         o->Angle[0] = -o->Gravity * 10.f;
 }
 
+// The height a dropped item rests at. Swords and axes lie at a slant and are raised so that their low end stays above
+// the ground. Everything else lies flat, and would hang in the air there.
+static float RestingHeight(const OBJECT* o)
+{
+    constexpr float ItemHeight = 30.f;
+    constexpr float SlantedWeaponLift = 40.f;
+    const bool slanted = o->Type >= MODEL_SWORD && o->Type < MODEL_MACE;
+    return RequestTerrainHeight(o->Position[0], o->Position[1]) + ItemHeight + (slanted ? SlantedWeaponLift : 0.f);
+}
+
 // Helper: Handle item on ground (set angle and camera rotation)
 static void HandleItemOnGround(OBJECT* o)
 {
-    o->Position[2] = RequestTerrainHeight(o->Position[0], o->Position[1]) + 30.f;
-    if (o->Type >= MODEL_SWORD && o->Type < MODEL_STAFF + MAX_ITEM_INDEX)
-        o->Position[2] += 40.f;
+    o->Position[2] = RestingHeight(o);
 
     // Set default item angle
     ItemAngle(o);
@@ -5742,12 +5750,8 @@ void MoveItems()
             o->Gravity -= 6.f * FPS_ANIMATION_FACTOR;
 
             // Calculate ground height
-            float groundHeight = RequestTerrainHeight(o->Position[0], o->Position[1]) + 30.f;
-            if (o->Type >= MODEL_SWORD && o->Type < MODEL_STAFF + MAX_ITEM_INDEX)
-                groundHeight += 40.f;
-
             // Check if item is on ground or still falling
-            if (o->Position[2] <= groundHeight)
+            if (o->Position[2] <= RestingHeight(o))
             {
                 HandleItemOnGround(o);
             }
