@@ -175,6 +175,9 @@ namespace MUHelper
         m_clock.Start(NowMs());
         m_aSkillUsedMs.fill(NowMs());
         m_attackFollowUp.Clear();
+        _itemsLock.lock();
+        m_pickupRetries.Clear();
+        _itemsLock.unlock();
         LogPickupConfig();
     }
 
@@ -1146,6 +1149,12 @@ namespace MUHelper
         case PickupFollowUp::Action::ForgetDrop:
             DeleteItem(m_iCurrentItem);
             break;
+        case PickupFollowUp::Action::TryAgainLater:
+            _itemsLock.lock();
+            m_pickupRetries.Failed(m_iCurrentItem, NowMs());
+            _itemsLock.unlock();
+            m_iCurrentItem = MAX_ITEMS;
+            break;
         case PickupFollowUp::Action::ChooseAgainLater:
             m_iCurrentItem = MAX_ITEMS;
             break;
@@ -1219,6 +1228,7 @@ namespace MUHelper
     {
         _itemsLock.lock();
         m_setItems.insert(iItemId);
+        m_pickupRetries.Forget(iItemId);
         _itemsLock.unlock();
     }
 
@@ -1226,6 +1236,7 @@ namespace MUHelper
     {
         _itemsLock.lock();
         m_setItems.erase(iItemId);
+        m_pickupRetries.Forget(iItemId);
         _itemsLock.unlock();
 
         if (iItemId == m_iCurrentItem)
@@ -1236,34 +1247,34 @@ namespace MUHelper
 
     int CMuHelper::SelectItemToObtain()
     {
-        int iClosestItemId = MAX_ITEMS;
-        int iMinDistance = m_config.iObtainingRange;
-
         std::set<int> setItems;
         {
+            const std::uint64_t nowMs = NowMs();
             _itemsLock.lock();
-            setItems = m_setItems;
+            for (const int iItemId : m_setItems)
+            {
+                if (!m_pickupRetries.IsWaiting(iItemId, nowMs))
+                {
+                    setItems.insert(iItemId);
+                }
+            }
             _itemsLock.unlock();
         }
 
-        for (const int& iItemId : setItems)
+        std::vector<PickupSelection::Candidate> drops;
+        for (const int iItemId : setItems)
         {
-            if (GetObtainReason(iItemId) == ObtainReason::None)
+            const ObtainReason reason = GetObtainReason(iItemId);
+            if (reason == ObtainReason::None)
             {
                 continue;
             }
 
-            int iItemX = (int)(Items[iItemId].Object.Position[0] / TERRAIN_SCALE);
-            int iItemY = (int)(Items[iItemId].Object.Position[1] / TERRAIN_SCALE);
-
-            int iDistance = ComputeDistanceBetween({ Hero->PositionX, Hero->PositionY }, { iItemX, iItemY });
-            if (iDistance <= iMinDistance)
-            {
-                iMinDistance = iDistance;
-                iClosestItemId = iItemId;
-            }
+            const HuntingArea::Tile tile{static_cast<int>(Items[iItemId].Object.Position[0] / TERRAIN_SCALE),
+                                         static_cast<int>(Items[iItemId].Object.Position[1] / TERRAIN_SCALE)};
+            drops.push_back({iItemId, tile, reason == ObtainReason::Zen});
         }
 
-        return iClosestItemId;
+        return PickupSelection::Choose(drops, {Hero->PositionX, Hero->PositionY}, m_config.iObtainingRange, MAX_ITEMS);
     }
 }

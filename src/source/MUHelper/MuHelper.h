@@ -10,6 +10,7 @@
 #include <cstdint>
 
 #include "AttackFollowUp.h"
+#include "PickupSelection.h"
 #include "HelperClock.h"
 #include "MuHelperData.h"
 #include "ObtainReason.h"
@@ -118,6 +119,7 @@ private:
     // When each attack skill slot was last used, for the skills which are cast on a timer.
     std::array<std::uint64_t, 3> m_aSkillUsedMs{};
     std::set<int> m_setItems;
+    PickupSelection::RetryList m_pickupRetries;
     // Self-defense target: the key of a player who recently attacked the hero, and the time (ms)
     // the counter-attack stays active. Written from the packet thread, read from the work thread.
     std::atomic<int> m_iSelfDefensePlayer{-1};

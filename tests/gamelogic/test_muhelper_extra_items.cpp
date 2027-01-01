@@ -52,16 +52,20 @@ TEST_CASE("a drop out of range does not keep the helper waiting for it")
     CHECK(step.continueOtherWork);
 }
 
-TEST_CASE("a drop the character cannot walk to is given up, and hunting goes on")
+TEST_CASE("a drop the character cannot walk to is tried again later, and hunting goes on")
 {
     const FollowUp::Step step = FollowUp::After(PickupResult::NoPath);
-    CHECK(step.action == FollowUp::Action::ForgetDrop);
+    CHECK(step.action == FollowUp::Action::TryAgainLater);
     CHECK(step.continueOtherWork);
+}
+
+TEST_CASE("the server may refuse a request, so the drop is not forgotten")
+{
+    CHECK(FollowUp::After(PickupResult::Requested).action == FollowUp::Action::TryAgainLater);
 }
 
 TEST_CASE("the other pickup results keep their earlier behaviour")
 {
-    CHECK(FollowUp::After(PickupResult::Requested).action == FollowUp::Action::ForgetDrop);
     CHECK(FollowUp::After(PickupResult::Requested).continueOtherWork);
     CHECK(FollowUp::After(PickupResult::Gone).action == FollowUp::Action::ForgetDrop);
     CHECK(FollowUp::After(PickupResult::Gone).continueOtherWork);
