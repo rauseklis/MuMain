@@ -2835,7 +2835,7 @@ void BMD::AddClothesShadowTriangles(void* pClothes, const int clothesCount, cons
         muVerts[static_cast<std::size_t>(i)] =
             {vertices[i][0], vertices[i][1], vertices[i][2], 0.f, 0.f, 0.f, 0.f, 0.f, color};
     }
-    mu::GetRenderer().RenderTriangles(muVerts, 0u);
+    mu::GetRenderer().RenderShadowTriangles(muVerts);
 }
 
 void BMD::AddMeshShadowTriangles(const int blendMesh, const int hiddenMesh, const int startMesh,
@@ -2892,7 +2892,7 @@ void BMD::AddMeshShadowTriangles(const int blendMesh, const int hiddenMesh, cons
         muVerts[static_cast<std::size_t>(i)] =
             {vertices[i][0], vertices[i][1], vertices[i][2], 0.f, 0.f, 0.f, 0.f, 0.f, color};
     }
-    mu::GetRenderer().RenderTriangles(muVerts, 0u);
+    mu::GetRenderer().RenderShadowTriangles(muVerts);
 }
 
 void BMD::RenderBodyShadow(const int blendMesh, const int hiddenMesh, const int startMeshNumber,
@@ -2918,7 +2918,9 @@ void BMD::RenderBodyShadow(const int blendMesh, const int hiddenMesh, const int 
 
     const float sx = gMapManager.InBattleCastle() ? 2500.f : 2000.f;
     const float sy = 4000.f;
-    const std::uint32_t shadowColor = PackABGR(0.f, 0.f, 0.f, std::clamp(alpha, 0.f, 1.f));
+    // See-through, so the ground shows: a dark blue-grey at less than half strength.
+    constexpr float ShadowStrength = 0.45f;
+    const std::uint32_t shadowColor = PackABGR(0.03f, 0.055f, 0.095f, std::clamp(alpha, 0.f, ShadowStrength));
 
     if (clothesCount == 0)
     {
