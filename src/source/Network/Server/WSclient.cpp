@@ -7642,6 +7642,9 @@ void ReceivePartyList(const BYTE* ReceiveBuffer)
         p->y = Data2->y;
         p->currHP = Data2->currHP;
         p->maxHP = Data2->maxHP;
+        // The bars draw stepHP (tenths of full health). The health message which sets it doesn't follow every list, and
+        // is otherwise only sent when somebody's health changes.
+        p->stepHP = p->maxHP > 0 ? static_cast<BYTE>(std::clamp<long long>(10LL * p->currHP / p->maxHP, 0, 10)) : 0;
         Offset += sizeof(PRECEIVE_PARTY_LIST);
     }
 
