@@ -4270,9 +4270,14 @@ private:
             blendState.dst_alpha_blendfactor = table[Alpha].dst;
             blendState.alpha_blend_op = SDL_GPU_BLENDOP_ADD;
             blendState.enable_blend = true;
-            buildOptionalPipeline(
-                s_pipelineShadow, blendState,
-                {"shadow", table[Alpha].name, Alpha, true, false, VertexLayout::ThreeDimensional, false, false, true});
+            const PipelineBuildResult shadow =
+                BuildBlendPipeline(blendState, {"shadow", table[Alpha].name, Alpha, true, false,
+                                                VertexLayout::ThreeDimensional, false, false, true});
+            s_pipelineShadow = shadow.pipeline;
+            if (!s_pipelineShadow)
+            {
+                LogPipelineFailure(driverName, shadow, false);
+            }
         }
 
         if (requiredFailureCount != 0)
