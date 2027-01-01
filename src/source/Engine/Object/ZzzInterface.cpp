@@ -1134,11 +1134,26 @@ inline BYTE MakeSkillSerialNumber(BYTE* pSerialNumber)
     return g_byLastSkillSerialNumber;
 }
 
+// Area skills are mostly sent without a target, and the server never lets their area damage players.
+// It does hit a player who is named as the target, so name the one who is being attacked on purpose
+// (Ctrl held, or a fight which needs no Ctrl, such as a duel).
+static WORD AimedPlayerKey(WORD TKey)
+{
+    if (TKey != 0xffff || !CheckAttack())
+    {
+        return TKey;
+    }
+
+    const CHARACTER& target = CharactersClient[SelectedCharacter];
+    return target.Object.Kind == KIND_PLAYER && &target != Hero ? static_cast<WORD>(target.Key) : TKey;
+}
+
 void SendRequestMagicContinue(int Type, int x, int y, int Angle, BYTE Dest, BYTE Tpos, WORD TKey, BYTE* pSkillSerial)
 {
     CurrentSkill = Type;
 
-    SocketClient->ToGameServer()->SendAreaSkill(Type, x, y, Angle, TKey, MakeSkillSerialNumber(pSkillSerial));
+    SocketClient->ToGameServer()->SendAreaSkill(Type, x, y, Angle, AimedPlayerKey(TKey),
+                                                MakeSkillSerialNumber(pSkillSerial));
 
     g_ConsoleDebug->Write(MCD_SEND, L"0x1E [SendRequestMagicContinue]");
 }
