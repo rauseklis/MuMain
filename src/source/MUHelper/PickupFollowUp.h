@@ -8,8 +8,10 @@ namespace MUHelper::PickupFollowUp
 
 enum class Action
 {
-    // Stop tracking the drop: it was requested, is gone, or cannot be reached.
+    // Stop tracking the drop: it is gone.
     ForgetDrop,
+    // Keep tracking the drop, but leave it alone for a while: the request may be refused, or there is no way there.
+    TryAgainLater,
     // Keep tracking the drop, but choose the closest wanted drop again on the next tick.
     ChooseAgainLater,
     // Keep going for the same drop.
@@ -30,8 +32,9 @@ struct Step
     switch (result)
     {
     case PickupResult::Requested:
-    case PickupResult::Gone:
     case PickupResult::NoPath:
+        return {Action::TryAgainLater, true};
+    case PickupResult::Gone:
         return {Action::ForgetDrop, true};
     case PickupResult::Approaching:
         return {Action::KeepTarget, false};

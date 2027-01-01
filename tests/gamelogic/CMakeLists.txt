@@ -57,3 +57,11 @@ mu_add_test(
     LINK_LIBS
         MuClient
 )
+
+mu_add_test(
+    NAME test_muhelper_pickup_selection
+    SOURCES
+        test_muhelper_pickup_selection.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/MUHelper/PickupSelection.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/MUHelper/HuntingArea.cpp
+)
