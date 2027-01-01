@@ -173,6 +173,13 @@ public:
     // Render world-space triangles (vertex count must be divisible by 3).
     virtual void RenderTriangles(std::span<const Vertex3D> vertices, std::uint32_t textureId) = 0;
 
+    // Flat shadow triangles in the current blend state: where they overlap, each pixel is darkened only once.
+    // Renderers without that draw them like any others.
+    virtual void RenderShadowTriangles(std::span<const Vertex3D> vertices)
+    {
+        RenderTriangles(vertices, 0u);
+    }
+
     // Render independent world-space quads in perimeter order.
     virtual void RenderQuad3D(std::span<const Vertex3D> vertices, std::uint32_t textureId) = 0;
 

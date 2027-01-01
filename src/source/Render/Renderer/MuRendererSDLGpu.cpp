@@ -249,6 +249,9 @@ static SDL_GPUTexture* s_swapchainTexture = nullptr;
 static SDL_GPUTexture* s_multisampleColorTexture = nullptr;
 static SDL_GPUSampleCount s_multisampleCount = SDL_GPU_SAMPLECOUNT_1;
 static int s_multisampleCountValue = 1;
+// With stencil where the device has it: flat shadows use it to darken each pixel once.
+static SDL_GPUTextureFormat s_depthFormat = SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
+static SDL_GPUGraphicsPipeline* s_pipelineShadow = nullptr;
 static GraphicsQualitySettings s_graphicsQuality;
 
 // Swapchain dimensions in physical pixels (from SDL_AcquireGPUSwapchainTexture).
@@ -1903,7 +1906,8 @@ public:
             depthTarget.clear_depth = 1.0f;
             depthTarget.load_op = SDL_GPU_LOADOP_CLEAR;
             depthTarget.store_op = SDL_GPU_STOREOP_STORE;
-            depthTarget.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
+            depthTarget.stencil_load_op = SDL_GPU_LOADOP_CLEAR;
+            depthTarget.clear_stencil = 0;
             depthTarget.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
             depthTarget.cycle = true;
 
@@ -2974,6 +2978,18 @@ public:
     // -----------------------------------------------------------------------
     void RenderTriangles(std::span<const Vertex3D> vertices, std::uint32_t textureId) override
     {
+        DrawWorldTriangles(vertices, textureId, nullptr);
+    }
+
+    void RenderShadowTriangles(std::span<const Vertex3D> vertices) override
+    {
+        DrawWorldTriangles(vertices, 0u, s_pipelineShadow);
+    }
+
+    // Without a pipeline of the caller's, the one for the current render state.
+    void DrawWorldTriangles(std::span<const Vertex3D> vertices, std::uint32_t textureId,
+                            SDL_GPUGraphicsPipeline* ownPipeline)
+    {
         if (vertices.empty() || !s_frameActive || !m_colorWriteEnabled || m_stencilTestEnabled)
         {
             return;
@@ -3007,7 +3023,7 @@ public:
 
         // Story 4.3.2 (AC-8): RenderTriangles uses the 3D pipeline set (Vertex3D layout).
         const int pipelineIdx = GetActivePipelineIndex();
-        SDL_GPUGraphicsPipeline* pipeline = GetActive3DPipeline();
+        SDL_GPUGraphicsPipeline* pipeline = ownPipeline ? ownPipeline : GetActive3DPipeline();
         if (!pipeline)
         {
             if (!s_dbgNullPipelineWarned)
@@ -3880,6 +3896,8 @@ private:
         VertexLayout vertexLayout;
         bool cullFaceEnabled;
         bool battle = false;
+        // Draws a pixel only while its stencil is still clear, and marks it.
+        bool oncePerPixel = false;
     };
 
     struct PipelineBuildResult
@@ -4017,6 +4035,19 @@ private:
         // textured layer on top (the Crusts draw a scrolling energy texture first and their armour over it).
         // With a strict LESS the second pass is rejected at equal depth and the first layer stays visible.
         depthState.compare_op = SDL_GPU_COMPAREOP_LESS_OR_EQUAL;
+        if (description.oncePerPixel)
+        {
+            SDL_GPUStencilOpState once{};
+            once.compare_op = SDL_GPU_COMPAREOP_EQUAL; // against the reference value a render pass starts with, 0
+            once.pass_op = SDL_GPU_STENCILOP_INCREMENT_AND_CLAMP;
+            once.fail_op = SDL_GPU_STENCILOP_KEEP;
+            once.depth_fail_op = SDL_GPU_STENCILOP_KEEP;
+            depthState.enable_stencil_test = true;
+            depthState.front_stencil_state = once;
+            depthState.back_stencil_state = once;
+            depthState.compare_mask = 0xFF;
+            depthState.write_mask = 0xFF;
+        }
         const bool usesWorldDepth = description.vertexLayout != VertexLayout::TwoDimensional;
 
         SDL_GPUGraphicsPipelineTargetInfo targetInfo{};
@@ -4025,7 +4056,7 @@ private:
         // Story 7.9.7 (AC-3): Enable depth-stencil target so pipelines match
         // the render pass that now includes a depth buffer.
         targetInfo.has_depth_stencil_target = true;
-        targetInfo.depth_stencil_format = SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
+        targetInfo.depth_stencil_format = s_depthFormat;
 
         // Back-face culling: enable for opaque 3D geometry (depth write ON).
         // Disable for transparent/glow passes (depth write OFF) and all 2D.
@@ -4228,6 +4259,22 @@ private:
             }
         }
 
+        if (s_depthFormat != SDL_GPU_TEXTUREFORMAT_D32_FLOAT)
+        {
+            constexpr int Alpha = static_cast<int>(BlendMode::Alpha);
+            SDL_GPUColorTargetBlendState blendState{};
+            blendState.src_color_blendfactor = table[Alpha].src;
+            blendState.dst_color_blendfactor = table[Alpha].dst;
+            blendState.color_blend_op = SDL_GPU_BLENDOP_ADD;
+            blendState.src_alpha_blendfactor = table[Alpha].src;
+            blendState.dst_alpha_blendfactor = table[Alpha].dst;
+            blendState.alpha_blend_op = SDL_GPU_BLENDOP_ADD;
+            blendState.enable_blend = true;
+            buildOptionalPipeline(
+                s_pipelineShadow, blendState,
+                {"shadow", table[Alpha].name, Alpha, true, false, VertexLayout::ThreeDimensional, false, false, true});
+        }
+
         if (requiredFailureCount != 0)
         {
             mu::log::Get("render")->error("SDL_gpu -- {} required pipelines failed for driver {}; first error: {}",
@@ -4240,6 +4287,11 @@ private:
 
     static void DestroyPipelines()
     {
+        if (s_pipelineShadow)
+        {
+            SDL_ReleaseGPUGraphicsPipeline(s_device, s_pipelineShadow);
+            s_pipelineShadow = nullptr;
+        }
         for (int i = 0; i < k_PipelineCount; ++i)
         {
             if (s_pipelines2D[i])
@@ -4320,6 +4372,17 @@ private:
         const SDL_GPUTextureFormat colorFormat = SDL_GetGPUSwapchainTextureFormat(s_device, s_window);
         s_multisampleCountValue = 1;
         s_multisampleCount = SDL_GPU_SAMPLECOUNT_1;
+        s_depthFormat = SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
+        for (const SDL_GPUTextureFormat format :
+             {SDL_GPU_TEXTUREFORMAT_D32_FLOAT_S8_UINT, SDL_GPU_TEXTUREFORMAT_D24_UNORM_S8_UINT})
+        {
+            if (SDL_GPUTextureSupportsFormat(s_device, format, SDL_GPU_TEXTURETYPE_2D,
+                                             SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET))
+            {
+                s_depthFormat = format;
+                break;
+            }
+        }
         for (const int candidate : Render::GraphicsQuality::SupportedMsaaSamples)
         {
             if (candidate > s_graphicsQuality.antiAliasingSamples)
@@ -4330,9 +4393,8 @@ private:
             const SDL_GPUSampleCount gpuCandidate = ToGpuSampleCount(candidate);
             const bool colorSupported =
                 candidate == 1 || SDL_GPUTextureSupportsSampleCount(s_device, colorFormat, gpuCandidate);
-            const bool depthSupported = candidate == 1 ||
-                                        SDL_GPUTextureSupportsSampleCount(s_device, SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
-                                                                         gpuCandidate);
+            const bool depthSupported =
+                candidate == 1 || SDL_GPUTextureSupportsSampleCount(s_device, s_depthFormat, gpuCandidate);
             if (colorSupported && depthSupported)
             {
                 s_multisampleCountValue = candidate;
@@ -4375,7 +4437,7 @@ private:
 
         SDL_GPUTextureCreateInfo depthInfo{};
         depthInfo.type = SDL_GPU_TEXTURETYPE_2D;
-        depthInfo.format = SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
+        depthInfo.format = s_depthFormat;
         depthInfo.width = width;
         depthInfo.height = height;
         depthInfo.layer_count_or_depth = 1;
@@ -4449,7 +4511,7 @@ private:
 
         SDL_GPUTextureCreateInfo depthInfo{};
         depthInfo.type = SDL_GPU_TEXTURETYPE_2D;
-        depthInfo.format = SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
+        depthInfo.format = s_depthFormat;
         depthInfo.width = width;
         depthInfo.height = height;
         depthInfo.layer_count_or_depth = 1;
@@ -4533,7 +4595,8 @@ private:
             depthTarget.clear_depth = 1.0f;
             depthTarget.load_op = SDL_GPU_LOADOP_CLEAR;
             depthTarget.store_op = SDL_GPU_STOREOP_DONT_CARE;
-            depthTarget.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
+            depthTarget.stencil_load_op = SDL_GPU_LOADOP_CLEAR;
+            depthTarget.clear_stencil = 0;
             depthTarget.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
             depthTarget.cycle = true;
 
