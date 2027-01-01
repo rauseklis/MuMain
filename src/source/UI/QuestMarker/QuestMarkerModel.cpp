@@ -422,7 +422,10 @@ void BuildMarker(Shape shape, float yaw, float centerX, float bottomY, float hei
     const float scale = height / (high->y - bottom);
     const View view{std::cos(yaw), std::sin(yaw), std::cos(CameraTilt), std::sin(CameraTilt)};
     const auto toScreen = [&](const Vector3& turned, std::uint32_t colour)
-    { return Point{centerX + turned.x * scale, bottomY + (turned.y - bottom * view.cosTilt) * scale, colour}; };
+    {
+        return Point{centerX + turned.x * scale, bottomY + (turned.y - bottom * view.cosTilt) * scale, colour,
+                     turned.z * scale};
+    };
 
     const Rgb base = BaseColour(shape);
     const Rgb paint = base * 255.f;

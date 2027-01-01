@@ -20,11 +20,6 @@
 #include "UI/Combat/MonsterHealthBar.h"
 #include "GameLogic/Quests/QuestMng.h"
 #include "Render/Textures/ZzzTexture.h"
-#include "Render/Textures/ZzzOpenglUtil.h"
-#include "Render/Renderer/MuRenderer.h"
-#include "UI/QuestMarker/QuestMarkerModel.h"
-
-#include <vector>
 
 // DevEditor forward declarations (must be at global scope)
 #ifdef _EDITOR
@@ -165,7 +160,6 @@ bool SEASON3B::CNewUINameWindow::Render()
     matchEvent::RenderMatchTimes();
     UI::Chat::RenderBooleans();
     RenderMonsterHealthBars();
-    RenderQuestMarkers();
     DrawPersonalShopTitleImp();
     DisableAlphaBlend();
 
@@ -299,163 +293,6 @@ void SEASON3B::CNewUINameWindow::RenderMonsterHealthBars()
         // Bar fixed at ~3/7 of the original width, with 8 segments so each one
         // stays close to the original thickness (see DrawHealthBar for geometry).
         DrawHealthBar(ScreenX, ScreenY, c->HealthStatus, 8, 3.f / 7.f);
-    }
-}
-
-namespace
-{
-// Vertices further than this from the head joint, looking from above, are not the head: staffs, banners, shoulders.
-constexpr float HeadRadius = 25.f;
-
-// The highest point of the meshes around the head joint. All meshes are posed by the npc's skeleton.
-float HeadTopOfMeshes(const BMD& meshes, const OBJECT& npc, int boneCount, const vec3_t joint, float top)
-{
-    for (int m = 0; m < meshes.NumMeshs; ++m)
-    {
-        const Mesh_t& mesh = meshes.Meshs[m];
-        for (int v = 0; v < mesh.NumVertices; ++v)
-        {
-            const Vertex_t& vertex = mesh.Vertices[v];
-            if (vertex.Node < 0 || vertex.Node >= boneCount)
-                continue;
-
-            vec3_t position;
-            VectorTransform(vertex.Position, npc.BoneTransform[vertex.Node], position);
-            const float x = position[0] - joint[0];
-            const float y = position[1] - joint[1];
-            if (x * x + y * y < HeadRadius * HeadRadius)
-                top = (std::max)(top, position[2]);
-        }
-    }
-    return top;
-}
-
-// Finds the top of the npc's head, relative to the point it stands on. False, if the model has no head.
-bool FindHeadTop(const CHARACTER& c, const OBJECT& o, vec3_t headTop)
-{
-    const BMD& skeleton = Models[o.Type];
-    if (o.BoneTransform == nullptr)
-        return false;
-
-    int head = -1;
-    for (int i = 0; i < skeleton.NumBones && head < 0; ++i)
-    {
-        if (!skeleton.Bones[i].Dummy && strstr(skeleton.Bones[i].Name, "Head") != nullptr)
-            head = i;
-    }
-    if (head < 0)
-        return false;
-
-    const vec3_t joint = {o.BoneTransform[head][0][3], o.BoneTransform[head][1][3], o.BoneTransform[head][2][3]};
-    float top = HeadTopOfMeshes(skeleton, o, skeleton.NumBones, joint, joint[2]);
-    // Npcs built like players wear their head and helmet as separate models.
-    if (o.Type == MODEL_PLAYER)
-    {
-        for (const int part : {BODYPART_HEAD, BODYPART_HELM})
-        {
-            if (c.BodyPart[part].Type > 0)
-                top = HeadTopOfMeshes(Models[c.BodyPart[part].Type], o, skeleton.NumBones, joint, top);
-        }
-    }
-
-    Vector(joint[0] * o.Scale, joint[1] * o.Scale, top * o.Scale, headTop);
-    return true;
-}
-} // namespace
-
-void SEASON3B::CNewUINameWindow::RenderQuestMarkers()
-{
-    constexpr float MarkerHeight = 21.f; // in the 640x480 reference space
-    constexpr float HeadGap = 42.f;      // world units between the top of the head and the marker
-    constexpr float BobHeight = 2.f;
-    constexpr float SwayAngle = 0.5f; // radians to each side
-
-    static std::vector<UI::QuestMarker::Point> points;
-    static std::vector<mu::Vertex2D> vertices;
-
-    bool prepared = false;
-    for (int i = 0; i < MAX_CHARACTERS_CLIENT; i++)
-    {
-        CHARACTER* c = &CharactersClient[i];
-        OBJECT* o = &c->Object;
-
-        if (!o->Live || !o->Visible || o->Alpha <= 0.f || c->Dead > 0 || o->Kind != KIND_NPC)
-            continue;
-
-        const BYTE marker = g_QuestMng.GetNpcMarker(static_cast<WORD>(c->MonsterIndex));
-        if (marker == 0)
-            continue;
-
-        vec3_t headTop;
-        if (!FindHeadTop(*c, *o, headTop))
-            Vector(0.f, 0.f, o->BoundingBoxMax[2], headTop);
-
-        // The head moves with the npc's animation. The marker follows it slowly, so that it does not wobble.
-        static vec3_t anchor[MAX_CHARACTERS_CLIENT] = {};
-        static int anchorOwner[MAX_CHARACTERS_CLIENT] = {};
-        const bool isNew = anchorOwner[i] != c->MonsterIndex;
-        anchorOwner[i] = c->MonsterIndex;
-        const float follow = isNew ? 1.f : 0.03f * FPS_ANIMATION_FACTOR;
-        for (int axis = 0; axis < 3; ++axis)
-        {
-            anchor[i][axis] += (headTop[axis] - anchor[i][axis]) * (std::min)(follow, 1.f);
-        }
-
-        // The anchor is fixed above the head. The floating is added on the screen afterwards, so that it goes
-        // exactly straight up and down, whatever the perspective does at the sides of the screen.
-        vec3_t Position;
-        Vector(o->Position[0] + anchor[i][0], o->Position[1] + anchor[i][1], o->Position[2] + anchor[i][2] + HeadGap,
-               Position);
-
-        vec3_t transformPos;
-        VectorTransform(Position, g_Camera.Matrix, transformPos);
-        if (transformPos[2] >= 0)
-            continue;
-
-        // The same projection as CameraProjection::WorldToScreen, but without rounding to whole pixels,
-        // so that the marker moves smoothly.
-        const float screenX = (-(transformPos[0] / g_Camera.PerspectiveX / transformPos[2]) + g_Camera.ScreenCenterX) *
-                              REFERENCE_WIDTH / static_cast<float>(WindowWidth);
-        const float bob = static_cast<float>(sin(WorldTime * 0.004)) * BobHeight;
-        const float screenY =
-            bob + ((transformPos[1] / g_Camera.PerspectiveY / transformPos[2]) + g_Camera.ScreenCenterY) *
-                      REFERENCE_HEIGHT / static_cast<float>(WindowHeight);
-        if (screenX < -100.f || screenY < -100.f || screenX > (REFERENCE_WIDTH + 100) ||
-            screenY > (REFERENCE_HEIGHT + 100))
-            continue;
-
-        if (!prepared)
-        {
-            EnableAlphaTest();
-            DisableTexture();
-            prepared = true;
-        }
-
-        // Marker 1 is a quest to take (question mark), marker 2 one to hand in (exclamation mark).
-        const auto shape = marker == 2 ? UI::QuestMarker::Shape::Exclamation : UI::QuestMarker::Shape::Question;
-        // A gentle turn to both sides keeps the shape readable. Neighbouring npcs don't turn in step.
-        const float yaw = SwayAngle * static_cast<float>(sin(WorldTime * 0.0018 + static_cast<double>(i) * 0.7));
-        UI::QuestMarker::BuildMarker(shape, yaw, ConvertPositionX(screenX),
-                                     static_cast<float>(WindowHeight) - ConvertPositionY(screenY),
-                                     ConvertY(MarkerHeight), points);
-
-        vertices.clear();
-        for (const auto& point : points)
-        {
-            vertices.push_back({point.x, point.y, 0.f, 0.f, point.color});
-        }
-        // The renderer takes a limited number of quads in one call.
-        constexpr std::size_t BatchVertices = 4096 * 4;
-        for (std::size_t first = 0; first < vertices.size(); first += BatchVertices)
-        {
-            const std::size_t count = (std::min)(BatchVertices, vertices.size() - first);
-            mu::GetRenderer().RenderQuad2D({vertices.data() + first, count}, 0u);
-        }
-    }
-
-    if (prepared)
-    {
-        EndRenderColor();
     }
 }
 
