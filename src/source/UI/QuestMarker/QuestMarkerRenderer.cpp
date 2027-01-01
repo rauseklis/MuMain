@@ -21,7 +21,7 @@ namespace
 constexpr float MarkerHeight = 30.f;
 constexpr float HeadGap = 42.f; // between the top of the head and the mark
 constexpr float BobHeight = 3.f;
-constexpr float SwayAngle = 0.5f; // radians to each side
+constexpr double SpinSpeed = 0.0018; // radians per millisecond, a full turn in three and a half seconds
 // Vertices further than this from the head joint, looking from above, are not the head: staffs, banners, shoulders.
 constexpr float HeadRadius = 25.f;
 // The light the mark casts on the npc: a disc around the head, pulled towards the camera so the body doesn't cut it.
@@ -122,6 +122,15 @@ mu::Vertex3D ViewVertex(float x, float y, float z, std::uint32_t color)
     return {x, y, z, 0.f, 0.f, 0.f, 0.f, 0.f, color};
 }
 
+// The marks have plain vertex colours. While texturing is on, the renderer samples the last bound texture for a
+// draw without one of its own, which painted the marks black. The depth mask is switched off after it, because
+// DisableTexture switches it on.
+void UsePlainColours(bool alphaTest)
+{
+    DisableTexture(alphaTest);
+    DisableDepthMask();
+}
+
 // Screen blending: the centre brightens what is behind it in the mark's colour and fades to nothing at the edge.
 void DrawGlow(UI::QuestMarker::Shape shape, const vec3_t centre)
 {
@@ -154,6 +163,7 @@ void DrawGlow(UI::QuestMarker::Shape shape, const vec3_t centre)
     }
 
     EnableAlphaBlend2();
+    UsePlainColours(false);
     mu::GetRenderer().RenderQuad3D(vertices, 0u);
 }
 
@@ -176,7 +186,7 @@ void DrawMark(UI::QuestMarker::Shape shape, float yaw, const vec3_t bottom)
 
     // The quads come ordered from far to near, so they are tested against the scene but don't write depth.
     EnableAlphaTest(false);
-    DisableDepthMask();
+    UsePlainColours(true);
     // The renderer takes a limited number of quads in one call.
     constexpr std::size_t BatchVertices = 4096 * 4;
     for (std::size_t first = 0; first < vertices.size(); first += BatchVertices)
@@ -216,8 +226,8 @@ void UI::QuestMarker::RenderWorldMarkers()
         const float bob = static_cast<float>(sin(WorldTime * 0.004)) * BobHeight;
         const vec3_t bottom = {o.Position[0] + head.joint[0], o.Position[1] + head.joint[1],
                                o.Position[2] + head.top + HeadGap + bob};
-        // A gentle turn to both sides keeps the shape readable. Neighbouring npcs don't turn in step.
-        const float yaw = SwayAngle * static_cast<float>(sin(WorldTime * 0.0018 + static_cast<double>(i) * 0.7));
+        // Neighbouring npcs don't turn in step.
+        const float yaw = static_cast<float>(fmod(WorldTime * SpinSpeed + i * 0.7, 2.0 * Q_PI));
         DrawMark(shape, yaw, bottom);
     }
 
