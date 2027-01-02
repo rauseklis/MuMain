@@ -375,6 +375,22 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
   target_sources(Main PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/source/App/Platform/Windows/resource.rc"
   )
+
+  # The item viewer (docs/item-viewer.md): the same program started without a
+  # server, showing one item at a time on a player mannequin. It is never built
+  # by default, so no CI job and no player bundle contains it; build it with
+  # `cmake --build --preset windows-x64-release --target ItemViewer` and run it
+  # from a game folder.
+  add_executable(ItemViewer EXCLUDE_FROM_ALL
+    "${CMAKE_CURRENT_SOURCE_DIR}/${MU_APP_ENTRY}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/source/App/Platform/Windows/resource.rc"
+  )
+  target_compile_features(ItemViewer PUBLIC cxx_std_20)
+  target_compile_definitions(ItemViewer PRIVATE MU_ITEM_VIEWER)
+  target_include_directories(ItemViewer PRIVATE "${CMAKE_BINARY_DIR}/Generated")
+  add_dependencies(ItemViewer GitCommitHeader)
+  target_link_libraries(ItemViewer PRIVATE MuClient::MuClient)
+  set_target_properties(ItemViewer PROPERTIES WIN32_EXECUTABLE TRUE)
 endif()
 
 # Copy assets directory next to executable. Platform-agnostic: any build
